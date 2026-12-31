@@ -234,7 +234,7 @@ let tab='today',cur=today(),seen=cur,mon=cur.slice(0,7),seg=0,draft=null,pop='',
 // P: 人ごとの記録。me=自分、who=いま見ている人。days と plan は who のものを指す
 let me='me',who='me',P={me:{days,plan}},NAMES={};
 const use=id=>{who=id;days=P[id].days;plan=P[id].plan},as=(id,f)=>{const w=who;use(id);const v=f();use(w);return v},mine=()=>who===me&&canWrite;
-const icon=id=>BREAD[P[id].plan?.icon]?P[id].plan.icon:id===me?'shoku':KEYS[hash(id)%KEYS.length],has=(id,b)=>as(id,()=>!!book()[b]),av=id=>img(icon(id),P[id].plan?.icon||has(id,icon(id))?'':'off'),name=id=>id===me?'じぶん':NAMES[id]||'もう1人';
+const icon=id=>BREAD[P[id].plan?.icon]?P[id].plan.icon:id===me?'shoku':KEYS[hash(id)%KEYS.length],has=(id,b)=>as(id,()=>!!book()[b]),av=id=>img(icon(id),P[id].plan?.icon||has(id,icon(id))?'':'off'),name=id=>id===me?'パン帳':NAMES[id]||'もう1人';
 const people=()=>Object.keys(P).filter(id=>id!==me||canWrite).sort((a,b)=>(b===me)-(a===me)||(a<b?-1:1));
 const goals=()=>(Array.isArray(plan?.goals)?plan.goals:DEFAULT);
 const items=()=>goals().flatMap(g=>g.items.map(i=>({...i,c:g.c,g:g.id})));
@@ -333,7 +333,7 @@ function row(i){
   return`<button class="row k${i.c}" data-a="tog" data-id="${esc(i.id)}" id="t-${esc(i.id)}" ${mine()?'':'disabled'} aria-pressed="${on||done(i.id,cur)}">${img(on||done(i.id,cur)?Object.keys(days).sort().reverse().map(k=>done(i.id,k)&&days[k].drops?.[i.id]).find(Boolean)||i.b:'shoku',on||done(i.id,cur)?'':'off')}<span>${esc(i.t)}</span><small>${i.f==='once'?(on?jp(h[0])+'に達成':'1回だけ'):`${i.f==='month'?'今月':i.f==='week'?'今週':'今年'}${h.length}/${i.n}`}</small></button>`}
 function bar(){
   const L=people();
-  return`<div class="who scroll" aria-label="見る人">${L.map(id=>as(id,()=>{const r=rate(today());return`<button data-a="who" data-id="${esc(id)}" id="w-${esc(id)}" aria-pressed="${id===w0}">${av(id)}<span>${esc(name(id))}<small>今日 ${r.n}/${r.all}</small></span></button>`})).join('')}${L.length<2&&canWrite&&window.PAN_SHARED?'<button data-a="invite" class="inv">＋招待</button>':''}${canWrite?'<button data-a="icons" class="inv">アイコン</button>':''}</div>`}
+  return`<div class="who scroll" aria-label="見る人">${L.map(id=>as(id,()=>{const r=rate(today());return`<button data-a="who" data-id="${esc(id)}" id="w-${esc(id)}" aria-pressed="${id===w0}">${av(id)}<span>${esc(name(id))}<small>今日 ${r.n}/${r.all}</small></span></button>`})).join('')}${window.PAN_LINK?`<button data-a="link" class="inv">${PAN_LINK.on?'つながり中':'＋つなぐ'}</button>`:''}${canWrite?'<button data-a="icons" class="inv">アイコン</button>':''}</div>`}
 let w0='me';
 const V={
 today(){
@@ -382,6 +382,13 @@ const A={
   icons(){show(`<h2 style="margin-top:0">じぶんのアイコン</h2><p>手に入れたパンから選べます。${Object.keys(as(me,book)).length?'':'まず1つチェックして、パンを焼きましょう。'}</p><div class="shelf pick">${as(me,()=>{const B=book();return ALL.filter(b=>B[b])}).map(b=>`<button data-a="icon" data-b="${b}" aria-label="${BREAD[b][0]}" aria-pressed="${b===icon(me)}">${img(b)}</button>`).join('')}</div><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button></div>`)},
   icon(e){if(!canPlan())return;setPlan({icon:e.b,since:P[me].plan?.since||today()});$('#dlg').close();render()},
   invite(){show(`<h2 style="margin-top:0">もう1人を招待する</h2><ol><li>この画面の共有メニューを開く</li><li>相手のメールアドレスを入れて招待する</li><li>相手もチェックするなら「編集者」、見るだけなら「閲覧者」を選ぶ</li></ol><p>相手が一度チェックすると、上に2人のアイコンが並び、おたがいの記録を見られます。招待した人には、目標も記録もすべて見えます。</p><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill pri" data-a="cancel">閉じる</button></div>`)},
+  link(){const P2=window.PAN_LINK,b='<div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button></div>',f='width:100%;font-size:16px;margin:8px 0;background:var(--bg);border:2px solid var(--line);border-radius:12px;color:inherit;padding:8px';
+    if(P2.on)return show(`<h2 style="margin-top:0">2台でつながっています</h2><p>どちらのスマホでチェックしても、もう1台に同じ画面が映ります。</p><p style="margin-top:10px"><b>もう1台に送る文字</b><br>知っている人は誰でも見られるので、相手以外には送らないでください。</p><textarea id="lk" rows="3" readonly style="${f}">${esc(P2.text)}</textarea><div class="acts"><button class="pill pri" data-a="linkcopy">コピー</button><button class="pill" style="background:var(--bg)" data-a="unlink">つながりを切る</button></div><p id="lm" role="status"></p>${b}`);
+    show(`<h2 style="margin-top:0">2台でつなぐ</h2><p><b>このスマホの記録を映す</b><br>チェックする人のスマホで押します。</p><div class="acts" style="margin:8px 0 18px"><button class="pill pri" data-a="linknew">つなぐ文字を作る</button></div><p><b>もう1台のパン帳を映す</b><br>送られてきた文字を貼ります。このスマホの今の記録は、映す記録に入れ替わります。</p><textarea id="lk" rows="3" aria-label="つなぐ文字" style="${f}"></textarea><div class="acts"><button class="pill pri" data-a="linkjoin">映す</button></div><p id="lm" role="status"></p>${b}`)},
+  async linknew(){$('#lm').textContent='作っています…';if(await window.PAN_LINK.create()){render();A.link()}else $('#lm').textContent='つながりませんでした。通信を確認して、もう一度押してください。'},
+  async linkjoin(){$('#lm').textContent='つないでいます…';const e=await window.PAN_LINK.join($('#lk').value);if(e)return $('#lm').textContent=e;$('#dlg').close();tab='today';cur=today();render();scrollTo(0,0)},
+  linkcopy(){const t=$('#lk');t.select();const no=()=>{$('#lm').textContent='文字を長押しして、全部コピーしてください。'};try{navigator.clipboard.writeText(t.value).then(()=>{$('#lm').textContent='コピーしました。'},no)}catch{no()}},
+  unlink(){window.PAN_LINK.leave();$('#dlg').close();render()},
   zoom(e){const b=e.b,k=book()[b],n=star(b);show(`<div class="zoom"><div class="hey">${img(b,k?'':'off')}${k?'<span class="say">わっしょい！</span>':''}</div><p class="st">${'★'.repeat(n)}${'☆'.repeat(4-n)}</p><h2>${k?BREAD[b][0]:'？？？'}</h2><p>${k?BREAD[b][1]:`${TIER[n]}パン。チェックを続けると、いつか焼けます。`}</p>${k?`<p><b>${k.length}回</b>焼きました。はじめては${k[0].slice(0,4)}年${jp(k[0])}</p>`:''}<button class="pill pri" data-a="cancel">閉じる</button></div>`)},
   tab(e){tab=e.t;if(tab==='today'||tab==='goals')cur=today();if(tab==='cal')mon=today().slice(0,7);render();scrollTo(0,0)},
   tog(e){toggle(e.id)},prev(){cur=add(cur,-1);render()},next(){if(cur<today())cur=add(cur,1);render()},
@@ -451,6 +458,7 @@ T.addEventListener('click',()=>{T.className='bye';setTimeout(()=>T.remove(),800)
 render();
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 connect();
+if(window.PAN_LINK&&/^#tunagu-/.test(location.hash)&&!PAN_LINK.on){$('#title')?.remove();const h=location.href;history.replaceState(null,'',location.pathname);A.link();$('#lk').value=h}
 }
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
