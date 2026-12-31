@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>きょうのパンを</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="touch.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="きょうのパンを"><meta name="theme-color" content="#ffd675"><meta name="robots" content="noindex">
+<script src="config.js"></script><script src="store.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf5e3,#2a1c14);--ink:light-dark(#4a2f22,#fbeedb);--sub:light-dark(#7d5a45,#d3b79c);--card:light-dark(#fffdf7,#3b2a1f);--hero:light-dark(#ffd675,#6a4413);--line:light-dark(#e8d5b5,#59412f);--brown:light-dark(#7a4b2f,#f0c48e);--onb:light-dark(#fffaf0,#2a1c14);
+--c0:light-dark(#fce5bb,#5a4220);--c1:light-dark(#fadde1,#5b333b);--c2:light-dark(#e8d8c6,#4d382a);--c3:light-dark(#e3ecc6,#3f4a26);--c4:light-dark(#e7dcef,#46385a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;word-break:auto-phrase}
+h1,h2,h3,p{margin:0}h2{font-size:20px;font-weight:900;margin:26px 0 10px}h2 small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.w{max-width:760px;margin:auto;padding-inline:16px}main{padding-bottom:110px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#note{padding-top:calc(8px + env(safe-area-inset-top,0px))!important;background:var(--brown);color:var(--onb);font-size:14px;padding:8px 16px;text-align:center}
+.hero{background:var(--hero);border-radius:0 0 34px 34px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 20px}
+.who{display:flex;gap:8px;overflow-x:auto;margin-bottom:8px;padding:2px}.who button{flex:none;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:99px;padding:4px 14px 4px 8px;border:3px solid transparent;font-weight:700;font-size:14px;line-height:1.2;text-align:left}.who img{width:40px;height:36px;object-fit:contain}.who small{display:block;font-size:13px;font-weight:500;color:var(--sub)}.who [aria-pressed=true]{border-color:var(--brown)}.who .inv{padding-inline:14px;background:none;border:2px dashed var(--brown)}.ro{margin-top:18px;color:var(--sub)}.tile:disabled,.row:disabled{color:inherit;cursor:default}
+.days{display:flex;align-items:center;justify-content:space-between}.days button{width:48px;font-size:26px;font-weight:900}.days button:disabled{opacity:.25}
+.days h1{font-size:22px;font-weight:900;text-align:center}
+.tray{margin:6px auto 12px;min-height:150px;border-radius:26px;background:var(--card);border:5px solid var(--brown);padding:10px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;max-width:460px}.tray p{text-align:center;font-weight:700}.tray button{width:78px;height:68px;padding:0}.tray img{width:100%;height:100%;object-fit:contain}.many button{width:58px;height:50px;min-height:50px}.tray .s3,.tray .s4{background:var(--hero);border-radius:16px}
+.gq{flex:none;width:84px}.q{position:relative;display:block;height:72px}.q b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:var(--brown)}.dim{opacity:.45}
+.hop{animation:hop .7s}@keyframes hop{30%{transform:translateY(-22px) rotate(-5deg)}60%{transform:translateY(0) rotate(4deg)}80%{transform:translateY(-8px)}}
+#fx{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border-radius:0;overflow:hidden;background:none}#fx::backdrop{background:#2a1c14}
+.fx{position:relative;width:100%;height:100%;overflow:hidden;color:#4a2f22;--bg1:#ffd675;--bg2:#ffbe55;--ray:#ffe7a8;background:radial-gradient(circle at 50% 42%,var(--bg1),var(--bg2));user-select:none;-webkit-user-select:none}
+.f2{--bg1:#ffd3dc;--bg2:#ff9fb4;--ray:#fff0f3}.f3{--bg1:#b3232f;--bg2:#4d0d1c;--ray:#f7b733;color:#fff6dc}.f4{--bg1:#4b2a86;--bg2:#140b33;color:#fff}
+.fx>i,.bits,.bits b,.rain{position:absolute;display:block;pointer-events:none}
+.rays{left:50%;top:42%;width:220vmax;height:220vmax;margin:-110vmax;border-radius:50%;background:repeating-conic-gradient(var(--ray) 0 9deg,transparent 9deg 20deg);opacity:.5;animation:fade .3s var(--t) backwards,spin 40s linear infinite}
+.f3 .rays{opacity:.6;animation-duration:.3s,22s}.f4 .rays{opacity:.8;background:repeating-conic-gradient(#ff5470 0 8deg,transparent 8deg 15deg,#ffa53d 15deg 23deg,transparent 23deg 30deg,#ffe14d 30deg 38deg,transparent 38deg 45deg,#58d68d 45deg 53deg,transparent 53deg 60deg,#4db8ff 60deg 68deg,transparent 68deg 75deg,#b98cff 75deg 83deg,transparent 83deg 90deg);animation-duration:.3s,14s}
+.glow{left:50%;top:42%;width:120vmin;height:120vmin;margin:-60vmin;border-radius:50%;background:radial-gradient(circle,#fffbe8 0 18%,#fffbe800 68%);animation:fade .4s var(--t) backwards}
+.f3 .glow,.f4 .glow{animation:fade .4s var(--t) backwards,breathe 1.6s calc(var(--t) + .4s) ease-in-out infinite alternate}
+.fx .oven{position:absolute;left:50%;top:42%;width:min(250px,62vw);margin:0;opacity:0;transform:translate(-50%,-50%);animation:oven var(--t) linear}
+.oven svg{position:relative;display:block;width:100%}.oven p{position:absolute;left:-60px;right:-60px;top:108%;text-align:center;font-weight:900;font-size:20px}
+.fire{position:absolute;left:22%;right:22%;top:28%;bottom:12%;border-radius:50% 50% 0 0;background:#ff9d2e;animation:fire .28s ease-in-out infinite alternate}
+.f2 .fire{animation:heat2 var(--t) linear}.f3 .fire{animation:heat3 var(--t) linear}.f4 .fire{animation:heat4 var(--t) linear}
+.f3 .oven svg,.f3 .fire{will-change:transform}.f2 .oven svg{animation:rock .3s ease-in-out infinite}.f3 .oven svg{animation:rock .2s ease-in-out infinite}.f4 .oven svg{animation:rock .5s ease-in-out 2,rock .24s 1s ease-in-out 4,rock .13s 1.96s linear infinite}
+.flash{inset:0;background:#fff;opacity:0;animation:flash .5s calc(var(--t) - .12s)}.f4 .flash{animation-duration:1s}.f1 .flash{display:none}
+.ring{left:50%;top:42%;width:60vmin;height:60vmin;margin:-30vmin;border:3vmin solid #fff;border-radius:50%;opacity:0;animation:ring .8s var(--t) ease-out}.two{animation-delay:calc(var(--t) + .25s)}
+.bits{left:50%;top:42%}.bits b,.rain{width:12px;height:16px;border-radius:3px;opacity:0;animation:burst 1.5s calc(var(--t) + var(--w)) cubic-bezier(.1,.7,.3,1)}.bits .o{border-radius:50%;width:12px;height:12px}.f1 .bits b{border-radius:50%;width:9px;height:9px;animation-duration:.9s}.f3 .bits b,.f4 .bits b{animation-duration:2.4s}
+.rain{top:-24px;animation:rain 3.4s calc(var(--t) + .5s + var(--w)) linear infinite}
+.got{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 20px 90px;font-weight:700}
+.got h2{font-size:28px;line-height:1.3;margin:6px 0 8px;animation:up .4s calc(var(--t) + .3s) backwards}.got p{max-width:22em;animation:up .4s calc(var(--t) + .45s) backwards}.got em{font-style:normal;font-weight:900;display:block;font-size:20px}
+.got .tier{font-size:20px;font-weight:900;animation:stamp .45s calc(var(--t) + .15s) backwards}.f2 .tier{font-size:26px}.f3 .tier{font-size:44px;line-height:1.1;color:#ffd84d}.f4 .tier{font-size:58px;line-height:1.1;background:linear-gradient(90deg,#ff8095,#ffc06a,#fff07a,#86efae,#82ccff,#d0b0ff,#ff8095);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:stamp .6s calc(var(--t) + .15s) backwards,slide 2s linear infinite}
+.hero-b{animation:out .6s var(--t) cubic-bezier(.2,1.6,.4,1) backwards}.hero-b img{display:block;width:min(270px,64vw);height:min(230px,54vw);object-fit:contain}.f3 .hero-b img,.f4 .hero-b img{width:min(330px,78vw);height:min(280px,64vw);animation:float 1.4s calc(var(--t) + .7s) ease-in-out infinite alternate}
+
+.f3 .txt,.f4 .txt,.f3 .tier,.f4 .tier::before{background:#1c0a1ed9}.f3 .txt,.f4 .txt{border-radius:26px;padding:10px 22px 14px;margin-top:8px;animation:up .4s calc(var(--t) + .3s) backwards}.f3 .tier{border-radius:99px;padding:6px 34px}.f4 .tier{position:relative}.f4 .tier::before{content:"";position:absolute;inset:-8px -20px;border-radius:99px;z-index:-1}.f4 .got{animation:quake .5s var(--t)}
+.next{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));font-weight:700;color:inherit;opacity:.85}
+.now{--t:0s!important}.now .oven{display:none}
+@keyframes fade{0%{opacity:0}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{to{transform:scale(1.18)}}
+@keyframes oven{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}14%,90%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+@keyframes rock{25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}@keyframes fire{to{transform:scaleY(.9);background:#ffc04d}}
+@keyframes heat2{0%,40%{background:#ff9d2e}70%,to{background:#ff7d9c}}@keyframes heat3{0%,25%{background:#ff9d2e}50%{background:#ff7d9c}75%,to{background:#ffe14d}}@keyframes heat4{0%,15%{background:#ff9d2e}30%{background:#ff7d9c}48%{background:#ffe14d}62%{background:#58d68d}76%{background:#4db8ff}90%,to{background:#e6d5ff}}
+@keyframes flash{25%{opacity:.9}}@keyframes ring{0%{opacity:.9;transform:scale(.1)}to{opacity:0;transform:scale(2.4)}}
+@keyframes burst{0%{opacity:1;transform:scale(.4)}60%{opacity:1}to{opacity:0;transform:translate(var(--x),calc(var(--y) + 16vmin)) rotate(var(--r))}}
+@keyframes rain{0%{opacity:1;transform:none}to{opacity:1;transform:translateY(106vh) rotate(var(--r))}}
+@keyframes up{0%{opacity:0;transform:translateY(24px)}}@keyframes stamp{0%{opacity:0;transform:scale(2.6)}}@keyframes slide{to{background-position:200%}}
+@keyframes out{0%{opacity:0;transform:scale(.1) rotate(-25deg)}}@keyframes float{to{transform:translateY(-12px) rotate(2deg)}}@keyframes quake{20%{transform:translate(-9px,5px)}40%{transform:translate(8px,-6px)}60%{transform:translate(-6px,-4px)}80%{transform:translate(5px,4px)}}
+.msg{text-align:center;font-weight:700;font-size:17px}.msg b{font-size:30px;font-weight:900}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{border-radius:22px;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:15px;line-height:1.35;border:3px solid transparent}
+.tile[aria-pressed=true]{border-color:var(--brown)}
+.tile img{width:82px;height:72px;object-fit:contain}
+.off{filter:brightness(0);opacity:.17}:root[data-theme=dark] .off,:root[data-theme=dark] .gh{opacity:.35}
+.pop{animation:pop .35s}@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}}
+.row{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 14px;border-radius:18px;margin-bottom:8px;font-weight:700}.row img{width:44px;height:40px;object-fit:contain;flex:none}.row span{flex:1}.row small{font-weight:500;font-size:13px;color:var(--sub);flex:none}
+.kx{background:var(--card)}.k0{background:var(--c0)}.k1{background:var(--c1)}.k2{background:var(--c2)}.k3{background:var(--c3)}.k4{background:var(--c4)}
+</style>
+<style>
+#title{position:fixed;inset:0;z-index:5;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 47%,#ffd98a,#d98232 70%);color:#4a2a18;padding:0;display:block;transition:opacity .4s .35s;user-select:none;-webkit-user-select:none}
+#title .sun{position:absolute;left:50%;top:50%;width:min(135vw,820px);height:min(100vw,560px);transform:translate(-50%,-50%);background:radial-gradient(closest-side,#fffbe6 0 45%,#fff3c4b3 68%,#fff3c400);transition:opacity .3s}#title.bye .sun{opacity:0}
+#title img{position:absolute;width:var(--s);height:var(--s);object-fit:contain;margin:calc(var(--s) / -2);transform:rotate(var(--a));transition:transform .5s cubic-bezier(.4,-.4,.7,1)}
+#title .r{position:absolute;inset:0;animation:bob 1.1s var(--d) ease-in-out infinite alternate}
+.logo{position:absolute;left:50%;top:43%;width:min(94vw,560px);transform:translate(-50%,-50%);display:block}.logo svg{display:block;width:100%;overflow:visible}
+.start{position:absolute;left:50%;top:calc(43% + min(94vw,560px) * .29 + 48px);transform:translate(-50%,-50%);background:#c93a22;border:5px solid #fff6dd;outline:5px solid #7a3f1d;border-radius:99px;width:min(214px,54vw);padding:13px 28px 11px;font-weight:900;font-size:min(38px,9.5vw);line-height:1;letter-spacing:.06em;color:#fff;animation:beat .8s ease-in-out infinite alternate}
+#title.bye{opacity:0;pointer-events:none}#title.bye img{transform:translate(var(--bx),var(--by)) rotate(calc(var(--a) * 9))}
+@keyframes bob{to{transform:translateY(-5px)}}@keyframes beat{to{transform:translate(-50%,-50%) scale(1.07)}}
+.start svg{display:block;width:100%}
+</style>
+<button id="title" aria-label="きょうのパンを はじめる"><span id="crowd" aria-hidden="true"></span><i class="sun"></i>
+<span class="logo" aria-hidden="true"><svg viewBox="0 0 610 352"><defs><g id="lt"><g transform="translate(118 98) rotate(-7) scale(1.2)"><path d="M-36.3 8.6 -39 -4.9Q-35.2 -6.1 -29.6 -7.5Q-24.1 -8.9 -17.4 -10.1Q-10.7 -11.2 -3.6 -12.2Q-5.4 -16 -7 -19.9Q-16.1 -18.5 -24.2 -16.8Q-32.3 -15 -37.6 -13.2L-41.2 -25.5Q-36.1 -27.3 -28.1 -29.1Q-20.2 -30.8 -11.2 -32.3Q-12.7 -37.9 -13.6 -43.5L1.7 -44.9Q2.1 -40.2 3.8 -34.5Q12.1 -35.7 19.6 -36.2Q27 -36.8 32.2 -36.8Q33.5 -36.8 34.6 -36.8Q35.6 -36.8 36.5 -36.7L36.7 -23.9H34.1Q29.3 -23.9 22.7 -23.4Q16.1 -22.9 8.7 -22Q10.6 -18 12.8 -14.1Q18.3 -14.6 23.5 -14.9Q28.6 -15.2 33 -15.2Q37.2 -15.2 40.5 -15L41.2 -1.5Q40.1 -1.5 38.7 -1.6Q37.3 -1.6 35.7 -1.6Q30 -1.6 22.1 -1Q24.8 2.1 27.7 4.7Q30.6 7.4 33.7 9.4L23.1 20.1Q18.4 16.8 13.6 11.9Q8.7 7 4.2 0.5Q-3.6 1.6 -11.2 2.8Q-18.9 4 -25.4 5.5Q-31.9 7 -36.3 8.6ZM12.6 44.9Q0.1 44.9 -9.2 42.4Q-18.6 39.9 -25.4 35.2Q-32.3 30.7 -37.4 24.2L-26.8 13.1Q-22.9 19 -16.6 22.7Q-10.3 26.4 -2.9 28.1Q4.4 29.8 11.3 29.8Q14.5 29.8 17.3 29.5Z"/></g><g transform="translate(222 108) rotate(-2) scale(1.15)"><path d="M-13 37.1Q-19.1 37.1 -24 34.7Q-28.9 32.2 -31.7 28Q-34.6 23.8 -34.6 18.4Q-34.6 12.3 -31.5 7.6Q-28.4 2.8 -22.9 0.1Q-17.5 -2.6 -10.5 -2.6Q-9.4 -2.6 -8.2 -2.6Q-9.1 -9.3 -10.9 -17.7Q-12.6 -26.1 -15.5 -35L-0.4 -37.1Q0.6 -34 1.6 -30.4Q2.5 -26.8 3.4 -22.9Q9 -23.9 15.6 -23.9Q23.1 -23.9 28.1 -22.3L27.9 -8.7Q24.4 -9.5 20.8 -9.9Q17.2 -10.2 13.9 -10.2Q9.5 -10.2 5.6 -9.6Q6.4 -4.6 6.9 0.3Q22.1 5.5 34.6 20L24.4 30.5Q20.1 25.3 16.1 21.6Q12.1 17.9 7.9 15.5Q7.6 21.9 5.5 26.1Q3.4 30.3 0.2 32.7Q-3 35.1 -6.5 36.1Q-10 37.1 -13 37.1ZM-21.1 18.5Q-21.1 20.7 -19.3 22Q-17.5 23.3 -14.5 23.3Q-6.6 23.3 -6.6 13.7Q-6.6 12.9 -6.8 11.1Q-8.8 10.9 -10.9 10.9Q-15.5 10.9 -18.3 13Q-21.1 15 -21.1 18.5Z"/></g><g transform="translate(318 88) rotate(2) scale(1.2)"><path d="M1.5 46.7 -11.9 35Q-3.6 32.2 3.5 28.3Q10.6 24.5 15.9 20Q21.2 15.6 24.1 11Q27.1 6.4 27.1 2.2Q27.1 -2.4 23.5 -4.5Q20 -6.6 13 -6.6Q7.9 -6.6 1.8 -5.5Q-4.4 -4.3 -10.9 -2.2Q-17.3 -0.1 -23.5 2.8Q-29.6 5.7 -34.7 9.2L-42.8 -5.5Q-37.2 -9.3 -29.9 -12.5Q-22.6 -15.8 -14.5 -18Q-6.3 -20.2 1.8 -21.1Q-5.5 -23.5 -12.2 -26.4Q-18.9 -29.2 -22.7 -31.8L-15.2 -46.7Q-9.6 -43.5 -3.4 -40.7Q2.9 -37.8 9.4 -35.9Q15.9 -34 22.1 -33.6L19.7 -21.1Q26.4 -20.2 31.6 -17.5Q36.8 -14.8 39.8 -9.9Q42.8 -5.1 42.8 2.2Q42.8 10.1 39.1 16.7Q35.4 23.4 29.4 28.8Q23.3 34.3 16 38.7Q8.7 43.2 1.5 46.7Z"/></g><g transform="translate(430 100) rotate(6) scale(1.2)"><path d="M23.1 40.7 8.4 30.8Q14.6 27.6 19.5 22.8Q24.4 18.1 27.3 12.2Q30.1 6.4 30.1 0.1Q30.1 -10 24.6 -16.9Q19.1 -23.8 9.5 -25.9Q9.6 -24.2 9.6 -22.6Q9.6 -11.8 6.6 -2Q3.6 7.7 -0.9 15.2Q-3.9 20.2 -8.2 24.5Q-12.5 28.7 -17.5 31.2Q-22.4 33.7 -27.4 33.7Q-33.5 33.7 -37.8 30.2Q-42 26.7 -44 20.8Q-46.1 15 -46.1 8Q-46.1 3.1 -44.5 -3.2Q-43 -9.5 -39.5 -16.1Q-36 -22.6 -30.5 -28.2Q-25.1 -33.8 -17.2 -37.2Q-9.4 -40.7 1.1 -40.7Q14.6 -40.7 24.8 -35.7Q34.9 -30.7 40.5 -21.1Q46.1 -11.5 46.1 2.1Q46.1 9.2 43.3 16.4Q40.5 23.5 35.3 29.7Q30.1 36 23.1 40.7ZM-31.1 8.1Q-31.1 11.6 -30.1 14.4Q-29.1 17.3 -26.6 17.3Q-25.4 17.3 -23.2 16.5Q-21.1 15.7 -18.2 12.9Q-15.5 10.1 -12.5 4.1Q-8.9 -3 -7.5 -10Q-6 -17 -6 -22.5Q-6 -24.1 -6.1 -25.6Q-12 -24 -16.8 -20.3Q-21.4 -16.5 -24.6 -11.6Q-28.2 -6.5 -29.6 -1Q-31.1 4.5 -31.1 8.1Z"/></g><g transform="translate(142 250) rotate(-5) scale(1.72)"><path d="M35.4 -23.2Q31.4 -23.2 28.6 -26Q25.7 -28.9 25.7 -32.9Q25.7 -37 28.6 -39.8Q31.4 -42.7 35.4 -42.7Q39.6 -42.7 42.4 -39.8Q45.1 -37 45.1 -32.9Q45.1 -28.9 42.4 -26Q39.6 -23.2 35.4 -23.2ZM28.9 41.5Q26.1 30.8 22.6 20.1Q19.1 9.5 15.2 -0.2Q11.4 -9.9 7.4 -17.9Q3.5 -26 -0.1 -31.8L14.9 -39.1Q19.1 -32.7 23.6 -24.1Q28.1 -15.5 32.3 -5.5Q36.6 4.4 40.3 14.9Q44.1 25.4 46.9 35.5ZM35.4 -29.7Q36.9 -29.7 37.8 -30.6Q38.6 -31.5 38.6 -32.9Q38.6 -34.2 37.8 -35.2Q36.9 -36.1 35.4 -36.1Q34.1 -36.1 33.2 -35.2Q32.3 -34.2 32.3 -32.9Q32.3 -31.5 33.2 -30.6Q34.1 -29.7 35.4 -29.7ZM-29.4 42.6 -46.9 35.4Q-41.1 24.6 -37.3 13.6Q-33.6 2.6 -31.3 -7.9Q-29 -18.4 -27.7 -27.8L-10.6 -24.4Q-11.5 -15.1 -13.9 -3.8Q-16.2 7.4 -20.1 19.4Q-24 31.4 -29.4 42.6Z"/></g><g transform="translate(306 252) rotate(1) scale(1.66)"><path d="M-15.8 -8Q-20.7 -14.5 -27 -19.9Q-33.2 -25.3 -39.7 -29L-28.2 -41.2Q-22 -37.5 -15.5 -32.3Q-9 -27.1 -3.5 -20ZM3 35Q-4.3 38.8 -9.7 40Q-15.1 41.2 -18.8 41.2Q-38.3 41.2 -43.6 20.1L-28.5 13.3Q-27.1 19 -24.5 21.6Q-21.9 24.2 -18 24.2Q-16.4 24.2 -12.6 23.2Q-8.8 22.2 -3.5 19.6Q1.7 17.1 7.7 12.5Q13.7 7.9 19.7 0.8Q25.7 -6.3 30.9 -16.5L43.6 -4.8V-4.7Q41.2 0.1 37.1 5.6Q32.9 11.1 27.5 16.5Q22.2 22 15.9 26.8Q9.7 31.5 3 35Z"/></g><g transform="translate(464 246) rotate(5) scale(1.72)"><path d="M2.1 45Q-2.6 45 -7.8 44.5Q-12.9 43.9 -17.5 42.5Q-22.2 41.1 -25.9 38.5Q-29.6 35.8 -31.7 31.6Q-33.9 27.5 -33.9 21.4Q-33.9 18.5 -33 15Q-32.1 11.6 -29.4 7.7Q-26.7 3.8 -21.4 -0.2Q-22.8 -3.5 -23.6 -7.4Q-24.4 -11.2 -24.4 -15.6Q-24.4 -16.5 -24.4 -17.3Q-28.5 -16.6 -32.2 -15.8Q-35.9 -14.9 -39 -14L-41.6 -27.2Q-37.6 -28.5 -32.6 -29.6Q-27.7 -30.8 -22.2 -31.7Q-21.4 -34.8 -20.2 -38.1Q-19.1 -41.4 -17.5 -45L-1.8 -42.1Q-3.8 -38.7 -5.6 -33.8Q3 -34.6 11.5 -35Q19.9 -35.4 27.1 -35.4Q30.9 -35.4 34.2 -35.3Q37.6 -35.2 40.3 -35L38.3 -21.5Q33.8 -21.8 28.1 -21.8Q19.9 -21.8 10.2 -21.2Q0.5 -20.6 -9 -19.5Q-9.1 -17.6 -9.1 -15.8Q-9.1 -11.5 -7.8 -7.9Q-1.1 -10.9 8 -13.8Q17.1 -16.6 29.1 -19.2L34.9 -4.5Q32.1 -4 27 -3Q21.9 -1.9 15.6 -0.3Q9.2 1.3 3.1 3.6Q7.4 5.8 12.1 7.2Q16.9 8.6 21.4 9.5L17.6 23.5Q8.8 22.2 1 19.3Q-6.8 16.4 -12.5 11.6Q-15.2 13.7 -16.7 16.1Q-18.3 18.6 -18.3 21.4Q-18.3 25.3 -13.1 27.7Q-7.9 30.1 1.6 30.1Q8.8 30.1 14.9 29.2Q21.1 28.3 27.3 26.3Q33.4 24.4 40.3 21.1L41.6 38.1Q34.6 40.5 28.5 42Q22.4 43.5 16.1 44.2Q9.8 45 2.1 45Z"/></g></g>
+<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="-48" x2="0" y2="48"><stop offset="0" stop-color="#f2a13a"/><stop offset=".5" stop-color="#d4621c"/><stop offset="1" stop-color="#9c3510"/></linearGradient></defs>
+<use href="#lt" fill="#5a2a12" stroke="#5a2a12" stroke-width="42" stroke-linejoin="round" y="9"/><use href="#lt" fill="#7a3f1d" stroke="#7a3f1d" stroke-width="42" stroke-linejoin="round"/><use href="#lt" fill="#fff4d6" stroke="#fff4d6" stroke-width="27" stroke-linejoin="round"/>
+<g stroke="#5a2510" stroke-width="5" stroke-linejoin="round" fill="url(#lg)" paint-order="stroke"><g transform="translate(118 98) rotate(-7) scale(1.2)"><path d="M-36.3 8.6 -39 -4.9Q-35.2 -6.1 -29.6 -7.5Q-24.1 -8.9 -17.4 -10.1Q-10.7 -11.2 -3.6 -12.2Q-5.4 -16 -7 -19.9Q-16.1 -18.5 -24.2 -16.8Q-32.3 -15 -37.6 -13.2L-41.2 -25.5Q-36.1 -27.3 -28.1 -29.1Q-20.2 -30.8 -11.2 -32.3Q-12.7 -37.9 -13.6 -43.5L1.7 -44.9Q2.1 -40.2 3.8 -34.5Q12.1 -35.7 19.6 -36.2Q27 -36.8 32.2 -36.8Q33.5 -36.8 34.6 -36.8Q35.6 -36.8 36.5 -36.7L36.7 -23.9H34.1Q29.3 -23.9 22.7 -23.4Q16.1 -22.9 8.7 -22Q10.6 -18 12.8 -14.1Q18.3 -14.6 23.5 -14.9Q28.6 -15.2 33 -15.2Q37.2 -15.2 40.5 -15L41.2 -1.5Q40.1 -1.5 38.7 -1.6Q37.3 -1.6 35.7 -1.6Q30 -1.6 22.1 -1Q24.8 2.1 27.7 4.7Q30.6 7.4 33.7 9.4L23.1 20.1Q18.4 16.8 13.6 11.9Q8.7 7 4.2 0.5Q-3.6 1.6 -11.2 2.8Q-18.9 4 -25.4 5.5Q-31.9 7 -36.3 8.6ZM12.6 44.9Q0.1 44.9 -9.2 42.4Q-18.6 39.9 -25.4 35.2Q-32.3 30.7 -37.4 24.2L-26.8 13.1Q-22.9 19 -16.6 22.7Q-10.3 26.4 -2.9 28.1Q4.4 29.8 11.3 29.8Q14.5 29.8 17.3 29.5Z"/></g><g transform="translate(222 108) rotate(-2) scale(1.15)"><path d="M-13 37.1Q-19.1 37.1 -24 34.7Q-28.9 32.2 -31.7 28Q-34.6 23.8 -34.6 18.4Q-34.6 12.3 -31.5 7.6Q-28.4 2.8 -22.9 0.1Q-17.5 -2.6 -10.5 -2.6Q-9.4 -2.6 -8.2 -2.6Q-9.1 -9.3 -10.9 -17.7Q-12.6 -26.1 -15.5 -35L-0.4 -37.1Q0.6 -34 1.6 -30.4Q2.5 -26.8 3.4 -22.9Q9 -23.9 15.6 -23.9Q23.1 -23.9 28.1 -22.3L27.9 -8.7Q24.4 -9.5 20.8 -9.9Q17.2 -10.2 13.9 -10.2Q9.5 -10.2 5.6 -9.6Q6.4 -4.6 6.9 0.3Q22.1 5.5 34.6 20L24.4 30.5Q20.1 25.3 16.1 21.6Q12.1 17.9 7.9 15.5Q7.6 21.9 5.5 26.1Q3.4 30.3 0.2 32.7Q-3 35.1 -6.5 36.1Q-10 37.1 -13 37.1ZM-21.1 18.5Q-21.1 20.7 -19.3 22Q-17.5 23.3 -14.5 23.3Q-6.6 23.3 -6.6 13.7Q-6.6 12.9 -6.8 11.1Q-8.8 10.9 -10.9 10.9Q-15.5 10.9 -18.3 13Q-21.1 15 -21.1 18.5Z"/></g><g transform="translate(318 88) rotate(2) scale(1.2)"><path d="M1.5 46.7 -11.9 35Q-3.6 32.2 3.5 28.3Q10.6 24.5 15.9 20Q21.2 15.6 24.1 11Q27.1 6.4 27.1 2.2Q27.1 -2.4 23.5 -4.5Q20 -6.6 13 -6.6Q7.9 -6.6 1.8 -5.5Q-4.4 -4.3 -10.9 -2.2Q-17.3 -0.1 -23.5 2.8Q-29.6 5.7 -34.7 9.2L-42.8 -5.5Q-37.2 -9.3 -29.9 -12.5Q-22.6 -15.8 -14.5 -18Q-6.3 -20.2 1.8 -21.1Q-5.5 -23.5 -12.2 -26.4Q-18.9 -29.2 -22.7 -31.8L-15.2 -46.7Q-9.6 -43.5 -3.4 -40.7Q2.9 -37.8 9.4 -35.9Q15.9 -34 22.1 -33.6L19.7 -21.1Q26.4 -20.2 31.6 -17.5Q36.8 -14.8 39.8 -9.9Q42.8 -5.1 42.8 2.2Q42.8 10.1 39.1 16.7Q35.4 23.4 29.4 28.8Q23.3 34.3 16 38.7Q8.7 43.2 1.5 46.7Z"/></g><g transform="translate(430 100) rotate(6) scale(1.2)"><path d="M23.1 40.7 8.4 30.8Q14.6 27.6 19.5 22.8Q24.4 18.1 27.3 12.2Q30.1 6.4 30.1 0.1Q30.1 -10 24.6 -16.9Q19.1 -23.8 9.5 -25.9Q9.6 -24.2 9.6 -22.6Q9.6 -11.8 6.6 -2Q3.6 7.7 -0.9 15.2Q-3.9 20.2 -8.2 24.5Q-12.5 28.7 -17.5 31.2Q-22.4 33.7 -27.4 33.7Q-33.5 33.7 -37.8 30.2Q-42 26.7 -44 20.8Q-46.1 15 -46.1 8Q-46.1 3.1 -44.5 -3.2Q-43 -9.5 -39.5 -16.1Q-36 -22.6 -30.5 -28.2Q-25.1 -33.8 -17.2 -37.2Q-9.4 -40.7 1.1 -40.7Q14.6 -40.7 24.8 -35.7Q34.9 -30.7 40.5 -21.1Q46.1 -11.5 46.1 2.1Q46.1 9.2 43.3 16.4Q40.5 23.5 35.3 29.7Q30.1 36 23.1 40.7ZM-31.1 8.1Q-31.1 11.6 -30.1 14.4Q-29.1 17.3 -26.6 17.3Q-25.4 17.3 -23.2 16.5Q-21.1 15.7 -18.2 12.9Q-15.5 10.1 -12.5 4.1Q-8.9 -3 -7.5 -10Q-6 -17 -6 -22.5Q-6 -24.1 -6.1 -25.6Q-12 -24 -16.8 -20.3Q-21.4 -16.5 -24.6 -11.6Q-28.2 -6.5 -29.6 -1Q-31.1 4.5 -31.1 8.1Z"/></g><g transform="translate(142 250) rotate(-5) scale(1.72)"><path d="M35.4 -23.2Q31.4 -23.2 28.6 -26Q25.7 -28.9 25.7 -32.9Q25.7 -37 28.6 -39.8Q31.4 -42.7 35.4 -42.7Q39.6 -42.7 42.4 -39.8Q45.1 -37 45.1 -32.9Q45.1 -28.9 42.4 -26Q39.6 -23.2 35.4 -23.2ZM28.9 41.5Q26.1 30.8 22.6 20.1Q19.1 9.5 15.2 -0.2Q11.4 -9.9 7.4 -17.9Q3.5 -26 -0.1 -31.8L14.9 -39.1Q19.1 -32.7 23.6 -24.1Q28.1 -15.5 32.3 -5.5Q36.6 4.4 40.3 14.9Q44.1 25.4 46.9 35.5ZM35.4 -29.7Q36.9 -29.7 37.8 -30.6Q38.6 -31.5 38.6 -32.9Q38.6 -34.2 37.8 -35.2Q36.9 -36.1 35.4 -36.1Q34.1 -36.1 33.2 -35.2Q32.3 -34.2 32.3 -32.9Q32.3 -31.5 33.2 -30.6Q34.1 -29.7 35.4 -29.7ZM-29.4 42.6 -46.9 35.4Q-41.1 24.6 -37.3 13.6Q-33.6 2.6 -31.3 -7.9Q-29 -18.4 -27.7 -27.8L-10.6 -24.4Q-11.5 -15.1 -13.9 -3.8Q-16.2 7.4 -20.1 19.4Q-24 31.4 -29.4 42.6Z"/></g><g transform="translate(306 252) rotate(1) scale(1.66)"><path d="M-15.8 -8Q-20.7 -14.5 -27 -19.9Q-33.2 -25.3 -39.7 -29L-28.2 -41.2Q-22 -37.5 -15.5 -32.3Q-9 -27.1 -3.5 -20ZM3 35Q-4.3 38.8 -9.7 40Q-15.1 41.2 -18.8 41.2Q-38.3 41.2 -43.6 20.1L-28.5 13.3Q-27.1 19 -24.5 21.6Q-21.9 24.2 -18 24.2Q-16.4 24.2 -12.6 23.2Q-8.8 22.2 -3.5 19.6Q1.7 17.1 7.7 12.5Q13.7 7.9 19.7 0.8Q25.7 -6.3 30.9 -16.5L43.6 -4.8V-4.7Q41.2 0.1 37.1 5.6Q32.9 11.1 27.5 16.5Q22.2 22 15.9 26.8Q9.7 31.5 3 35Z"/></g><g transform="translate(464 246) rotate(5) scale(1.72)"><path d="M2.1 45Q-2.6 45 -7.8 44.5Q-12.9 43.9 -17.5 42.5Q-22.2 41.1 -25.9 38.5Q-29.6 35.8 -31.7 31.6Q-33.9 27.5 -33.9 21.4Q-33.9 18.5 -33 15Q-32.1 11.6 -29.4 7.7Q-26.7 3.8 -21.4 -0.2Q-22.8 -3.5 -23.6 -7.4Q-24.4 -11.2 -24.4 -15.6Q-24.4 -16.5 -24.4 -17.3Q-28.5 -16.6 -32.2 -15.8Q-35.9 -14.9 -39 -14L-41.6 -27.2Q-37.6 -28.5 -32.6 -29.6Q-27.7 -30.8 -22.2 -31.7Q-21.4 -34.8 -20.2 -38.1Q-19.1 -41.4 -17.5 -45L-1.8 -42.1Q-3.8 -38.7 -5.6 -33.8Q3 -34.6 11.5 -35Q19.9 -35.4 27.1 -35.4Q30.9 -35.4 34.2 -35.3Q37.6 -35.2 40.3 -35L38.3 -21.5Q33.8 -21.8 28.1 -21.8Q19.9 -21.8 10.2 -21.2Q0.5 -20.6 -9 -19.5Q-9.1 -17.6 -9.1 -15.8Q-9.1 -11.5 -7.8 -7.9Q-1.1 -10.9 8 -13.8Q17.1 -16.6 29.1 -19.2L34.9 -4.5Q32.1 -4 27 -3Q21.9 -1.9 15.6 -0.3Q9.2 1.3 3.1 3.6Q7.4 5.8 12.1 7.2Q16.9 8.6 21.4 9.5L17.6 23.5Q8.8 22.2 1 19.3Q-6.8 16.4 -12.5 11.6Q-15.2 13.7 -16.7 16.1Q-18.3 18.6 -18.3 21.4Q-18.3 25.3 -13.1 27.7Q-7.9 30.1 1.6 30.1Q8.8 30.1 14.9 29.2Q21.1 28.3 27.3 26.3Q33.4 24.4 40.3 21.1L41.6 38.1Q34.6 40.5 28.5 42Q22.4 43.5 16.1 44.2Q9.8 45 2.1 45Z"/></g></g>
+<g transform="translate(548 74) rotate(9)"><path fill="#7a3f1d" stroke="#7a3f1d" stroke-width="12" stroke-linejoin="round" d="M-34-10c-12-22 8-36 34-36s46 14 34 36v40c0 6-3 9-9 9h-50c-6 0-9-3-9-9Z"/><path fill="#f0aa4d" d="M-34-10c-12-22 8-36 34-36s46 14 34 36v40c0 6-3 9-9 9h-50c-6 0-9-3-9-9Z"/><path fill="#fff8e6" d="M-26-13c-9-16 6-25 26-25s35 9 26 25v40c0 3-1 4-4 4h-44c-3 0-4-1-4-4Z"/><path fill="none" stroke="#e0402a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" d="m-20-2 14 16L24-24"/></g></svg></span>
+<span class="start" aria-hidden="true"><svg viewBox="0 0 414 104"><g fill="#7c1d0c" transform="translate(0 6)"><path transform="translate(45 52)" d="M3.4 44.7Q-5 44.7 -12.2 42.2Q-19.4 39.7 -25.2 35.6Q-31 31.4 -35.2 26.6L-25.2 10.7Q-24 14.1 -20.9 17.2Q-17.9 20.3 -13.8 22.7Q-9.6 25.1 -5.1 26.5Q-0.5 27.9 3.9 27.9Q10.5 27.9 14.4 25.8Q18.2 23.6 18.2 20Q18.2 17.2 16.5 15.4Q14.8 13.5 12.5 12.4Q10.2 11.2 8.6 10.3Q7.5 9.7 4.3 8.5Q1.1 7.2 -2.8 5.7Q-6.6 4.2 -10.1 2.9Q-13.6 1.5 -15.6 0.6Q-30.6 -6.1 -30.6 -20.1Q-30.6 -24.6 -28.8 -28.9Q-27.1 -33.3 -23.5 -36.9Q-19.9 -40.5 -14.2 -42.6Q-8.6 -44.7 -0.9 -44.7Q7.6 -44.7 14.2 -42.9Q20.9 -41 25.9 -38.2Q30.9 -35.4 34.6 -32.3L25.4 -16.9Q14.2 -27.9 0.2 -27.9Q-5.6 -27.9 -8.7 -26.7Q-11.8 -25.4 -12.8 -23.8Q-13.9 -22.3 -13.9 -21.3Q-13.9 -19.6 -12.6 -17.9Q-11.4 -16.2 -7 -14.3Q-5.1 -13.5 -2.1 -12.4Q1 -11.2 4.7 -9.8Q8.5 -8.4 12.1 -6.8Q15.8 -5.3 18.8 -3.7Q22.4 -1.7 26.1 1.2Q29.9 4.1 32.6 8.4Q35.3 12.6 35.3 18.7Q35.3 22.4 33.9 26.9Q32.4 31.3 28.9 35.4Q25.4 39.5 19.2 42.1Q13.1 44.7 3.4 44.7Z"/><path transform="translate(123 52)" d="M-9.2 44Q-9.9 35.4 -10.1 27.1Q-10.4 18.9 -10.4 11.6Q-10.4 -0.5 -9.9 -10.1Q-9.4 -19.8 -8.9 -26.8Q-17.5 -26.3 -25.6 -25.5Q-33.7 -24.7 -40.6 -23.4L-40.4 -40.1Q-28.7 -42.2 -16.4 -43.1Q-4.1 -44.1 8.2 -44.1Q17 -44.1 25.1 -43.7Q33.2 -43.3 40.5 -42.5L40.5 -25.2Q33.5 -26.3 25.3 -26.7Q17.1 -27.2 8.6 -27.2Q8.1 -20.4 7.7 -12Q7.3 -3.7 7.3 5.8Q7.3 14.3 7.8 23.8Q8.2 33.1 8.9 43.5Z"/><path transform="translate(203 52)" d="M-24.4 44.2 -41.5 41Q-36.7 21.6 -31.5 5.9Q-26.2 -9.8 -20.6 -21Q-15 -32.1 -9.1 -38.2Q-3.3 -44.3 2.6 -44.3Q14.5 -44.3 24.5 -22.2Q34.5 -0.2 41.5 41.6L23.8 44Q22.6 37.4 21.2 30.5Q19.8 23.5 18.3 16.9Q15.9 16.8 13.1 16.8Q8.2 16.8 2.8 17Q-2.7 17.2 -7.9 17.7Q-13.2 18.1 -17.7 18.6Q-19.6 25 -21.3 31.6Q-23.1 38.1 -24.4 44.2ZM-6 -14.2Q-8.2 -9.5 -11.9 1Q-7.6 0.5 -2.8 0.3Q2 0 6.6 0Q10.5 0 14.1 0.2Q12.7 -4.9 11.5 -8.9Q10.2 -12.9 9.2 -15.2Q7.1 -20.6 5.5 -22.8Q3.9 -25.1 2.2 -25.1Q0.4 -25.1 -1.4 -22.7Q-3.2 -20.4 -6 -14.2Z"/><path transform="translate(287 52)" d="M-31.4 43.6Q-31.7 36.8 -31.7 28.6Q-31.7 20.7 -31.4 11.8Q-31.1 2.9 -30.5 -6.2Q-29.9 -15.4 -28.9 -24.1Q-30.5 -23.7 -32 -23.4Q-33.4 -23 -34.6 -22.6L-39.7 -38.5Q-15.5 -44.2 0.6 -44.2Q33.3 -44.2 33.3 -19.3Q33.3 -7.6 25.5 -0.8Q17.7 6.1 2.6 7.9Q11.7 15.6 20.9 20.6Q30.2 25.5 39.7 28.9L28.7 43.6Q23.4 41.7 17.6 38.3Q11.8 34.9 6.1 30.8Q0.4 26.7 -4.8 22.5Q-9.9 18.3 -13.9 14.7Q-14 21.6 -14.1 28.7Q-14.1 35.7 -14.1 43.2L-14.7 43.8Q-18.5 43.8 -22.9 43.9Q-27.2 43.9 -30.7 44.2ZM-0.3 -28.3Q-3.1 -28.3 -6.1 -28Q-9.1 -27.8 -12.1 -27.4Q-12.5 -21.8 -12.8 -16.3Q-13.1 -10.9 -13.3 -5.5Q-8.9 -5.6 -3.8 -6.1Q1.4 -6.5 6 -7.9Q10.6 -9.2 13.5 -11.8Q16.5 -14.4 16.5 -18.7Q16.5 -23.7 12.4 -26Q8.3 -28.3 -0.3 -28.3Z"/><path transform="translate(369 52)" d="M-9.2 44Q-9.9 35.4 -10.1 27.1Q-10.4 18.9 -10.4 11.6Q-10.4 -0.5 -9.9 -10.1Q-9.4 -19.8 -8.9 -26.8Q-17.5 -26.3 -25.6 -25.5Q-33.7 -24.7 -40.6 -23.4L-40.4 -40.1Q-28.7 -42.2 -16.4 -43.1Q-4.1 -44.1 8.2 -44.1Q17 -44.1 25.1 -43.7Q33.2 -43.3 40.5 -42.5L40.5 -25.2Q33.5 -26.3 25.3 -26.7Q17.1 -27.2 8.6 -27.2Q8.1 -20.4 7.7 -12Q7.3 -3.7 7.3 5.8Q7.3 14.3 7.8 23.8Q8.2 33.1 8.9 43.5Z"/></g><g fill="#fff"><path transform="translate(45 52)" d="M3.4 44.7Q-5 44.7 -12.2 42.2Q-19.4 39.7 -25.2 35.6Q-31 31.4 -35.2 26.6L-25.2 10.7Q-24 14.1 -20.9 17.2Q-17.9 20.3 -13.8 22.7Q-9.6 25.1 -5.1 26.5Q-0.5 27.9 3.9 27.9Q10.5 27.9 14.4 25.8Q18.2 23.6 18.2 20Q18.2 17.2 16.5 15.4Q14.8 13.5 12.5 12.4Q10.2 11.2 8.6 10.3Q7.5 9.7 4.3 8.5Q1.1 7.2 -2.8 5.7Q-6.6 4.2 -10.1 2.9Q-13.6 1.5 -15.6 0.6Q-30.6 -6.1 -30.6 -20.1Q-30.6 -24.6 -28.8 -28.9Q-27.1 -33.3 -23.5 -36.9Q-19.9 -40.5 -14.2 -42.6Q-8.6 -44.7 -0.9 -44.7Q7.6 -44.7 14.2 -42.9Q20.9 -41 25.9 -38.2Q30.9 -35.4 34.6 -32.3L25.4 -16.9Q14.2 -27.9 0.2 -27.9Q-5.6 -27.9 -8.7 -26.7Q-11.8 -25.4 -12.8 -23.8Q-13.9 -22.3 -13.9 -21.3Q-13.9 -19.6 -12.6 -17.9Q-11.4 -16.2 -7 -14.3Q-5.1 -13.5 -2.1 -12.4Q1 -11.2 4.7 -9.8Q8.5 -8.4 12.1 -6.8Q15.8 -5.3 18.8 -3.7Q22.4 -1.7 26.1 1.2Q29.9 4.1 32.6 8.4Q35.3 12.6 35.3 18.7Q35.3 22.4 33.9 26.9Q32.4 31.3 28.9 35.4Q25.4 39.5 19.2 42.1Q13.1 44.7 3.4 44.7Z"/><path transform="translate(123 52)" d="M-9.2 44Q-9.9 35.4 -10.1 27.1Q-10.4 18.9 -10.4 11.6Q-10.4 -0.5 -9.9 -10.1Q-9.4 -19.8 -8.9 -26.8Q-17.5 -26.3 -25.6 -25.5Q-33.7 -24.7 -40.6 -23.4L-40.4 -40.1Q-28.7 -42.2 -16.4 -43.1Q-4.1 -44.1 8.2 -44.1Q17 -44.1 25.1 -43.7Q33.2 -43.3 40.5 -42.5L40.5 -25.2Q33.5 -26.3 25.3 -26.7Q17.1 -27.2 8.6 -27.2Q8.1 -20.4 7.7 -12Q7.3 -3.7 7.3 5.8Q7.3 14.3 7.8 23.8Q8.2 33.1 8.9 43.5Z"/><path transform="translate(203 52)" d="M-24.4 44.2 -41.5 41Q-36.7 21.6 -31.5 5.9Q-26.2 -9.8 -20.6 -21Q-15 -32.1 -9.1 -38.2Q-3.3 -44.3 2.6 -44.3Q14.5 -44.3 24.5 -22.2Q34.5 -0.2 41.5 41.6L23.8 44Q22.6 37.4 21.2 30.5Q19.8 23.5 18.3 16.9Q15.9 16.8 13.1 16.8Q8.2 16.8 2.8 17Q-2.7 17.2 -7.9 17.7Q-13.2 18.1 -17.7 18.6Q-19.6 25 -21.3 31.6Q-23.1 38.1 -24.4 44.2ZM-6 -14.2Q-8.2 -9.5 -11.9 1Q-7.6 0.5 -2.8 0.3Q2 0 6.6 0Q10.5 0 14.1 0.2Q12.7 -4.9 11.5 -8.9Q10.2 -12.9 9.2 -15.2Q7.1 -20.6 5.5 -22.8Q3.9 -25.1 2.2 -25.1Q0.4 -25.1 -1.4 -22.7Q-3.2 -20.4 -6 -14.2Z"/><path transform="translate(287 52)" d="M-31.4 43.6Q-31.7 36.8 -31.7 28.6Q-31.7 20.7 -31.4 11.8Q-31.1 2.9 -30.5 -6.2Q-29.9 -15.4 -28.9 -24.1Q-30.5 -23.7 -32 -23.4Q-33.4 -23 -34.6 -22.6L-39.7 -38.5Q-15.5 -44.2 0.6 -44.2Q33.3 -44.2 33.3 -19.3Q33.3 -7.6 25.5 -0.8Q17.7 6.1 2.6 7.9Q11.7 15.6 20.9 20.6Q30.2 25.5 39.7 28.9L28.7 43.6Q23.4 41.7 17.6 38.3Q11.8 34.9 6.1 30.8Q0.4 26.7 -4.8 22.5Q-9.9 18.3 -13.9 14.7Q-14 21.6 -14.1 28.7Q-14.1 35.7 -14.1 43.2L-14.7 43.8Q-18.5 43.8 -22.9 43.9Q-27.2 43.9 -30.7 44.2ZM-0.3 -28.3Q-3.1 -28.3 -6.1 -28Q-9.1 -27.8 -12.1 -27.4Q-12.5 -21.8 -12.8 -16.3Q-13.1 -10.9 -13.3 -5.5Q-8.9 -5.6 -3.8 -6.1Q1.4 -6.5 6 -7.9Q10.6 -9.2 13.5 -11.8Q16.5 -14.4 16.5 -18.7Q16.5 -23.7 12.4 -26Q8.3 -28.3 -0.3 -28.3Z"/><path transform="translate(369 52)" d="M-9.2 44Q-9.9 35.4 -10.1 27.1Q-10.4 18.9 -10.4 11.6Q-10.4 -0.5 -9.9 -10.1Q-9.4 -19.8 -8.9 -26.8Q-17.5 -26.3 -25.6 -25.5Q-33.7 -24.7 -40.6 -23.4L-40.4 -40.1Q-28.7 -42.2 -16.4 -43.1Q-4.1 -44.1 8.2 -44.1Q17 -44.1 25.1 -43.7Q33.2 -43.3 40.5 -42.5L40.5 -25.2Q33.5 -26.3 25.3 -26.7Q17.1 -27.2 8.6 -27.2Q8.1 -20.4 7.7 -12Q7.3 -3.7 7.3 5.8Q7.3 14.3 7.8 23.8Q8.2 33.1 8.9 43.5Z"/></g></svg></span></button>
+<div id="note" role="status" hidden></div>
+<main id="view"></main>
+<style>
+.top{padding-top:calc(22px + env(safe-area-inset-top,0px))}.top h1{font-size:32px;font-weight:900;line-height:1.1}.top p{color:var(--sub);margin-top:6px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:18px 0;margin-top:20px}
+.shelf button{font-size:13px;font-weight:700;line-height:1.3;padding:0;display:flex;flex-direction:column;justify-content:flex-end}.shelf img{width:84px;height:78px;object-fit:contain;object-position:bottom;display:block;margin:auto auto 0}.shelf span{width:100%;height:50px;border-top:8px solid var(--brown);padding:6px 2px 0}
+.pick{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}.pick button{padding:6px;border-radius:16px;border:3px solid transparent}.pick img{width:56px;height:52px}.pick [aria-pressed=true]{border-color:var(--brown)}
+.zoom{text-align:center}.zoom img{width:220px;height:200px;object-fit:contain}.zoom h2{font-size:24px;margin:4px 0 8px}.zoom .st{font-size:22px;letter-spacing:4px;color:var(--brown)}.zoom .pill{margin-top:16px}.zoom b{font-size:20px}details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}summary::after{content:"＋";margin-left:8px}details[open] summary::after{content:"−"}details p{margin:0 0 8px;max-width:60ch}dialog ol{padding-left:22px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal b{text-align:center;font-size:13px}
+.cal button{background:var(--card);border-radius:12px;padding:3px 1px;height:62px;font-size:13px;font-weight:700;display:flex;flex-direction:column;align-items:center;line-height:1.2}.cal button:disabled{opacity:.4;cursor:default}.cal img{width:100%;height:38px;object-fit:contain}.cal .now{box-shadow:inset 0 0 0 2.5px var(--brown)}.cal em{font-style:normal;margin:auto;color:var(--sub);font-weight:500}
+.bar{margin-bottom:12px;font-size:15px;font-weight:700}.bar p{display:flex;justify-content:space-between;gap:10px}.track{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.track i{display:block;height:100%;background:var(--brown);border-radius:9px}
+.seg{display:flex;gap:8px;margin:16px 0}.seg button{flex:1;border-radius:99px;background:var(--card);font-weight:700}.seg [aria-pressed=true]{background:var(--brown);color:var(--onb)}
+.goal{border-radius:26px;padding:16px;margin-bottom:12px;position:relative}.goal header{display:flex;gap:10px;align-items:center}.goal h3{font-size:19px;font-weight:900;line-height:1.3;flex:1}.goal header img{width:84px;height:76px;object-fit:contain;flex:none}
+.goal ul{list-style:none;margin:8px 0;padding:0}.goal li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px}.goal li small{font-size:13px;color:var(--sub);flex:none}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.pill{background:var(--card);border-radius:99px;padding:6px 18px;font-weight:700}.pill[aria-pressed=true],.pri{background:var(--brown);color:var(--onb)}
+.num{background:var(--card);border-radius:16px;padding:12px;margin:8px 0 12px}.num form{display:flex;gap:8px;margin-top:8px}.num input,dialog input,dialog select{background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:6px 10px;font-size:16px;width:100%}.num small{color:var(--sub);font-size:14px}
+dialog{border:0;border-radius:26px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));padding:20px;max-height:88dvh;overflow:auto}dialog::backdrop{background:#2a1c14aa}
+.ed{border-top:2px solid var(--line);padding:12px 0}.ed div{display:grid;grid-template-columns:1fr 84px 60px;gap:8px;margin-top:8px}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}nav div{display:flex;max-width:760px;margin:auto}nav button{flex:1;padding:6px 0 8px;font-size:13px;font-weight:700;color:var(--sub);line-height:1.2}nav img{display:block;height:34px;width:46px;object-fit:contain;margin:0 auto 2px;opacity:.45}nav [aria-current=page]{color:var(--ink)}nav [aria-current=page] img{opacity:1}nav img.off{opacity:.15}nav [aria-current=page] img.off{opacity:.4}
+</style>
+<nav aria-label="画面"><div id="nav"></div></nav>
+<dialog id="fx" aria-label="焼けたパン" aria-live="polite"></dialog>
+<dialog id="dlg" aria-label="目標を編集"></dialog>
+<script>
+{
+const BREAD={
+shoku:['しょくぱんを','朝の顔。頭のバターは寝ぐせかくし。'],melon:['めろんぱんを','メロンは入っていない。本人も気にしている。'],croissant:['くろわっさんを','歩くたびに、ぱらぱら落とす。'],france:['ふらんすぱんを','かたいのは皮だけ。中身はふわふわ。'],cornet:['ちょこころねを','どちらから食べるか、いつも見守っている。'],an:['あんぱんを','おへそのごまがチャームポイント。'],curry:['かれーぱんを','揚げたてがいちばん元気。'],cream:['くりーむぱんを','手のひらみたいな形。ハイタッチが得意。'],bagel:['べーぐるを','ゆでてから焼く。二度の試練をこえた。'],pretzel:['ぷれっつぇるを','腕を組んで、いつも考えごと。'],koppe:['こっぺぱんを','なんでもはさむ、心の広いやつ。'],mie:['やまがたしょくぱんを','ふたをせずに焼いたから、頭がもこもこ。本名はぱんどみ。'],campagne:['いなかぱんを','どっしり落ち着いた長老。本名はかんぱーにゅ。',2],cinnamon:['しなもんろーるを','うずまきを見つめると、眠くなる。'],danish:['いちごのさくさくぱんを','いちごをのせた、おしゃれさん。本名はでにっしゅ。',2],chocolat:['さくさくちょこぱんを','中にチョコの棒が2本。本名はぱんおしょこら。',2],butter:['ばたーろーるを','バターは友だち。はなさない。'],muffin:['いんぐりっしゅまふぃんを','帽子を取ると、意外と平ら。',2],jam:['いちごじゃむぱんを','笑うとジャムがこぼれる。'],cheese:['ちーずぱんを','とろける前髪がじまん。'],budou:['ぶどうぱんを','つぶの数は、毎日ちがう。'],mushi:['むしぱんを','蒸気の中でのんびり育った。'],chip:['ちょこちっぷぱんを','つぶつぶは増えてもよい。'],french:['ふれんちとーすとを','たまごのお風呂に一晩つかった。'],shiro:['しろぱんを','ほっぺたのやわらかさは一番。'],chigiri:['ちぎりぱんを','4人でひとつ。ちぎられても仲よし。',2],shio:['しおぱんを','底のかりかりに、バターがしみている。'],roll:['ろーるぱんを','くるくる巻かれて、ごきげん。'],marble:['まーぶるぱんを','同じ模様は、ふたつとない。',2],hotdog:['ほっとどっぐを','上も下も、しゃべる。',2],sand:['さんどいっちを','はさまれているほうが落ち着く。'],wiener:['ういんなーぱんを','毛布みたいにくるまっている。'],brioche:['こっくぱんを','卵とバターたっぷりの料理長。本名はぶりおっしゅ。',2],choco:['ちょこぱんを','中まで全部チョコ色。'],
+a1:['まるぱんを','まんまる。転がるとなかなか止まらない。',1],
+a2:['あげぱんを','給食の日は、朝から人気者。',1],
+a3:['めーぷるぱんを','甘い香りで、ちょうが寄ってくる。',2],
+a4:['くるみぱんを','花の形に、くるみが5つ。',1],
+a5:['みるくぱんを','牛乳を飲んで、背をのばし中。',1],
+a6:['ここあぱんを','冬になると、よくしゃべる。',1],
+a7:['ごまぱんを','ごまは全部、自分で並べた。',1],
+a8:['めろんぱんのかわを','中身は旅に出ている。',2],
+a9:['くりすますぱんを','12月になると、そわそわする。本名はぱねっとーね。',3],
+a10:['おうかんぱんを','頭の穴は、王冠のあかし。本名はくぐろふ。',3],
+a11:['ゆきやまぱんを','雪は粉砂糖。登ると甘い。本名はぱんどーろ。',3],
+a12:['ついすとぱんを','ねじれているのは体だけ。性格はまっすぐ。',1],
+a13:['まるごとーすとを','どこから食べても、まんなかはバター。',1],
+a14:['きりこみぱんを','3本の切りこみは、おしゃれのつもり。本名はぶれっど。',1],
+a15:['はちみつぱんを','みつばちに、弟子入りしたことがある。',3],
+a16:['みるくふらんすを','かたいのに、中身は甘い。',1],
+a17:['きなこぱんを','くしゃみは厳禁。',1],
+a18:['まめぱんを','節分の日は、かくれている。',1],
+a19:['かまどぱんを','かまどの一番奥が、指定席。',1],
+a20:['ぱんのみみを','うわさ話は、全部きこえている。',2],
+a21:['ばにらぱんを','黒いつぶつぶは、香りのもと。',1],
+a22:['かふぇおれぱんを','朝は苦め、夜は甘め。',2],
+a23:['こーひーろーるを','うずまきのおかげで、いつも目がぱっちり。',2],
+a24:['まっちゃぱんを','正座が得意。足はないけれど。',1],
+b1:['べーこんえぴを','麦の穂の形。ちぎって仲間に配る。',3],
+b2:['あんばたーを','甘いとしょっぱいの、名コンビ。',2],
+b3:['めんたいふらんすを','ぴりっとした話が得意。',2],
+b4:['ぴざぱんを','のびるチーズは、切れるまで待つ。',3],
+b5:['こーんまよぱんを','つぶの数を、かぞえられるのがきらい。',1],
+b6:['たまごさんどを','中身がこぼれないように、いつも慎重。',1],
+b7:['ぱにーにを','しま模様は、鉄板でついた日焼け。',2],
+b8:['ぴたぱんを','ポケットに、なんでも入れてしまう。',2],
+b9:['らいむぎぱんを','無口だが、かむほど味が出る。',1],
+b10:['ちーずふらんすを','頭が割れるほど、チーズが好き。',2],
+b11:['がーりっくとーすとを','香りだけで、来たことがわかる。',1],
+b12:['おおきなちぎりぱんを','9人家族。点呼に時間がかかる。',2],
+b13:['おにおんぱんを','切ると、こちらが泣かされる。',1],
+b14:['はんばーがーを','口を大きくあけて、待っている。',2],
+b15:['かつさんどを','勝負の日の朝に、よく会う。',3],
+b16:['ちょこくろを','ポケットのチョコは、だれにもあげない。',1],
+b17:['すこーんを','お茶の時間に、おくれたことがない。',2],
+b18:['くりぱんを','とがった頭は、秋の目印。',1],
+b19:['もちもちぱんを','おすと、ゆっくりもどる。',1],
+b20:['ちょこめろんぱんを','めろんぱんの、少しおとなないとこ。',3],
+b21:['あっぷるでにっしゅを','りんごは毎朝、並べなおしている。',3],
+b22:['ぶるーべりーぱんを','夜でも、遠くまで見える。',3],
+b23:['とまとふぉかっちゃを','太陽の下で、のびのび育った。',2],
+b24:['しちゅーぱんを','寒い日ほど、人が集まる。',3],
+c1:['つなまよぱんを','海の話をはじめると、長い。',1],
+c2:['はむちーずぱんを','ウインクは、三日れんしゅうした。',2],
+c3:['うぐいすぱんを','春になると、つい歌ってしまう。',2],
+c4:['じゃがばたーぱんを','北のほうの生まれ。',2],
+c5:['べーこんちーずぱんを','焼ける音まで、おいしい。',1],
+c6:['くりーむちーずぱんを','ふんわりした返事しかしない。',1],
+c7:['れもんぱんを','すっぱい顔は、一度もしたことがない。',2],
+c8:['めんたいちーずぱんを','熱いのに、ぴりぴりしている。',2],
+c9:['ごぼうぱんを','頭のごぼうに、鳥がとまる。',2],
+c10:['くるみれーずんを','森でひろったものは、全部入れた。',2],
+c11:['よもぎぱんを','野原でひるねするのが日課。',1],
+c12:['ぶどうしょくぱんを','ぶどうぱんの、背の高い兄。',1],
+c13:['つつみぴざを','中になにがいるかは、ひみつ。本名はかるつぉーね。',3],
+c14:['ちーずふぉんでゅぱんを','みんなが、なにかをつけに来る。',3],
+c15:['もんぶらんぱんを','頂上の栗は、だれにもゆずらない。',3],
+c16:['ばななぱんを','熟すほど、やさしくなる。',1],
+c17:['まっちゃあんぱんを','京ことばを、少しだけ話せる。',3],
+c18:['はーぶふぉかっちゃを','深呼吸したくなる、いい香り。',2],
+c19:['かすたーどぱんを','おなかの中は、いつも満タン。',1],
+c20:['おーつぱんを','朝のジョギングを、かかさない。',1],
+c21:['ちーずたるとぱんを','パンかお菓子か、まだ迷っている。',3],
+c22:['しなもんついすとを','おどりだすと、粉が舞う。',1],
+c23:['はむたまごさんどを','どちらが主役かで、毎日もめる。',2],
+c24:['ばたーさんどぱんを','はさんだバターは、多いほどよい。',2],
+d1:['ちーずかれーぱんを','かれーぱんの、ぜいたくな休日。',2],
+d2:['ぶらっくぺっぱーふらんすを','はくしょん、が口ぐせ。',2],
+d3:['くりーむぱいぱんを','さくさくの中に、とろとろをかくす。',2],
+d4:['めんたいばたーを','バターがとけるまでが、勝負。',2],
+d5:['しゅがーばたーを','じゃりっとした甘さが、わすれられない。',1],
+d6:['よもぎあんぱんを','口をあけると、あんこが見える。',2],
+d7:['あーもんどぱんを','頭のアーモンドは、花びらのつもり。',1],
+d8:['とろとろちーずぱんを','さわると、しばらく離れない。本名はちーずくっちゃ。',2],
+d9:['ぶどうでにっしゅを','まんなかを見つめると、目がまわる。',3],
+d10:['ごましょくぱんを','切っても切っても、ごま。',2],
+d11:['ばたーくろわっさんを','焼きたては、足音までさくさく。本名はばたーみらじゅ。',1],
+d12:['ちーずふぉかっちゃを','四角いけれど、性格はまるい。',2],
+d13:['くりーむちーずでにっしゅを','まんなかの席は、いつもチーズ。',3],
+d14:['ころっけさんどを','商店街で育った。',2],
+d15:['めーぷるとーすとを','しみこむまで、じっと待つのがこつ。',3],
+d16:['くるみちーずを','山小屋で、旅人を待っている。',3],
+d17:['おーつむぎぱんを','早寝早起き、朝はしっかり。',1],
+d18:['ちょこまーぶるぱんを','うずの中に、ひみつの地図がある。',2],
+d19:['ちーずぱにーにを','はさまれて、とけて、しあわせ。',2],
+d20:['くりかすたーどを','栗のぼうしがお気に入り。',3],
+d21:['みるくしょくぱんを','しょくぱんの、色白な妹。本名はみるくぱんどみ。',1],
+d22:['ちーずころねを','しっぽの先まで、チーズ入り。',2],
+d23:['しなもんぷれっつぇるを','砂糖をまとった、おしゃれな考えごと。',3],
+d24:['はむさんどを','薄いハムを、何枚も重ねる努力家。',1],
+sakura:['さくらあんぱんを','春の夜にだけ、かまどの奥で咲く。',3],matcha:['まっちゃくりーむぱんを','ひと口で、背すじがのびる。',3],ice:['こおりのべーぐるを','焼いたのに冷たい。だれにも理由がわからない。',4],magma:['まぐまかれーぱんを','辛さ、測定不能。',4],night:['よぞらくろわっさんを','はがれた皮は、流れ星になる。',4],ghost:['おばけしろぱんを','食べようとすると、少しすける。',4],
+gold:['きんのしょくぱんを','焼けた瞬間、かまどが光った。',4],rainbow:['にじいろめろんぱんを','見た人は、次の日もがんばれるという。',4],galaxy:['ぎんがおうかんぱんを','穴の中に、星がひとつ生まれた。',4],diamond:['だいやのぷれっつぇるを','かたすぎて、だれもかじれない。',4]};
+const ALL=Object.keys(BREAD),star=b=>BREAD[b][2]||1,KEYS=ALL.filter(b=>star(b)===1),TIER={1:'ふつう',2:'めずらしい',3:'レア',4:'げきレア'},OF=t=>ALL.filter(b=>star(b)===t);
+// 1日14項目で、7割(10個)なら約8〜10か月、半分だと1年前後で全種類そろうように決めた値。
+// ODDS=出る確率、CEIL=その段階の新しいパンがこの回数出なければ、次は必ず出す
+const ODDS={4:.003,3:.02,2:.09},CEIL={4:430,3:145,2:79,1:54};
+const hash=t=>{let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);return(h^h>>>13)>>>0};
+const FREQ={day:'毎日',week:'週',month:'月',year:'年',once:'1回だけ'};
+const SLOT=['朝','日中','夜'];
+const DEFAULT=[];
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const p2=n=>String(n).padStart(2,'0'),key=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,D=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return key(d)},today=()=>key(new Date());
+const WD='日月火水木金土',PASS=.7;
+let tab='today',cur=today(),seen=cur,mon=cur.slice(0,7),seg=0,draft=null,pop='',days={},plan=null,DB=null,fresh=false,bad='',canWrite=true,ready=false,wait=[];
+// P: 人ごとの記録。me=自分、who=いま見ている人。days と plan は who のものを指す
+let me='me',who='me',P={me:{days,plan}},NAMES={};
+const use=id=>{who=id;days=P[id].days;plan=P[id].plan},as=(id,f)=>{const w=who;use(id);const v=f();use(w);return v},mine=()=>who===me&&canWrite;
+const icon=id=>BREAD[P[id].plan?.icon]?P[id].plan.icon:id===me?'shoku':KEYS[hash(id)%KEYS.length],has=(id,b)=>as(id,()=>!!book()[b]),av=id=>img(icon(id),P[id].plan?.icon||has(id,icon(id))?'':'off'),name=id=>id===me?'じぶん':NAMES[id]||'もう1人';
+const people=()=>Object.keys(P).filter(id=>id!==me||canWrite).sort((a,b)=>(b===me)-(a===me)||(a<b?-1:1));
+const goals=()=>(Array.isArray(plan?.goals)?plan.goals:DEFAULT);
+const items=()=>goals().flatMap(g=>g.items.map(i=>({...i,c:g.c,g:g.id})));
+const daily=()=>items().filter(i=>i.f==='day');
+const img=(b,cls='')=>`<img src="img/${BREAD[b]?b:'shoku'}.webp" alt="" loading="lazy" class="${cls}">`;
+const done=(id,k)=>days[k]?.done?.[id]===true;
+const rate=k=>{const base=days[k]?.d||daily().map(i=>i.id),n=base.filter(i=>done(i,k)).length;return{n,all:base.length,need:Math.max(1,Math.ceil(base.length*PASS-1e-9))}};
+const baked=k=>{const r=rate(k);return r.all>0&&r.n>=r.need};
+const perfect=k=>{const r=rate(k);return r.all>0&&r.n===r.all};
+const got=k=>{const o=days[k]?.drops||{},f=perfect(k);return Object.keys(o).filter(i=>BREAD[o[i]]&&(i==='_all'?f:done(i,k))).map(i=>o[i])};
+const period=(f,k)=>{if(f==='week'){const s=add(k,-((D(k).getDay()+6)%7));return[s,add(s,6)]}if(f==='month')return[k.slice(0,7)+'-01',k.slice(0,7)+'-31'];if(f==='year')return[k.slice(0,4)+'-01-01',k.slice(0,4)+'-12-31'];if(f==='once')return['0','9'];return[k,k]};
+const hits=(i,k)=>{const[a,b]=period(i.f,k);return Object.keys(days).filter(x=>x>=a&&x<=b&&done(i.id,x)).sort()};
+const flabel=i=>i.f==='day'||i.f==='once'?FREQ[i.f]:`${FREQ[i.f]}${i.n}回`;
+const jp=k=>{const d=D(k);return`${d.getMonth()+1}月${d.getDate()}日(${WD[d.getDay()]})`};
+
+function note(){const t=bad;$('#note').hidden=!t;$('#note').textContent=t}
+// 書き込みは文書ごとに1件ずつ。updateで差分だけ混ぜるので、別端末の記録を上書きしない
+const queue={},pend={};
+const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?merge(o[k]||{},b[k]):b[k];return o};
+const overlay=(id,v)=>(pend[id]||[]).reduce(merge,v||{});
+function save(id,patch){
+  if(!DB)return;
+  const ref=DB.doc('people/'+me+(id==='plan'?'':'/days/'+id.slice(2)));
+  (pend[id]??=[]).push(patch);
+  const off=()=>{pend[id]=pend[id].filter(x=>x!==patch)};
+  queue[id]=(queue[id]||Promise.resolve()).then(async()=>{
+    for(let n=0;n<2;n++)try{
+      try{await ref.update(patch)}catch(e){if(e?.code!=='invalid_argument')throw e;await ref.set(patch)}
+      off();if(bad.startsWith('保存')){bad='';note()}return;
+    }catch(e){if(n||e?.code!=='unavailable'){off();bad=e?.code==='invalid_argument'?'保存できませんでした。編集者として招待されていないと、見ることしかできません。':'保存できませんでした。通信を確認して、もう一度チェックしてください。';note();return}await new Promise(r=>setTimeout(r,600+Math.random()*600))}
+  });
+}
+function setPlan(o){P[me].plan=merge(P[me].plan||{},o);if(who===me)plan=P[me].plan;save('plan',o)}
+function mark(id,k,v,drops){
+  const d=daily().map(i=>i.id),o={date:k,d,done:{[id]:v},...(drops?{drops}:{})};
+  days[k]=merge(days[k]||{},o);save('d-'+k,o);
+}
+// 1つクリアするごとに1回ひく。どの項目でも確率は同じ
+function draw(){
+  const F=new Set(Object.values(P[me].days).flatMap(d=>Object.values(d.drops||{}))),c={...P[me].plan?.g},f=14/Math.min(40,Math.max(5,daily().length));
+  let t=0,L;
+  for(const q of[4,3,2,1])if(!t){L=OF(q).filter(b=>!F.has(b));if(L.length&&(c['t'+q]||0)+1>=CEIL[q]/f)t=q}
+  if(!t){const x=Math.random(),a=ODDS[4]*f,b=a+ODDS[3]*f,m=b+ODDS[2]*f;t=x<a?4:x<b?3:x<m?2:1;L=OF(t)}
+  const b=L[Math.random()*L.length|0],isNew=!F.has(b);
+  for(const q of[1,2,3,4])c['t'+q]=(c['t'+q]||0)+1;
+  if(isNew)c['t'+t]=0;
+  setPlan({since:P[me].plan?.since||today(),g:c});
+  return{b,isNew};
+}
+function toggle(id){
+  if(!mine())return;
+  if(!ready){wait.push([id,cur]);bad='記録を読み込んでいます。終わりしだい、チェックを反映します。';note();return}
+  const i=items().find(x=>x.id===id);if(!i)return;
+  const h=hits(i,cur);
+  if(done(id,cur))mark(id,cur,false);
+  else if(i.f!=='day'&&i.n===1&&h.length)h.forEach(k=>mark(id,k,false));
+  else{
+    // チェックを外して付けなおしても、引きなおしにはならない
+    const[a,z]=period(i.f,cur),had=Object.keys(days).filter(k=>k>=a&&k<=z&&days[k].drops?.[id]).length;
+    const w=had>=i.n?null:draw();
+    mark(id,cur,true,w&&{[id]:w.b});pop=id;
+    const G=w?[w]:[];
+    if(G.length)gift(G);
+  }
+  render();pop='';
+}
+// 演出。手に入れたパンを1つずつ見せる。タップで早送り、もう一度で次へ
+const SHOW={1:{t:.55,stay:1500,n:12,c:['#fff','#ffe9b0','#e39a3b']},2:{t:1,stay:2200,n:30,c:['#fff','#ff7d9c','#ffd23f','#5bc8c0']},3:{t:1.9,n:60,c:['#ffd23f','#fff3b0','#ff8a3d','#fff']},4:{t:3.4,n:110,c:['#ff5470','#ffa53d','#ffe14d','#58d68d','#4db8ff','#b98cff','#fff']}};
+let Q=[],tm,shown=0;
+function gift(G){Q.push(...G);if(!$('#fx').open)play()}
+function play(){
+  clearTimeout(tm);const x=Q.shift(),d=$('#fx');
+  if(!x){if(d.open)d.close();d.innerHTML='';return}
+  const n=star(x.b),S=SHOW[n],g=x.isNew&&as(me,goals).find(g=>g.b===x.b),R=Math.random;
+  const bits=Array.from({length:S.n},(_,i)=>{const a=R()*6.283,l=(n>2?30:20)+R()*(n>2?62:34);return`<b style="--x:${(Math.cos(a)*l).toFixed(1)}vmin;--y:${(Math.sin(a)*l-8).toFixed(1)}vmin;--r:${R()*900|0}deg;--w:${(R()*.25).toFixed(2)}s;background:${S.c[i%S.c.length]}"${i%3?'':' class="o"'}></b>`}).join('');
+  const rain=n===4?Array.from({length:36},(_,i)=>`<b class="rain" style="left:${R()*100|0}%;--r:${R()*900|0}deg;--w:${(R()*3).toFixed(2)}s;background:${S.c[i%S.c.length]}"></b>`).join(''):'';
+  d.innerHTML=`<div class="fx f${n}" style="--t:${S.t}s"><i class="rays"></i><i class="glow"></i>
+  <div class="oven"><i class="fire"></i><svg viewBox="0 0 200 170" aria-hidden="true"><path fill="#8a4b32" fill-rule="evenodd" d="M12 162V92a88 80 0 0 1 176 0v70ZM48 146h104v-46a52 48 0 0 0-104 0Z"/><path fill="none" stroke="#6d3825" stroke-width="4" d="M14 120h32M154 120h32M22 78l28 10M178 78l-28 10M56 40l17 23M144 40l-17 23M100 14v36"/><path fill="none" stroke="#c98a5e" stroke-width="8" d="M48 146v-46a52 48 0 0 1 104 0v46"/><path fill="#5b2f20" d="M4 146h192v18H4z"/></svg><p>${n===4?'かまどのようすが…！？':n===3?'かまどが光っている…':n===2?'おや…？':''}</p></div>
+  <i class="flash"></i><i class="ring"></i>${n>2?'<i class="ring two"></i>':''}<div class="bits">${bits}</div>${rain}
+  <div class="got"><p class="tier">${TIER[n]}</p><div class="hero-b">${img(x.b).replace('loading="lazy"','')}</div><div class="txt"><h2 style="word-break:keep-all${BREAD[x.b][0].length>9?';font-size:22px':''}">${BREAD[x.b][0]}<br>焼きました！</h2><p>${x.isNew?'<em>はじめて！</em>':''}${n>1||x.isNew?BREAD[x.b][1]:''}</p>${g?`<p>目標「${esc(g.t)}」のパンが現れました！</p>`:''}</div></div>
+  <button class="next">${Q.length?'次のパンへ':'タップで進む'}</button></div>`;
+  if(!d.open)d.showModal();
+  shown=performance.now()+S.t*1000+250;
+  if(S.stay)tm=setTimeout(play,S.t*1000+S.stay+(g?1200:0));
+}
+function skip(){
+  if(performance.now()>=shown)return play();
+  $('#fx .fx').classList.add('now');shown=0;clearTimeout(tm);
+  const n=+$('#fx .fx').className.match(/f(\d)/)[1];if(SHOW[n].stay)tm=setTimeout(play,SHOW[n].stay);
+}
+function tile(i){
+  const on=done(i.id,cur);
+  return`<button class="tile k${i.c}" data-a="tog" data-id="${esc(i.id)}" id="t-${esc(i.id)}" ${mine()?'':'disabled'} aria-pressed="${on}">${on?img(days[cur]?.drops?.[i.id]||i.b,pop===i.id?'pop':''):`<span class="q">${img('shoku','off')}<b>？</b></span>`}<span>${esc(i.t)}</span></button>`}
+function row(i){
+  const h=hits(i,cur),on=h.length>=i.n;
+  return`<button class="row k${i.c}" data-a="tog" data-id="${esc(i.id)}" id="t-${esc(i.id)}" ${mine()?'':'disabled'} aria-pressed="${on||done(i.id,cur)}">${img(on||done(i.id,cur)?Object.keys(days).sort().reverse().map(k=>done(i.id,k)&&days[k].drops?.[i.id]).find(Boolean)||i.b:'shoku',on||done(i.id,cur)?'':'off')}<span>${esc(i.t)}</span><small>${i.f==='once'?(on?jp(h[0])+'に達成':'1回だけ'):`${i.f==='month'?'今月':i.f==='week'?'今週':'今年'}${h.length}/${i.n}`}</small></button>`}
+function bar(){
+  const L=people();
+  return`<div class="who scroll" aria-label="見る人">${L.map(id=>as(id,()=>{const r=rate(today());return`<button data-a="who" data-id="${esc(id)}" id="w-${esc(id)}" aria-pressed="${id===w0}">${av(id)}<span>${esc(name(id))}<small>今日 ${r.n}/${r.all}</small></span></button>`})).join('')}${L.length<2&&canWrite&&window.PAN_SHARED?'<button data-a="invite" class="inv">＋招待</button>':''}${canWrite?'<button data-a="icons" class="inv">アイコン</button>':''}</div>`}
+let w0='me';
+const V={
+today(){
+  const r=rate(cur),G=got(cur),t=today();
+  return`<div class="hero"><div class="w">${bar()}<div class="days"><button data-a="prev" aria-label="前の日">‹</button><h1>${cur===t?'今日 ':''}${jp(cur)}</h1><button data-a="next" aria-label="次の日" ${cur>=t?'disabled':''}>›</button></div>
+  <div class="tray ${G.length>8?'many':''}">${G.length?G.map(b=>`<button data-a="zoom" data-b="${b}" aria-label="${BREAD[b][0]}" class="s${star(b)}">${img(b)}</button>`).join(''):`<p>${!daily().length&&mine()?'まず「目標」で、毎日やることを<br>登録しましょう':mine()?'1つクリアするごとに、<br>ランダムでパンが1つ焼けます':'まだパンはありません'}</p>`}</div>
+  <p class="msg"><b>${r.n}</b> / ${r.all}個${perfect(cur)?'　ぜんぶ達成':mine()&&r.all?`　あと${r.all-r.n}個でぜんぶ達成`:''}</p></div></div>
+  <div class="w">${mine()?'':`<p class="ro">${esc(name(who))}さんの記録です。見るだけで、変更はできません。</p>`}${SLOT.map((x,w)=>{const l=daily().filter(i=>(i.w??2)===w).sort((a,b)=>(a.o||0)-(b.o||0));return l.length?`<h2>${x}</h2><div class="tiles">${l.map(tile).join('')}</div>`:''}).join('')}</div>`},
+shelf(){
+  const B=book(),c=Object.keys(B).length;
+  return`<div class="w top">${bar()}<h1>パン図鑑</h1><p>${ALL.length}種類のうち${c}種類を見つけました。チェック1つにつき1回、ランダムで焼けます。</p><div class="track"><i style="width:${c/ALL.length*100}%"></i></div>${odds()}${[1,2,3,4].map(q=>[TIER[q]+'ぱんを',OF(q)]).map(([t,L])=>`<h2>${t}<small>${L.filter(b=>B[b]).length}/${L.length}</small></h2><div class="shelf">${L.map(b=>`<button data-a="zoom" data-b="${b}" id="z-${b}" aria-label="${B[b]?BREAD[b][0]:'まだ見つけていないパン'}">${img(b,B[b]?'':'off')}<span>${B[b]?BREAD[b][0]:'？？？'}</span></button>`).join('')}</div>`).join('')}</div>`},
+cal(){
+  const[y,m]=mon.split('-').map(Number),last=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7,t=today();
+  const ks=Array.from({length:last},(_,i)=>`${mon}-${p2(i+1)}`),rec=Object.keys(days).filter(k=>Object.values(days[k].done||{}).some(Boolean)).sort(),first=rec[0];
+  const el=ks.filter(k=>first&&k>=first&&k<=t),bk=el.filter(baked).length;
+  const st=daily().map(i=>({...i,n:el.filter(k=>done(i.id,k)).length})).sort((a,b)=>a.n-b.n);
+  return`<div class="w top">${bar()}<div class="days"><button data-a="pm" aria-label="前の月">‹</button><h1>${y}年${m}月</h1><button data-a="nm" aria-label="次の月" ${mon>=t.slice(0,7)?'disabled':''}>›</button></div>
+  <div class="cal" style="margin-top:12px">${[...'月火水木金土日'].map(x=>`<b>${x}</b>`).join('')}${'<span></span>'.repeat(lead)}${ks.map(k=>{const r=rate(k);return`<button data-a="go" data-k="${k}" class="${k===t?'now':''}" ${k>t?'disabled':''} aria-label="${jp(k)} ${r.n}/${r.all}">${+k.slice(8)}${(g=>g.length?img(g.sort((a,b)=>star(b)-star(a))[0],baked(k)?'':'dim'):r.n?`<em>${r.n}/${r.all}</em>`:'')(got(k))}</button>`}).join('')}</div>
+  <h2>毎日の項目の達成率<small>できていない順</small></h2>${el.length?`<p style="margin-bottom:14px">記録を始めてからの${el.length}日中、7割以上できた日は${bk}日です。</p>`+st.map(i=>`<div class="bar"><p><span>${esc(i.t)}</span><span>${i.n}/${el.length}日</span></p><div class="track"><i style="width:${i.n/el.length*100}%"></i></div></div>`).join(''):'<p>この月の記録はまだありません。</p>'}</div>`},
+goals(){
+  const B=book();
+  return`<div class="w top">${bar()}<h1>今年の目標</h1><div class="seg">${['容姿編','生活編'].map((x,i)=>`<button data-a="seg" data-i="${i}" aria-pressed="${seg===i}">${x}</button>`).join('')}</div>${goals().filter(g=>g.s===seg).map(g=>{const a=plan?.ach?.[g.id];return`<section class="goal k${g.c}"><header><h3>${esc(g.t)}</h3>${B[g.b]?img(g.b):`<span class="q gq" role="img" aria-label="まだ手に入れていないパン">${img(g.b,'off')}<b>？</b></span>`}</header><ul>${g.items.filter(i=>i.f==='day').map(i=>`<li><span>${esc(i.t)}</span><small>毎日・${SLOT[i.w??2]}</small></li>`).join('')}</ul>${g.items.filter(i=>i.f!=='day').map(i=>row({...i,c:'x'})).join('')}${g.num?num(g):''}${!mine()?(a?`<b>達成しました</b>`:''):`<div class="acts"><button class="pill" data-a="ach" data-id="${esc(g.id)}" aria-pressed="${!!a}">${a?'達成しました':'達成にする'}</button><button class="pill" data-a="edit" data-id="${esc(g.id)}">編集</button></div>`}</section>`}).join('')}${mine()?`<div class="acts"><button class="pill pri" data-a="addgoal">＋ 目標を追加</button><button class="pill" data-a="backup">引き継ぎ・バックアップ</button></div>`:''}</div>`}
+};
+function odds(){const n=as(who,()=>daily().length),f=14/Math.min(40,Math.max(5,n)),p=x=>(x*100).toFixed(1)+'%';return`<details><summary>出る確率と、集まる目安</summary><p>ふつう ${p(1-(ODDS[2]+ODDS[3]+ODDS[4])*f)}、めずらしい ${p(ODDS[2]*f)}、レア ${p(ODDS[3]*f)}、げきレア ${p(ODDS[4]*f)}。</p><p>新しいパンがしばらく出ないと、次は必ず新しいパンが出ます。どの項目をクリアしても、確率は同じです。</p><p>毎日7割できれば約8〜10か月、半分だと1年前後で全種類そろう計算です。</p></details>`}
+function book(){const B={};Object.keys(days).sort().forEach(k=>got(k).forEach(b=>{(B[b]??=[]).push(k)}));return B}
+function show(h){$('#dlg').innerHTML=h;if(!$('#dlg').open)$('#dlg').showModal()}
+function latest(id){const k=Object.keys(days).filter(k=>typeof days[k].num?.[id]==='number').sort().pop();return k?{k,v:days[k].num[id]}:null}
+function num(g){
+  const l=latest(g.id),v=l?.v||0,rest=Math.max(0,g.num.goal-v),[y,m]=g.num.by.split('-').map(Number),n=new Date(),start=Math.max(n.getFullYear()*12+n.getMonth(),2027*12),left=Math.max(1,y*12+m-1-start+1),u=g.num.unit,f=x=>x.toLocaleString('ja-JP')+u;
+  return`<div class="num"><b>${f(v)}</b> / ${f(g.num.goal)}<div class="track"><i style="width:${Math.min(100,v/g.num.goal*100)}%"></i></div><small>${rest?`残り${f(rest)}。${y}年${m}月まで${left}か月、月平均${u==='円'?f(Math.ceil(rest/left)):(rest/left).toFixed(1)+u}`:'目標に届きました'}${l?`(${jp(l.k)}更新)`:''}</small>${!mine()?'':`<form data-id="${g.id}"><input id="n-${g.id}" inputmode="numeric" aria-label="今の合計(${u})" placeholder="今の合計(${u})"><button class="pill pri" style="flex:none">記録</button></form>`}</div>`}
+function render(){
+  const a=document.activeElement?.id,typing=document.activeElement?.matches('#view input')&&document.activeElement.value;
+  if(typing)return;
+  w0=who;$('#view').innerHTML=V[tab]();
+  const M=as(me,book);
+  $('#nav').innerHTML=[['today','チェック','shoku'],['shelf','図鑑','melon'],['cal','カレンダー','bagel'],['goals','目標','curry']].map(([k,t,b])=>`<button id="nav-${k}" data-a="tab" data-t="${k}" ${tab===k?'aria-current="page"':''}>${img(b,M[b]?'':'off')}${t}</button>`).join('');
+  if(a)document.getElementById(a)?.focus({preventScroll:true});
+}
+function drawDlg(){
+  $('#dlg').innerHTML=`<h2 style="margin-top:0">${goals().some(g=>g.id===draft.id)?'目標を編集':'目標を追加'}</h2><input id="e-t" aria-label="目標" placeholder="目標（例：毎日ストレッチする）" value="${esc(draft.t)}">${draft.items.map((i,x)=>`<div class="ed"><input id="e-${x}" data-x="${x}" data-p="t" aria-label="やること" placeholder="やること" value="${esc(i.t)}"><div><select id="f-${x}" data-x="${x}" data-p="f" aria-label="頻度">${Object.entries({day:'毎日',week:'毎週',month:'毎月',year:'毎年',once:'1回だけ'}).map(([k,v])=>`<option value="${k}" ${i.f===k?'selected':''}>${v}</option>`).join('')}</select>${['week','month','year'].includes(i.f)?`<select id="c-${x}" data-x="${x}" data-p="n" aria-label="回数">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${i.n===n?'selected':''}>${n}回</option>`).join('')}</select>`:i.f==='day'?`<select id="c-${x}" data-x="${x}" data-p="w" aria-label="時間帯">${SLOT.map((v,n)=>`<option value="${n}" ${(i.w??2)===n?'selected':''}>${v}</option>`).join('')}</select>`:'<span></span>'}<button data-a="del" data-x="${x}">削除</button></div></div>`).join('')}<div class="acts"><button class="pill" style="background:var(--bg)" data-a="add">やることを追加</button>${goals().some(g=>g.id===draft.id)?`<button class="pill" style="background:var(--bg)" data-a="delgoal">${draft.sure?'本当に削除する':'この目標を削除'}</button>`:''}</div><div class="acts" style="margin-top:18px;justify-content:flex-end"><button class="pill" style="background:var(--bg)" data-a="cancel">やめる</button><button class="pill pri" data-a="ok">保存</button></div>`;
+  if(!$('#dlg').open)$('#dlg').showModal();
+}
+function canPlan(){if(DB&&!fresh){bad='まだ最新の記録を読み込み中です。少し待ってからもう一度押してください。';note();return false}return true}
+const A={
+  who(e){if(P[e.id]){use(e.id);render()}},
+  icons(){show(`<h2 style="margin-top:0">じぶんのアイコン</h2><p>手に入れたパンから選べます。${Object.keys(as(me,book)).length?'':'まず1つチェックして、パンを焼きましょう。'}</p><div class="shelf pick">${as(me,()=>{const B=book();return ALL.filter(b=>B[b])}).map(b=>`<button data-a="icon" data-b="${b}" aria-label="${BREAD[b][0]}" aria-pressed="${b===icon(me)}">${img(b)}</button>`).join('')}</div><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button></div>`)},
+  icon(e){if(!canPlan())return;setPlan({icon:e.b,since:P[me].plan?.since||today()});$('#dlg').close();render()},
+  invite(){show(`<h2 style="margin-top:0">もう1人を招待する</h2><ol><li>この画面の共有メニューを開く</li><li>相手のメールアドレスを入れて招待する</li><li>相手もチェックするなら「編集者」、見るだけなら「閲覧者」を選ぶ</li></ol><p>相手が一度チェックすると、上に2人のアイコンが並び、おたがいの記録を見られます。招待した人には、目標も記録もすべて見えます。</p><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill pri" data-a="cancel">閉じる</button></div>`)},
+  zoom(e){const b=e.b,k=book()[b],n=star(b);show(`<div class="zoom">${img(b,k?'':'off')}<p class="st">${'★'.repeat(n)}${'☆'.repeat(4-n)}</p><h2>${k?BREAD[b][0]:'？？？'}</h2><p>${k?BREAD[b][1]:`${TIER[n]}パン。チェックを続けると、いつか焼けます。`}</p>${k?`<p><b>${k.length}回</b>焼きました。はじめては${k[0].slice(0,4)}年${jp(k[0])}</p>`:''}<button class="pill pri" data-a="cancel">閉じる</button></div>`)},
+  tab(e){tab=e.t;if(tab==='today'||tab==='goals')cur=today();if(tab==='cal')mon=today().slice(0,7);render();scrollTo(0,0)},
+  tog(e){toggle(e.id)},prev(){cur=add(cur,-1);render()},next(){if(cur<today())cur=add(cur,1);render()},
+  pm(){const d=D(mon+'-01');d.setMonth(d.getMonth()-1);mon=key(d).slice(0,7);render()},nm(){const d=D(mon+'-01');d.setMonth(d.getMonth()+1);mon=key(d).slice(0,7);render()},
+  go(e){cur=e.k;tab='today';render();scrollTo(0,0)},seg(e){seg=+e.i;render()},
+  ach(e){if(!canPlan())return;const v=plan?.ach?.[e.id]?null:today();setPlan({ach:{[e.id]:v}});render()},
+  edit(e){if(!canPlan())return;draft=JSON.parse(JSON.stringify(goals().find(g=>g.id===e.id)));drawDlg()},
+  del(e){draft.items.splice(+e.x,1);drawDlg()},
+  add(){const used=new Set(items().map(i=>i.b)),b=KEYS.find(k=>!used.has(k))||KEYS[Math.random()*KEYS.length|0];draft.items.push({id:'x'+Date.now().toString(36),t:'',f:'day',n:1,w:2,b});drawDlg();$('#e-'+(draft.items.length-1)).focus()},
+  cancel(){$('#dlg').close()},
+  addgoal(){if(!canPlan())return;const u=new Set(goals().map(g=>g.b)),L=KEYS.filter(b=>!u.has(b)),b=L[Math.random()*L.length|0];draft={id:'g'+Date.now().toString(36),s:seg,c:goals().filter(g=>g.s===seg).length%5,b,t:'',items:[{id:'x'+Date.now().toString(36),t:'',f:'day',n:1,w:0,b}]};drawDlg()},
+  delgoal(){if(!draft.sure){draft.sure=1;return drawDlg()}const gs=goals().filter(g=>g.id!==draft.id);setPlan({goals:gs});$('#dlg').close();render()},
+  backup(){const t=JSON.stringify({pan:1,plan:{...P[me].plan,goals:as(me,goals)},days:P[me].days});show(`<h2 style="margin-top:0">引き継ぎ・バックアップ</h2><p>目標、チェックの記録、集めたパンが全部入ったデータです。</p><div class="acts" style="margin:10px 0 18px"><button class="pill pri" data-a="copy">データをコピー</button></div><p><b>データを入れる</b><br>コピーしたデータを貼るか、ファイルを選びます。</p><textarea id="bk" rows="3" aria-label="引き継ぎデータ" style="width:100%;font-size:16px;margin:8px 0;background:var(--bg);border:2px solid var(--line);border-radius:12px;color:inherit"></textarea><input id="bf" type="file" accept=".json,.txt,application/json" aria-label="ファイルを選ぶ"><p id="bm" role="status"></p><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button><button class="pill pri" data-a="restore">入れる</button></div>`);bk0=t},
+  copy(){const f=()=>{$('#bk').value=bk0;$('#bk').select();$('#bm').textContent='下の欄にデータを出しました。全部選んでコピーしてください。'};try{navigator.clipboard.writeText(bk0).then(()=>{$('#bm').textContent='コピーしました。'},f)}catch{f()}},
+  async restore(){const m=x=>{$('#bm').textContent=x};if(!canPlan()||!ready)return m('読み込み中です。少し待ってからもう一度押してください。');
+    try{const f=$('#bf').files[0],o=JSON.parse(f?await f.text():$('#bk').value);if(o?.pan!==1||!Array.isArray(o.plan?.goals)||typeof o.days!=='object')throw 0;
+      const K=/^\d{4}-\d\d-\d\d$/,D0=Object.entries(o.days).filter(([k,v])=>K.test(k)&&v&&typeof v==='object');
+      setPlan(o.plan);for(const[k,v]of D0){P[me].days[k]=merge(P[me].days[k]||{},v);save('d-'+k,{...v,date:k})}
+      use(me);render();m(`引き継ぎました。目標${o.plan.goals.length}個、記録${D0.length}日分です。`)}catch{m('データを読めませんでした。全部コピーできているか確かめてください。')}},
+  ok(){draft.items=draft.items.filter(i=>i.t.trim());if(!draft.t.trim())return $('#e-t').focus();delete draft.sure;const gs=goals().some(g=>g.id===draft.id)?goals().map(g=>g.id===draft.id?draft:g):[...goals(),draft];setPlan({goals:gs});$('#dlg').close();render()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
+$('#fx').addEventListener('click',skip);$('#fx').addEventListener('cancel',e=>{e.preventDefault();skip()});
+$('#dlg').addEventListener('close',()=>{draft=null});
+$('#dlg').addEventListener('input',e=>{if(!draft)return;const{x,p}=e.target.dataset;if(!p){draft.t=e.target.value;return}const i=draft.items[x];i[p]=p==='n'||p==='w'?+e.target.value:e.target.value;if(p==='f'){if(i.f==='day'||i.f==='once')i.n=1;drawDlg();$('#f-'+x).focus()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input'),v=Number(i.value.normalize('NFKC').replace(/[,円冊\s]/g,''));if(!i.value.trim()||!Number.isFinite(v)||v<0){i.focus();return}const k=today(),id=f.dataset.id;days[k]={date:k,done:{},...days[k],num:{...days[k]?.num,[id]:v}};save('d-'+k,{date:k,num:{[id]:v}});i.value='';render()});
+document.addEventListener('visibilitychange',()=>{const t=today();if(!document.hidden&&t!==seen){if(cur===seen)cur=t;seen=t;render()}});
+let want='',bk0='';
+function flush(){const w=wait;wait=[];const c=cur,u=who;if(w.length){use(me);for(const[id,k]of w){cur=k;toggle(id)}cur=c;use(P[u]?u:me);render()}}
+async function connect(){
+  let mineIn=false;const go=()=>{if(!ready&&mineIn&&fresh){ready=true;if(bad.startsWith('記録を読み込んで')){bad='';note()}flush()}};
+  const slow=setTimeout(()=>{bad='記録をまだ読み込めていません。表示が古い可能性があります。';note()},10000);
+  const fail=()=>{clearTimeout(slow);DB=null;ready=true;flush();bad='この画面では記録を保存できません。Claudeにログインして開いてください。';note()};
+  try{
+    const[db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]),id=await user?.id();
+    if(!db||!id)return fail();
+    canWrite=(await user.can?.('data.write'))!==false;
+    P[id]=P.me;if(id!=='me')delete P.me;if(who==='me')who=id;me=id;use(P[want]?want:who);
+    DB=db;const subbed={},ok=()=>{clearTimeout(slow);if(!bad.startsWith('保存')){bad='';note()}};
+    const sub=u=>{if(subbed[u])return;subbed[u]=1;
+      db.collection('people/'+u+'/days').onSnapshot(s=>{
+        const n={};s.docs.forEach(d=>n[d.id]=d.data());if(u===me)for(const id in pend)if(id!=='plan'&&pend[id].length)n[id.slice(2)]=overlay(id,n[id.slice(2)]);
+        if(s.metadata.fromCache)for(const k in P[u].days)n[k]??=P[u].days[k];else if(u===me){ok();mineIn=true}
+        P[u].days=n;use(who);render();if(u===me)go();
+      },u===me?fail:()=>{})};
+    sub(me);
+    db.collection('people').onSnapshot(s=>{
+      s.docs.forEach(d=>{P[d.id]??={days:{},plan:null};P[d.id].plan=d.data();sub(d.id)});if(pend.plan?.length)P[me].plan=overlay('plan',P[me].plan);
+      if(!s.metadata.fromCache)fresh=true;
+      const L=people();if(want&&P[want]){who=want;want=''}if(!L.includes(who)&&L[0])who=L[0];
+      use(who);render();go();
+      const ids=Object.keys(P).filter(i=>i!==me&&!(i in NAMES));
+      if(ids.length)user.profiles?.(ids).then(ps=>{ids.forEach(i=>NAMES[i]=ps?.[i]?.name||'');render()});
+    },fail);
+    render();
+  }catch(e){fail()}
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({tab,cur,mon,seg,draft,want:who}));
+const start=d=>{if(d?.tab)$('#title')?.remove();want=d?.want||'';if(d?.tab&&V[d.tab]){tab=d.tab;seg=d.seg|0;mon=d.mon||mon;cur=d.cur||cur;draft=d.draft||null}render();if(draft)drawDlg()};
+// タイトル画面。ふつうのパン全員で、画面のすみまで埋める
+{const T=$('#title'),L=[...KEYS].sort((a,b)=>hash('t'+a)-hash('t'+b));
+const fill=()=>{const W=innerWidth,H=innerHeight,S=Math.max(78,Math.min(W*.27,H*.15,150)),dx=S*.74,dy=S*.5,R=Math.ceil(H/dy)+2,C=Math.ceil(W/dx)+2;let n=0;
+$('#crowd').innerHTML=Array.from({length:R},(_,y)=>`<span class="r" style="--d:-${(y*.37).toFixed(2)}s;--s:${S.toFixed(0)}px">${Array.from({length:C},(_,x)=>{const b=L[n++%L.length],h=hash(b+n),X=(x-.5+(y%2)/2)*dx+(h%9)-4,Y=(y-.3)*dy+(h>>>4)%9-4;return`<img src="img/${b}.webp" alt="" style="left:${X.toFixed(0)}px;top:${Y.toFixed(0)}px;--a:${(h>>>8)%25-12}deg;--bx:${((X/W-.5)*220).toFixed(0)}vw;--by:${((Y/H-.5)*200).toFixed(0)}vh">`}).join('')}</span>`).join('')};
+fill();let w=innerWidth;const re=()=>{if(!T.isConnected)return removeEventListener('resize',re);if(innerWidth!==w){w=innerWidth;fill()}};addEventListener('resize',re);
+T.addEventListener('click',()=>{T.className='bye';setTimeout(()=>T.remove(),800)},{once:true})}
+render();
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+connect();
+}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
