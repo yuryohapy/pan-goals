@@ -113,6 +113,22 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 dialog{border:0;border-radius:26px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));padding:20px;max-height:88dvh;overflow:auto}dialog::backdrop{background:#2a1c14aa}
 .ed{border-top:2px solid var(--line);padding:12px 0}.ed div{display:grid;grid-template-columns:1fr 84px 60px;gap:8px;margin-top:8px}
 nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}nav div{display:flex;max-width:760px;margin:auto}nav button{flex:1;padding:6px 0 8px;font-size:13px;font-weight:700;color:var(--sub);line-height:1.2}nav img{display:block;height:34px;width:46px;object-fit:contain;margin:0 auto 2px;opacity:.45}nav [aria-current=page]{color:var(--ink)}nav [aria-current=page] img{opacity:1}nav img.off{opacity:.15}nav [aria-current=page] img.off{opacity:.4}
+/* 枠 */
+.fr{position:relative;display:block;aspect-ratio:1;width:100%;border-radius:12%;background:#fdf5e3;overflow:hidden;isolation:isolate}
+.fr img.fb{position:absolute!important;left:var(--x);top:var(--y);width:var(--z)!important;height:var(--z)!important;transform:translate(-50%,-50%);object-fit:contain!important;animation:none}.fr img.ff{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:contain;animation:none!important}
+.q0{box-shadow:inset 0 0 0 3px #c98a5e}.who .fr{width:64px;flex:none}.who button{border-radius:20px}.who .inv{border-radius:99px;align-self:center}
+.fr i{position:absolute;pointer-events:none}.qr.big{background:radial-gradient(circle,#fff 20%,#ffe9c2)}.qu.big{background:radial-gradient(circle,#fff 15%,#ffe7a0 62%,#f8c65a)}.fu9.big{background:radial-gradient(circle,#fff8dc 20%,#a79be0)}.fu8.big{background:radial-gradient(circle,#fff 30%,#d9e8ff 70%,#f3d5f5)}
+.ry{left:50%;top:50%;width:150%;height:150%;margin:-75%;background:repeating-conic-gradient(#fffbe6 0 8deg,#fffbe600 8deg 20deg);opacity:.75;animation:spin 26s linear infinite}
+.fs{inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;overflow:hidden}.fs::before{content:"";position:absolute;inset:-30% 0;width:45%;background:linear-gradient(90deg,#fff0,#ffffffd9,#fff0);transform:translateX(-160%) rotate(18deg);animation:sweep 3.6s ease-in-out infinite}.qu .fs::before{animation-duration:2.6s}.fu8 .fs::before{width:80%;background:linear-gradient(90deg,#fff0,#ff9db0b3,#ffe08ab3,#9ff0b8b3,#9dd0ffb3,#d6b8ffb3,#fff0)}
+@keyframes sweep{45%,to{transform:translateX(330%) rotate(18deg)}}
+.tw{width:var(--s);height:var(--s);margin:calc(var(--s)/-2);background:#fff;filter:drop-shadow(0 0 2px #f2a81d);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw 2.4s var(--w) ease-in-out infinite}@keyframes tw{0%,to{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1.25) rotate(45deg)}}
+.dr{top:14%;width:3.2%;height:5%;border-radius:60% 60% 50% 50%/80% 80% 40% 40%;background:#f5a81c;opacity:0;animation:dr 2.7s var(--w) ease-in infinite}@keyframes dr{0%{opacity:0;transform:scaleY(.4)}20%{opacity:1;transform:none}85%{opacity:1}to{opacity:0;transform:translateY(1500%)}}
+.hi{top:80%;width:26%;height:26%;margin:-13%;border-radius:50%;background:radial-gradient(circle,#ff7a1ad9,#ffb52e66 45%,#ffb52e00 70%);mix-blend-mode:screen;animation:fire2 .5s ease-in-out infinite alternate}@keyframes fire2{0%{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
+.sh{left:-20%;top:12%;width:26%;height:2px;border-radius:9px;background:linear-gradient(90deg,#fff0,#fff);transform:rotate(18deg);animation:sh 4.6s var(--w,0s) ease-in infinite}@keyframes sh{0%{transform:rotate(18deg) translateX(0);opacity:1}28%{opacity:1}32%,to{transform:rotate(18deg) translateX(560%);opacity:0}}
+.kj{display:block;margin:12px auto 0;background:#c93a22;color:#fff;border:4px solid #fff6dd;border-radius:99px;padding:8px 26px;font-weight:900;font-size:19px;line-height:1.25;animation:kj .7s ease-in-out infinite alternate}.kj small{display:block;font-size:13px;font-weight:700}@keyframes kj{to{transform:scale(1.05)}}.kn{text-align:center;font-weight:700;font-size:15px;margin-top:6px}
+.fsh{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px;align-items:start}.fsh button{padding:0;font-size:13px;font-weight:700;line-height:1.35;display:block}.fsh .fr,.pl{margin-bottom:6px}.fsh [aria-pressed=true]{color:#c93a22}.fsh [aria-pressed=true] .fr{outline:4px solid #c93a22}.pl{display:block;position:relative;aspect-ratio:1;background:#fdf5e3;border-radius:12%;padding:3%}.pl img{display:block;width:100%;height:100%}.pl b{position:absolute;right:4px;bottom:4px;background:#7a4b2f;color:#fffaf0;border-radius:99px;padding:1px 8px}:root .pl .off{opacity:.22}
+.card .fr{width:min(300px,100%);margin:auto}.card h2{margin-top:12px}.zoom .kq{width:170px;height:170px}
+.fw .hero-b .fr{width:min(300px,74vw,44dvh)}.fw .got{padding-bottom:80px}.fw.f4 .tier{font-size:min(46px,11.5vw)}.fw.f1 .tier{font-size:24px}.wear{min-height:48px;background:#fffdf7;color:#4a2f22;margin-top:12px;font-weight:900;animation:up .4s calc(var(--t) + .8s) backwards;position:relative}.now .wear{animation-delay:.2s}
 </style>
 <nav aria-label="画面"><div id="nav"></div></nav>
 <dialog id="fx" aria-label="焼けたパン" aria-live="polite"></dialog>
@@ -219,6 +235,9 @@ d23:['しなもんぷれっつぇるを','砂糖をまとった、おしゃれ�
 d24:['はむさんどを','薄いハムを、何枚も重ねる努力家。',1],
 sakura:['さくらあんぱんを','春の夜にだけ、かまどの奥で咲く。',3],matcha:['まっちゃくりーむぱんを','ひと口で、背すじがのびる。',3],ice:['こおりのべーぐるを','焼いたのに冷たい。だれにも理由がわからない。',4],magma:['まぐまかれーぱんを','辛さ、測定不能。',4],night:['よぞらくろわっさんを','はがれた皮は、流れ星になる。',4],ghost:['おばけしろぱんを','食べようとすると、少しすける。',4],
 gold:['きんのしょくぱんを','焼けた瞬間、かまどが光った。',4],rainbow:['にじいろめろんぱんを','見た人は、次の日もがんばれるという。',4],galaxy:['ぎんがおうかんぱんを','穴の中に、星がひとつ生まれた。',4],diamond:['だいやのぷれっつぇるを','かたすぎて、だれもかじれない。',4]};
+// 枠。[名前, 説明, パンを置く横位置%, 縦位置%, 広さ%]。頭文字2つめが段階(n=ノーマル r=レア u=ウルトラレア)
+const FRAME={"fn1":["こえだのわくを","森でひろった枝を、せっせと編んだ。",50.2,49.9,70.7],"fn2":["あみなわのわくを","ほどけそうで、ほどけない。",49.9,49.9,74.1],"fn3":["はっぱのわくを","水をあげなくても、ずっと元気。",50.7,48.0,74.7],"fn4":["ちぇっくのわくを","パン屋さんのエプロンと、おそろい。",49.9,50.0,68.8],"fn5":["もくせいのわくを","パンをこねる台と、同じ木でできている。",49.9,50.0,72.1],"fn6":["くるりんわくを","角っこだけ、少し気取っている。",49.9,50.0,73.7],"fn7":["れーすのわくを","バスケットの下から、こっそり借りてきた。",49.8,49.7,71.0],"fn8":["ぎざぎざわくを","パン切りナイフの、歯のもよう。",49.9,49.8,73.1],"fn9":["がくぶちのわくを","なにを入れても、名画に見える。",50.0,50.0,71.9],"fr1":["はなぱんのわくを","編みパンに、花をそっとさした。",50.7,50.8,59.7],"fr2":["りぼんのわくを","ほどくと、プレッツェルが逃げだす。",49.2,49.7,62.3],"fr3":["じゃむのわくを","ふたは、あけないでください。",49.7,49.2,62.4],"fr4":["はちみつのわくを","たれる前に、飾ってください。",48.9,51.0,51.5],"fr5":["ぱんやさんのわくを","朝4時から、明かりがついている。",50.0,50.1,62.5],"fr6":["ぴざのわくを","はしから食べたくなるのを、がまん。",50.8,51.3,54.5],"fr7":["でにっしゅのわくを","おやつの時間が、ずっと続く。",48.7,49.0,60.0],"fr8":["にじのわくを","雨あがりに、はとが届けてくれた。",50.3,54.0,57.9],"fr9":["ほしくっきーのわくを","夜ふかしした人だけが、見つけられる。",51.1,50.1,67.7],"fu1":["おうごんのもんを","パンの国の入口。くぐると、いい香りがする。",50.0,56.8,46.9],"fu2":["とけいじかけのわくを","焼きあがりの時間だけは、ぜったいにまちがえない。",48.6,52.3,49.8],"fu3":["じゃむのおんしつを","ここで育ったベリーは、宝石よりも赤い。",50.4,57.7,46.4],"fu4":["みつばちのきゅうでんを","女王ばちに、ゆるされた者だけが飾れる。",49.4,53.1,44.6],"fu5":["かまどおうのわくを","伝説のかまどの火は、一度も消えたことがない。",50.3,55.1,32.0],"fu6":["ちーずのたいようを","まぶしすぎて、とろけてしまった。",50.0,50.6,45.2],"fu7":["ほうせきのわくを","おやつと宝石を、見分けられるかな。",49.8,50.1,46.9],"fu8":["てんくうのわくを","雲の上にも、パン屋さんがある。",49.8,49.7,51.7],"fu9":["ぎんがのわくを","月はくろわっさん。星はくっきー。",50.0,50.0,51.9]};
+const FK=Object.keys(FRAME),FT={n:'ノーマル',r:'レア',u:'ウルトラレア'},FO={u:.03,r:.17},FCEIL=45,HALF=.5,FL={n:1,r:3,u:4};
 const ALL=Object.keys(BREAD),star=b=>BREAD[b][2]||1,KEYS=ALL.filter(b=>star(b)===1),TIER={1:'ふつう',2:'めずらしい',3:'レア',4:'げきレア'},OF=t=>ALL.filter(b=>star(b)===t);
 // 1日14項目で、7割(10個)なら約8〜10か月、半分だと1年前後で全種類そろうように決めた値。
 // ODDS=出る確率、CEIL=その段階の新しいパンがこの回数出なければ、次は必ず出す
@@ -235,16 +254,39 @@ let tab='today',cur=today(),seen=cur,mon=cur.slice(0,7),seg=0,draft=null,pop='',
 // P: 人ごとの記録。me=自分、who=いま見ている人。days と plan は who のものを指す
 let me='me',who='me',P={me:{days,plan}},NAMES={};
 const use=id=>{who=id;days=P[id].days;plan=P[id].plan},as=(id,f)=>{const w=who;use(id);const v=f();use(w);return v},mine=()=>who===me&&canWrite;
-const icon=id=>BREAD[P[id].plan?.icon]?P[id].plan.icon:id===me?'shoku':KEYS[hash(id)%KEYS.length],has=(id,b)=>as(id,()=>!!book()[b]),av=id=>img(icon(id),P[id].plan?.icon||has(id,icon(id))?'':'off'),name=id=>id===me?'パン帳':NAMES[id]||'もう1人';
+const icon=id=>BREAD[P[id].plan?.icon]?P[id].plan.icon:id===me?as(id,()=>Object.keys(book())[0])||'shoku':KEYS[hash(id)%KEYS.length],has=(id,b)=>as(id,()=>!!book()[b]),fr0=id=>FRAME[P[id].plan?.frame]?P[id].plan.frame:'',av=(id,big)=>framed(icon(id),fr0(id),P[id].plan?.icon||has(id,icon(id))?'':'off',big),name=id=>id===me?'パン帳':NAMES[id]||'もう1人';
 const people=()=>Object.keys(P).filter(id=>id!==me||canWrite).sort((a,b)=>(b===me)-(a===me)||(a<b?-1:1));
 const goals=()=>(Array.isArray(plan?.goals)?plan.goals:DEFAULT);
 const items=()=>goals().flatMap(g=>g.items.map(i=>({...i,c:g.c,g:g.id})));
 const daily=()=>items().filter(i=>i.f==='day');
 const img=(b,cls='')=>`<img src="img/${BREAD[b]?b:'shoku'}.webp" alt="" loading="lazy" class="${cls}">`;
+// パンと枠を重ねた絵。big のときだけ、レアは光が走り、ウルトラレアは柄ごとに動く
+function framed(b,f,cls='',big=0){
+  const F=FRAME[f]||['','',50,50,76],q=f?f[1]:'',R=(a,n)=>hash(f+a)%n;let m='';
+  if(big&&f&&q!=='n')m+=`<i class="fs" style="-webkit-mask-image:url(img/${f}.webp);mask-image:url(img/${f}.webp)"></i>`;
+  if(big&&q==='u'){
+    m+=Array.from({length:14},(_,i)=>{const a=i/14*6.283,l=41+R('l'+i,9);return`<i class="tw" style="left:${(50+Math.cos(a)*l).toFixed(0)}%;top:${(50+Math.sin(a)*l).toFixed(0)}%;--s:${8+R('s'+i,10)}px;--w:-${(R('w'+i,24)/10).toFixed(1)}s"></i>`}).join('');
+    if(f==='fu4'||f==='fu6')m+=[24,47,70].map((x,i)=>`<i class="dr" style="left:${x}%;--w:${i*.9}s"></i>`).join('');
+    if(f==='fu5')m+='<i class="hi" style="left:18.5%"></i><i class="hi" style="left:81.5%"></i>';
+    if(f==='fu9')m+='<i class="sh"></i><i class="sh" style="--w:2.3s;top:60%"></i>';
+  }
+  return`<span class="fr ${q?'q'+q:'q0'} ${f} ${big?'big':''}" style="--x:${F[2]}%;--y:${F[3]}%;--z:${(F[4]*(f?1.14:1.1)).toFixed(1)}%">${big&&q==='u'?'<i class="ry"></i>':''}${img(b,'fb '+cls).replace('loading="lazy" ','')}${f?`<img src="img/${f}.webp" alt="" class="ff">`:''}${m}</span>`}
 const done=(id,k)=>days[k]?.done?.[id]===true;
 const rate=k=>{const base=(k!==today()&&days[k]?.d)||daily().map(i=>i.id),n=base.filter(i=>done(i,k)).length;return{n,all:base.length,need:Math.max(1,Math.ceil(base.length*PASS-1e-9))}};
 const baked=k=>{const r=rate(k);return r.all>0&&r.n>=r.need};
 const perfect=k=>{const r=rate(k);return r.all>0&&r.n===r.all};
+// 枠くじ。毎日の項目の5割をこえた日ごとに1回。引いた枠はその日の記録に残すので、外して付けなおしても2回は引けない
+const half=k=>{const r=rate(k);return{n:r.n,need:Math.max(1,Math.ceil(r.all*HALF-1e-9)),all:r.all}};
+const tickets=()=>Object.keys(days).filter(k=>{if(k>today()||FRAME[days[k].frame])return false;const h=half(k);return h.all>0&&h.n>=h.need}).sort();
+const fbook=()=>{const B={};Object.keys(days).sort().forEach(k=>{const f=days[k].frame;if(FRAME[f])(B[f]??=[]).push(k)});return B};
+function fdraw(){
+  const S=new Set,K=Object.keys(days).sort();let miss=0;
+  for(const k of K){const f=days[k].frame;if(!FRAME[f])continue;if(f[1]==='u'&&!S.has(f)){S.add(f);miss=0}else miss++}
+  const U=FK.filter(f=>f[1]==='u'&&!S.has(f)),x=Math.random();
+  let L=FK.filter(f=>f[1]===(x<FO.u?'u':x<FO.u+FO.r?'r':'n'));
+  if(U.length&&miss>=FCEIL-1)L=U;
+  return L[Math.random()*L.length|0];
+}
 const got=k=>{const o=days[k]?.drops||{},f=perfect(k);return Object.keys(o).filter(i=>BREAD[o[i]]&&(i==='_all'?f:done(i,k))).map(i=>o[i])};
 const period=(f,k)=>{if(f==='week'){const s=add(k,-((D(k).getDay()+6)%7));return[s,add(s,6)]}if(f==='month')return[k.slice(0,7)+'-01',k.slice(0,7)+'-31'];if(f==='year')return[k.slice(0,4)+'-01-01',k.slice(0,4)+'-12-31'];if(f==='once')return['0','9'];return[k,k]};
 const hits=(i,k)=>{const[a,b]=period(i.f,k);return Object.keys(days).filter(x=>x>=a&&x<=b&&done(i.id,x)).sort()};
@@ -288,7 +330,7 @@ function draw(){
 function toggle(id){
   if(!mine())return;
   if(!ready){wait.push([id,cur]);bad='記録を読み込んでいます。終わりしだい、チェックを反映します。';note();return}
-  const i=items().find(x=>x.id===id);if(!i)return;
+  const i=items().find(x=>x.id===id);if(!i)return;const t0=tickets().length;
   const h=hits(i,cur);
   if(done(id,cur))mark(id,cur,false);
   else if(i.f!=='day'&&i.n===1&&h.length)h.forEach(k=>mark(id,k,false));
@@ -298,25 +340,26 @@ function toggle(id){
     const w=had>=i.n?null:draw();
     mark(id,cur,true,w&&{[id]:w.b});pop=id;
     const G=w?[w]:[];
-    if(G.length)gift(G);
+    if(tickets().length>t0)tk=1;
+    if(G.length)gift(G);else if(tk)play();
   }
   render();pop='';
 }
 // 演出。手に入れたパンを1つずつ見せる。タップで早送り、もう一度で次へ
 const SHOW={1:{t:.55,stay:1500,n:12,c:['#fff','#ffe9b0','#e39a3b']},2:{t:1,stay:2200,n:30,c:['#fff','#ff7d9c','#ffd23f','#5bc8c0']},3:{t:1.9,n:60,c:['#ffd23f','#fff3b0','#ff8a3d','#fff']},4:{t:3.4,n:110,c:['#ff5470','#ffa53d','#ffe14d','#58d68d','#4db8ff','#b98cff','#fff']}};
-let Q=[],tm,shown=0;
+let Q=[],tm,shown=0,tk=0;
 function gift(G){Q.push(...G);if(!$('#fx').open)play()}
 function play(){
   clearTimeout(tm);const x=Q.shift(),d=$('#fx');
-  if(!x){if(d.open)d.close();d.innerHTML='';return}
-  const n=star(x.b),S=SHOW[n],g=x.isNew&&as(me,goals).find(g=>g.b===x.b),R=Math.random;
+  if(!x){if(d.open)d.close();d.innerHTML='';if(tk){tk=0;if(tickets().length)A.kuji()}return}
+  const n=x.f?FL[x.f[1]]:star(x.b),S=x.f&&n===1?{...SHOW[2],t:1.1,stay:0,c:['#fff','#ffe9b0','#e39a3b','#a9743f']}:x.f?{...SHOW[n],t:SHOW[n].t+.3}:SHOW[n],g=!x.f&&x.isNew&&as(me,goals).find(g=>g.b===x.b),R=Math.random;
   const bits=Array.from({length:S.n},(_,i)=>{const a=R()*6.283,l=(n>2?30:20)+R()*(n>2?62:34);return`<b style="--x:${(Math.cos(a)*l).toFixed(1)}vmin;--y:${(Math.sin(a)*l-8).toFixed(1)}vmin;--r:${R()*900|0}deg;--w:${(R()*.25).toFixed(2)}s;background:${S.c[i%S.c.length]}"${i%3?'':' class="o"'}></b>`}).join('');
   const rain=n===4?Array.from({length:36},(_,i)=>`<b class="rain" style="left:${R()*100|0}%;--r:${R()*900|0}deg;--w:${(R()*3).toFixed(2)}s;background:${S.c[i%S.c.length]}"></b>`).join(''):'';
-  d.innerHTML=`<div class="fx f${n}" style="--t:${S.t}s"><i class="rays"></i><i class="glow"></i>
+  d.innerHTML=`<div class="fx f${n}${x.f?' fw':''}" style="--t:${S.t}s"><i class="rays"></i><i class="glow"></i>
   <div class="oven"><i class="fire"></i><svg viewBox="0 0 200 170" aria-hidden="true"><path fill="#8a4b32" fill-rule="evenodd" d="M12 162V92a88 80 0 0 1 176 0v70ZM48 146h104v-46a52 48 0 0 0-104 0Z"/><path fill="none" stroke="#6d3825" stroke-width="4" d="M14 120h32M154 120h32M22 78l28 10M178 78l-28 10M56 40l17 23M144 40l-17 23M100 14v36"/><path fill="none" stroke="#c98a5e" stroke-width="8" d="M48 146v-46a52 48 0 0 1 104 0v46"/><path fill="#5b2f20" d="M4 146h192v18H4z"/></svg><p>${n===4?'かまどのようすが…！？':n===3?'かまどが光っている…':n===2?'おや…？':''}</p></div>
   <i class="flash"></i><i class="ring"></i>${n>2?'<i class="ring two"></i>':''}<div class="bits">${bits}</div>${rain}
-  <div class="got"><p class="tier">${TIER[n]}</p><div class="hero-b">${img(x.b).replace('loading="lazy"','')}<span class="say">わっしょい！</span>${n>2?'<span class="say l">わっしょい！</span>':''}</div><div class="txt"><h2 style="word-break:keep-all${BREAD[x.b][0].length>9?';font-size:22px':''}">${BREAD[x.b][0]}<br>焼きました！</h2><p>${x.isNew?'<em>はじめて！</em>':''}${n>1||x.isNew?BREAD[x.b][1]:''}</p>${g?`<p>目標「${esc(g.t)}」のパンが現れました！</p>`:''}</div></div>
-  <button class="next">${Q.length?'次のパンへ':'タップで進む'}</button></div>`;
+  ${x.f?`<div class="got"><p class="tier">${FT[x.f[1]]}</p><div class="hero-b">${framed(icon(me),x.f,'',1)}</div><div class="txt"><h2 style="word-break:keep-all${FRAME[x.f][0].length>9?';font-size:22px':''}">${FRAME[x.f][0]}<br>手に入れました！</h2><p>${x.isNew?'<em>はじめて！</em>':''}${FRAME[x.f][1]}</p></div><button class="pill wear" data-a="wear" data-f="${x.f}">この枠をつける</button></div>`:`<div class="got"><p class="tier">${TIER[n]}</p><div class="hero-b">${img(x.b).replace('loading="lazy"','')}<span class="say">わっしょい！</span>${n>2?'<span class="say l">わっしょい！</span>':''}</div><div class="txt"><h2 style="word-break:keep-all${BREAD[x.b][0].length>9?';font-size:22px':''}">${BREAD[x.b][0]}<br>焼きました！</h2><p>${x.isNew?'<em>はじめて！</em>':''}${n>1||x.isNew?BREAD[x.b][1]:''}</p>${g?`<p>目標「${esc(g.t)}」のパンが現れました！</p>`:''}</div></div>`}
+  <button class="next">${Q.length?'次へ':x.f?'タップで閉じる':'タップで進む'}</button></div>`;
   if(!d.open)d.showModal();
   shown=performance.now()+S.t*1000+250;
   if(S.stay)tm=setTimeout(play,S.t*1000+S.stay+(g?1200:0));
@@ -324,7 +367,7 @@ function play(){
 function skip(){
   if(performance.now()>=shown)return play();
   $('#fx .fx').classList.add('now');shown=0;clearTimeout(tm);
-  const n=+$('#fx .fx').className.match(/f(\d)/)[1];if(SHOW[n].stay)tm=setTimeout(play,SHOW[n].stay);
+  const n=+$('#fx .fx').className.match(/f(\d)/)[1];if(SHOW[n].stay&&!$('#fx .fw'))tm=setTimeout(play,SHOW[n].stay);
 }
 function tile(i){
   const on=done(i.id,cur);
@@ -335,18 +378,26 @@ function row(i){
 function ask(i,on){return armed===i.id?`<em class="ask">もう一度押すと${on?'取り消し':'完了'}</em>`:''}
 function bar(){
   const L=people();
-  return`<div class="who scroll" aria-label="見る人">${L.map(id=>as(id,()=>{const r=rate(today());return`<button data-a="who" data-id="${esc(id)}" id="w-${esc(id)}" aria-pressed="${id===w0}">${av(id)}<span>${esc(name(id))}<small>今日 ${r.n}/${r.all}</small></span></button>`})).join('')}${window.PAN_LINK?`<button data-a="link" class="inv">${PAN_LINK.on?'つながり中':'＋つなぐ'}</button>`:''}${canWrite?'<button data-a="icons" class="inv">アイコン</button>':''}</div>`}
-let w0='me';
+  return`<div class="who scroll" aria-label="見る人">${L.map(id=>as(id,()=>{const r=rate(today());return`<button data-a="who" data-id="${esc(id)}" id="w-${esc(id)}" aria-pressed="${id===w0}">${av(id)}<span>${esc(name(id))}<small>今日 ${r.n}/${r.all}</small></span></button>`})).join('')}${window.PAN_LINK?`<button data-a="link" class="inv">${PAN_LINK.on?'つながり中':'＋つなぐ'}</button>`:''}${canWrite?'<button data-a="frames" class="inv">枠</button>':''}</div>`}
+function kj(){
+  if(!daily().length)return'';
+  const t=tickets().length,h=half(cur);
+  if(t&&mine())return`<button class="kj" data-a="kuji" id="kj">枠くじを引く<small>${t}回ひけます</small></button>`;
+  if(FRAME[days[cur]?.frame])return`<p class="kn">この日の枠くじ：${FRAME[days[cur].frame][0].slice(0,-1)}</p>`;
+  return t?'<p class="kn">枠くじが引けます</p>':h.n<h.need?`<p class="kn">あと${h.need-h.n}個で枠くじが引けます</p>`:'';
+}
+let w0='me',bk=0;
 const V={
 today(){
   const r=rate(cur),G=got(cur),t=today();
   return`<div class="hero"><div class="w">${bar()}<div class="days"><button data-a="prev" aria-label="前の日">‹</button><h1>${cur===t?'今日 ':''}${jp(cur)}</h1><button data-a="next" aria-label="次の日" ${cur>=t?'disabled':''}>›</button></div>
   <div class="tray ${G.length>8?'many':''}">${G.length?G.map(b=>`<button data-a="zoom" data-b="${b}" aria-label="${BREAD[b][0]}" class="s${star(b)}">${img(b)}</button>`).join(''):`<p>${!daily().length&&mine()?'まず「目標」で、毎日やることを<br>登録しましょう':mine()?'1つクリアするごとに、<br>ランダムでパンが1つ焼けます':'まだパンはありません'}</p>`}</div>
-  <p class="msg"><b>${r.n}</b> / ${r.all}個${perfect(cur)?'　ぜんぶ達成　わっしょい！':mine()&&r.all?`　あと${r.all-r.n}個でぜんぶ達成`:''}</p></div></div>
+  <p class="msg"><b>${r.n}</b> / ${r.all}個${perfect(cur)?'　ぜんぶ達成　わっしょい！':mine()&&r.all?`　あと${r.all-r.n}個でぜんぶ達成`:''}</p>${kj()}</div></div>
   <div class="w">${mine()?'':`<p class="ro">${esc(name(who))}さんの記録です。見るだけで、変更はできません。</p>`}${SLOT.map((x,w)=>{const l=daily().filter(i=>(i.w??2)===w).sort((a,b)=>(a.o||0)-(b.o||0));return l.length?`<h2>${x}</h2><div class="tiles">${l.map(tile).join('')}</div>`:''}).join('')}</div>`},
 shelf(){
-  const B=book(),c=Object.keys(B).length;
-  return`<div class="w top">${bar()}<h1>パン図鑑</h1><p>${ALL.length}種類のうち${c}種類を見つけました。チェック1つにつき1回、ランダムで焼けます。</p><div class="track"><i style="width:${c/ALL.length*100}%"></i></div>${odds()}${[1,2,3,4].map(q=>[TIER[q]+'ぱんを',OF(q)]).map(([t,L])=>`<h2>${t}<small>${L.filter(b=>B[b]).length}/${L.length}</small></h2><div class="shelf">${L.map(b=>`<button data-a="zoom" data-b="${b}" id="z-${b}" aria-label="${B[b]?BREAD[b][0]:'まだ見つけていないパン'}">${img(b,B[b]?'':'off')}<span>${B[b]?BREAD[b][0]:'？？？'}</span></button>`).join('')}</div>`).join('')}</div>`},
+  const B=book(),c=Object.keys(B).length,sg=`<div class="seg">${['パン','枠'].map((x,i)=>`<button data-a="bk" data-i="${i}" id="bk-${i}" aria-pressed="${bk===i}">${x}</button>`).join('')}</div>`;
+  if(bk){const F=fbook(),n=Object.keys(F).length,t=tickets().length;return`<div class="w top">${bar()}${sg}<h1>枠図鑑</h1><p>${FK.length}種類のうち${n}種類を見つけました。毎日の項目を5割クリアした日に、1回引けます。</p><div class="track"><i style="width:${n/FK.length*100}%"></i></div>${t&&mine()?`<button class="kj" data-a="kuji" id="kj">枠くじを引く<small>${t}回ひけます</small></button>`:''}<details><summary>出る確率と、集まる目安</summary><p>ノーマル 80%、レア 17%、ウルトラレア 3%。同じ枠が出ることもあります。</p><p>新しいウルトラレアが44回続けて出なければ、45回目で必ず出ます。</p><p>週6日引けると、全部そろうまで約11か月の計算です。</p></details>${['n','r','u'].map(q=>{const L=FK.filter(f=>f[1]===q);return`<h2>${FT[q]}<small>${L.filter(f=>F[f]).length}/${L.length}</small></h2><div class="fsh">${L.map(f=>`<button data-a="fz" data-f="${f}" id="y-${f}" aria-label="${F[f]?FRAME[f][0]:'まだ見つけていない枠'}"><span class="pl"><img src="img/${f}.webp" alt="" loading="lazy" class="${F[f]?'':'off'}">${F[f]?.length>1?`<b>×${F[f].length}</b>`:''}</span>${F[f]?FRAME[f][0]:'？？？'}</button>`).join('')}</div>`}).join('')}</div>`}
+  return`<div class="w top">${bar()}${sg}<h1>パン図鑑</h1><p>${ALL.length}種類のうち${c}種類を見つけました。チェック1つにつき1回、ランダムで焼けます。</p><div class="track"><i style="width:${c/ALL.length*100}%"></i></div>${odds()}${[1,2,3,4].map(q=>[TIER[q]+'ぱんを',OF(q)]).map(([t,L])=>`<h2>${t}<small>${L.filter(b=>B[b]).length}/${L.length}</small></h2><div class="shelf">${L.map(b=>`<button data-a="zoom" data-b="${b}" id="z-${b}" aria-label="${B[b]?BREAD[b][0]:'まだ見つけていないパン'}">${img(b,B[b]?'':'off')}<span>${B[b]?BREAD[b][0]:'？？？'}</span></button>`).join('')}</div>`).join('')}</div>`},
 cal(){
   const[y,m]=mon.split('-').map(Number),last=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7,t=today();
   const ks=Array.from({length:last},(_,i)=>`${mon}-${p2(i+1)}`),rec=Object.keys(days).filter(k=>Object.values(days[k].done||{}).some(Boolean)).sort(),first=rec[0];
@@ -380,9 +431,21 @@ function drawDlg(){
 }
 function canPlan(){if(DB&&!fresh){bad='まだ最新の記録を読み込み中です。少し待ってからもう一度押してください。';note();return false}return true}
 const A={
-  who(e){if(P[e.id]){use(e.id);render()}},
-  icons(){show(`<h2 style="margin-top:0">じぶんのアイコン</h2><p>手に入れたパンから選べます。${Object.keys(as(me,book)).length?'':'まず1つチェックして、パンを焼きましょう。'}</p><div class="shelf pick">${as(me,()=>{const B=book();return ALL.filter(b=>B[b])}).map(b=>`<button data-a="icon" data-b="${b}" aria-label="${BREAD[b][0]}" aria-pressed="${b===icon(me)}">${img(b)}</button>`).join('')}</div><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button></div>`)},
-  icon(e){if(!canPlan())return;setPlan({icon:e.b,since:P[me].plan?.since||today()});$('#dlg').close();render()},
+  who(e){if(!P[e.id])return;if(e.id===w0)return A.card();use(e.id);render()},
+  bk(e){bk=+e.i;render()},
+  card(){const f=fr0(who),b=icon(who);show(`<div class="zoom card">${av(who,1)}<h2>${BREAD[b][0]}</h2><p>${f?`枠：${FRAME[f][0].slice(0,-1)}<br>${FT[f[1]]}`:'枠はまだつけていません'}</p><p>パン ${Object.keys(book()).length}/${ALL.length}種類　枠 ${Object.keys(fbook()).length}/${FK.length}種類</p><div class="acts" style="justify-content:center;margin-top:14px">${mine()?'<button class="pill pri" data-a="icons">パンをかえる</button><button class="pill pri" data-a="frames">枠をかえる</button>':''}<button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button></div></div>`)},
+  frames(){const F=as(me,fbook),f=fr0(me),L=FK.filter(x=>F[x]).reverse();show(`<h2 style="margin-top:0">枠をえらぶ</h2><p>${L.length?'手に入れた枠から選べます。':'まだ枠がありません。毎日の項目を5割クリアすると、枠くじを1回引けます。'}</p><div class="fsh" style="margin-top:12px">${L.map(x=>`<button data-a="wear" data-f="${x}" aria-label="${FRAME[x][0]}" aria-pressed="${x===f}">${framed(icon(me),x)}${FRAME[x][0]}</button>`).join('')}${L.length?`<button data-a="wear" data-f="" aria-pressed="${!f}">${framed(icon(me),'')}枠なし</button>`:''}</div><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="card">もどる</button></div>`);$('#dlg').scrollTop=0},
+  wear(e){if(!canPlan())return;setPlan({frame:e.f,since:P[me].plan?.since||today()});if($('#fx').open)play();render();A.card();$('#dlg').scrollTop=0},
+  kuji(){const t=tickets().length;if(!t||!mine())return;show(`<div class="zoom"><img src="img/fn5.webp" alt="" class="kq"><h2>枠くじが引けます！</h2><p>毎日の項目を5割クリアしました。<br>アイコンにつける枠が、1つもらえます。</p>${t>1?`<p>あと${t}回ひけます</p>`:''}<div class="acts" style="justify-content:center;margin-top:16px"><button class="pill" style="background:var(--bg)" data-a="cancel">あとで</button><button class="pill pri" data-a="hiku">引く</button></div></div>`)},
+  hiku(){
+    if(!mine())return;if(!ready){bad='記録を読み込んでいます。少し待ってからもう一度押してください。';note();return}
+    const k=tickets()[0];$('#dlg').close();if(!k)return;
+    const f=fdraw(),isNew=!fbook()[f],o={date:k,frame:f};
+    days[k]=merge(days[k],o);save('d-'+k,o);render();gift([{f,isNew}]);
+  },
+  fz(e){const f=e.f,k=fbook()[f];show(`<div class="zoom card">${k?framed(icon(who),f,'',1):`<img src="img/${f}.webp" alt="" class="off kq">`}<p class="st" style="letter-spacing:0;font-weight:900">${FT[f[1]]}</p><h2>${k?FRAME[f][0]:'？？？'}</h2><p>${k?FRAME[f][1]:'枠くじを引くと、いつか出ます。'}</p>${k?`<p><b>${k.length}枚</b>持っています。はじめては${k[0].slice(0,4)}年${jp(k[0])}</p>`:''}<div class="acts" style="justify-content:center;margin-top:14px">${k&&mine()?`<button class="pill pri" data-a="wear" data-f="${f}">この枠をつける</button>`:''}<button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button></div></div>`)},
+  icons(){show(`<h2 style="margin-top:0">じぶんのアイコン</h2><p>手に入れたパンから選べます。${Object.keys(as(me,book)).length?'':'まず1つチェックして、パンを焼きましょう。'}</p><div class="shelf pick">${as(me,()=>{const B=book();return ALL.filter(b=>B[b])}).map(b=>`<button data-a="icon" data-b="${b}" aria-label="${BREAD[b][0]}" aria-pressed="${b===icon(me)}">${img(b)}</button>`).join('')}</div><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="card">もどる</button></div>`);$('#dlg').scrollTop=0},
+  icon(e){if(!canPlan())return;setPlan({icon:e.b,since:P[me].plan?.since||today()});render();A.card();$('#dlg').scrollTop=0},
   invite(){show(`<h2 style="margin-top:0">もう1人を招待する</h2><ol><li>この画面の共有メニューを開く</li><li>相手のメールアドレスを入れて招待する</li><li>相手もチェックするなら「編集者」、見るだけなら「閲覧者」を選ぶ</li></ol><p>相手が一度チェックすると、上に2人のアイコンが並び、おたがいの記録を見られます。招待した人には、目標も記録もすべて見えます。</p><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill pri" data-a="cancel">閉じる</button></div>`)},
   link(){const P2=window.PAN_LINK,b='<div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button></div>',f='width:100%;font-size:16px;margin:8px 0;background:var(--bg);border:2px solid var(--line);border-radius:12px;color:inherit;padding:8px';
     if(P2.on)return show(`<h2 style="margin-top:0">2台でつながっています</h2><p>どちらのスマホでチェックしても、もう1台に同じ画面が映ります。</p><p style="margin-top:10px"><b>もう1台に送る文字</b><br>知っている人は誰でも見られるので、相手以外には送らないでください。</p><textarea id="lk" rows="3" readonly style="${f}">${esc(P2.text)}</textarea><div class="acts"><button class="pill pri" data-a="linkcopy">コピー</button><button class="pill" style="background:var(--bg)" data-a="unlink">つながりを切る</button></div><p id="lm" role="status"></p>${b}`);
@@ -419,7 +482,7 @@ const A={
   ok(){draft.items=draft.items.filter(i=>i.t.trim());if(!draft.t.trim())return $('#e-t').focus();delete draft.sure;const gs=goals().some(g=>g.id===draft.id)?goals().map(g=>g.id===draft.id?draft:g):[...goals(),draft];setPlan({goals:gs});$('#dlg').close();render()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
-$('#fx').addEventListener('click',skip);$('#fx').addEventListener('cancel',e=>{e.preventDefault();skip()});
+$('#fx').addEventListener('click',e=>{if(!e.target.closest('[data-a]'))skip()});$('#fx').addEventListener('cancel',e=>{e.preventDefault();skip()});
 $('#dlg').addEventListener('close',()=>{draft=null});
 $('#dlg').addEventListener('input',e=>{if(!draft)return;const{x,p}=e.target.dataset;if(!p){draft.t=e.target.value;return}const i=draft.items[x];i[p]=p==='n'||p==='w'?+e.target.value:e.target.value;if(p==='f'){if(i.f==='day'||i.f==='once')i.n=1;drawDlg();$('#f-'+x).focus()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input'),v=Number(i.value.normalize('NFKC').replace(/[,円冊\s]/g,''));if(!i.value.trim()||!Number.isFinite(v)||v<0){i.focus();return}const k=today(),id=f.dataset.id;days[k]={date:k,done:{},...days[k],num:{...days[k]?.num,[id]:v}};save('d-'+k,{date:k,num:{[id]:v}});i.value='';render()});
