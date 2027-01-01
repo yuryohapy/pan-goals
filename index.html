@@ -241,7 +241,7 @@ const items=()=>goals().flatMap(g=>g.items.map(i=>({...i,c:g.c,g:g.id})));
 const daily=()=>items().filter(i=>i.f==='day');
 const img=(b,cls='')=>`<img src="img/${BREAD[b]?b:'shoku'}.webp" alt="" loading="lazy" class="${cls}">`;
 const done=(id,k)=>days[k]?.done?.[id]===true;
-const rate=k=>{const base=days[k]?.d||daily().map(i=>i.id),n=base.filter(i=>done(i,k)).length;return{n,all:base.length,need:Math.max(1,Math.ceil(base.length*PASS-1e-9))}};
+const rate=k=>{const base=(k!==today()&&days[k]?.d)||daily().map(i=>i.id),n=base.filter(i=>done(i,k)).length;return{n,all:base.length,need:Math.max(1,Math.ceil(base.length*PASS-1e-9))}};
 const baked=k=>{const r=rate(k);return r.all>0&&r.n>=r.need};
 const perfect=k=>{const r=rate(k);return r.all>0&&r.n===r.all};
 const got=k=>{const o=days[k]?.drops||{},f=perfect(k);return Object.keys(o).filter(i=>BREAD[o[i]]&&(i==='_all'?f:done(i,k))).map(i=>o[i])};
