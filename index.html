@@ -26,7 +26,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 .days{display:flex;align-items:center;justify-content:space-between}.days button{width:48px;font-size:26px;font-weight:900}.days button:disabled{opacity:.25}
 .days h1{font-size:22px;font-weight:900;text-align:center}
 .tray{margin:6px auto 12px;min-height:150px;border-radius:26px;background:var(--card);border:5px solid var(--brown);padding:10px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;max-width:460px}.tray p{text-align:center;font-weight:700}.tray button{width:78px;height:68px;padding:0}.tray img{width:100%;height:100%;object-fit:contain}.many button{width:58px;height:50px;min-height:50px}.tray .s3,.tray .s4{background:var(--hero);border-radius:16px}
-.gq{flex:none;width:84px}.q{position:relative;display:block;height:72px}.q b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:var(--brown)}.dim{opacity:.45}
+.gq{flex:none;width:84px}.tile,.row{position:relative}.arm{border:3px solid #c93a22!important;animation:arm .25s}.ask{position:absolute;left:6px;right:6px;top:8px;background:#c93a22;color:#fff;border-radius:99px;padding:5px 4px;font-style:normal;font-weight:900;font-size:13px;line-height:1.3;text-align:center}.row .ask{left:auto;right:10px;top:50%;transform:translateY(-50%);padding:6px 14px}@keyframes arm{50%{transform:scale(1.05)}}
+.q{position:relative;display:block;height:72px}.q b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:var(--brown)}.dim{opacity:.45}
 .hop{animation:hop .7s}@keyframes hop{30%{transform:translateY(-22px) rotate(-5deg)}60%{transform:translateY(0) rotate(4deg)}80%{transform:translateY(-8px)}}
 #fx{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border-radius:0;overflow:hidden;background:none}#fx::backdrop{background:#2a1c14}
 .fx{position:relative;width:100%;height:100%;overflow:hidden;color:#4a2f22;--bg1:#ffd675;--bg2:#ffbe55;--ray:#ffe7a8;background:radial-gradient(circle at 50% 42%,var(--bg1),var(--bg2));user-select:none;-webkit-user-select:none}
@@ -327,10 +328,11 @@ function skip(){
 }
 function tile(i){
   const on=done(i.id,cur);
-  return`<button class="tile k${i.c}" data-a="tog" data-id="${esc(i.id)}" id="t-${esc(i.id)}" ${mine()?'':'disabled'} aria-pressed="${on}">${on?img(days[cur]?.drops?.[i.id]||i.b,pop===i.id?'pop':''):`<span class="q">${img('shoku','off')}<b>？</b></span>`}<span>${esc(i.t)}</span></button>`}
+  return`<button class="tile k${i.c}${armed===i.id?' arm':''}" data-a="tog" data-id="${esc(i.id)}" id="t-${esc(i.id)}" ${mine()?'':'disabled'} aria-pressed="${on}">${on?img(days[cur]?.drops?.[i.id]||i.b,pop===i.id?'pop':''):`<span class="q">${img('shoku','off')}<b>？</b></span>`}<span>${esc(i.t)}</span>${ask(i,on)}</button>`}
 function row(i){
   const h=hits(i,cur),on=h.length>=i.n;
-  return`<button class="row k${i.c}" data-a="tog" data-id="${esc(i.id)}" id="t-${esc(i.id)}" ${mine()?'':'disabled'} aria-pressed="${on||done(i.id,cur)}">${img(on||done(i.id,cur)?Object.keys(days).sort().reverse().map(k=>done(i.id,k)&&days[k].drops?.[i.id]).find(Boolean)||i.b:'shoku',on||done(i.id,cur)?'':'off')}<span>${esc(i.t)}</span><small>${i.f==='once'?(on?jp(h[0])+'に達成':'1回だけ'):`${i.f==='month'?'今月':i.f==='week'?'今週':'今年'}${h.length}/${i.n}`}</small></button>`}
+  return`<button class="row k${i.c}${armed===i.id?' arm':''}" data-a="tog" data-id="${esc(i.id)}" id="t-${esc(i.id)}" ${mine()?'':'disabled'} aria-pressed="${on||done(i.id,cur)}">${img(on||done(i.id,cur)?Object.keys(days).sort().reverse().map(k=>done(i.id,k)&&days[k].drops?.[i.id]).find(Boolean)||i.b:'shoku',on||done(i.id,cur)?'':'off')}<span>${esc(i.t)}</span><small>${i.f==='once'?(on?jp(h[0])+'に達成':'1回だけ'):`${i.f==='month'?'今月':i.f==='week'?'今週':'今年'}${h.length}/${i.n}`}</small>${ask(i,on||done(i.id,cur))}</button>`}
+function ask(i,on){return armed===i.id?`<em class="ask">もう一度押すと${on?'取り消し':'完了'}</em>`:''}
 function bar(){
   const L=people();
   return`<div class="who scroll" aria-label="見る人">${L.map(id=>as(id,()=>{const r=rate(today());return`<button data-a="who" data-id="${esc(id)}" id="w-${esc(id)}" aria-pressed="${id===w0}">${av(id)}<span>${esc(name(id))}<small>今日 ${r.n}/${r.all}</small></span></button>`})).join('')}${window.PAN_LINK?`<button data-a="link" class="inv">${PAN_LINK.on?'つながり中':'＋つなぐ'}</button>`:''}${canWrite?'<button data-a="icons" class="inv">アイコン</button>':''}</div>`}
@@ -352,7 +354,7 @@ cal(){
   const st=daily().map(i=>({...i,n:el.filter(k=>done(i.id,k)).length})).sort((a,b)=>a.n-b.n);
   return`<div class="w top">${bar()}<div class="days"><button data-a="pm" aria-label="前の月">‹</button><h1>${y}年${m}月</h1><button data-a="nm" aria-label="次の月" ${mon>=t.slice(0,7)?'disabled':''}>›</button></div>
   <div class="cal" style="margin-top:12px">${[...'月火水木金土日'].map(x=>`<b>${x}</b>`).join('')}${'<span></span>'.repeat(lead)}${ks.map(k=>{const r=rate(k);return`<button data-a="go" data-k="${k}" class="${k===t?'now':''}" ${k>t?'disabled':''} aria-label="${jp(k)} ${r.n}/${r.all}">${+k.slice(8)}${(g=>g.length?img(g.sort((a,b)=>star(b)-star(a))[0],baked(k)?'':'dim'):r.n?`<em>${r.n}/${r.all}</em>`:'')(got(k))}</button>`}).join('')}</div>
-  <h2>毎日の項目の達成率<small>できていない順</small></h2>${el.length?`<p style="margin-bottom:14px">記録を始めてからの${el.length}日中、7割以上できた日は${bk}日です。</p>`+st.map(i=>`<div class="bar"><p><span>${esc(i.t)}</span><span>${i.n}/${el.length}日</span></p><div class="track"><i style="width:${i.n/el.length*100}%"></i></div></div>`).join(''):'<p>この月の記録はまだありません。</p>'}</div>`},
+  <h2>毎日の項目の達成率<small>できていない順</small></h2>${el.length?`<p style="margin-bottom:14px">記録を始めてからの${el.length}日中、7割以上できた日は${bk}日です。</p>`+st.map(i=>`<div class="bar"><p><span>${esc(i.t)}${st.filter(x=>x.t===i.t).length>1?`<small>　${SLOT[i.w??2]}</small>`:''}</span><span>${i.n}/${el.length}日</span></p><div class="track"><i style="width:${i.n/el.length*100}%"></i></div></div>`).join(''):'<p>この月の記録はまだありません。</p>'}</div>`},
 goals(){
   const B=book();
   return`<div class="w top">${bar()}<h1>今年の目標</h1><div class="seg">${['容姿編','生活編'].map((x,i)=>`<button data-a="seg" data-i="${i}" aria-pressed="${seg===i}">${x}</button>`).join('')}</div>${goals().filter(g=>g.s===seg).map(g=>{const a=plan?.ach?.[g.id];return`<section class="goal k${g.c}"><header><h3>${esc(g.t)}</h3>${B[g.b]?img(g.b):`<span class="q gq" role="img" aria-label="まだ手に入れていないパン">${img(g.b,'off')}<b>？</b></span>`}</header><ul>${g.items.filter(i=>i.f==='day').map(i=>`<li><span>${esc(i.t)}</span><small>毎日・${SLOT[i.w??2]}</small></li>`).join('')}</ul>${g.items.filter(i=>i.f!=='day').map(i=>row({...i,c:'x'})).join('')}${g.num?num(g):''}${!mine()?(a?`<b>達成しました</b>`:''):`<div class="acts"><button class="pill" data-a="ach" data-id="${esc(g.id)}" aria-pressed="${!!a}">${a?'達成しました':'達成にする'}</button><button class="pill" data-a="edit" data-id="${esc(g.id)}">編集</button></div>`}</section>`}).join('')}${mine()?`<div class="acts"><button class="pill pri" data-a="addgoal">＋ 目標を追加</button><button class="pill" data-a="backup">引き継ぎ・バックアップ</button></div>`:''}</div>`}
@@ -390,8 +392,14 @@ const A={
   linkcopy(){const t=$('#lk');t.select();const no=()=>{$('#lm').textContent='文字を長押しして、全部コピーしてください。'};try{navigator.clipboard.writeText(t.value).then(()=>{$('#lm').textContent='コピーしました。'},no)}catch{no()}},
   unlink(){window.PAN_LINK.leave();$('#dlg').close();render()},
   zoom(e){const b=e.b,k=book()[b],n=star(b);show(`<div class="zoom"><div class="hey">${img(b,k?'':'off')}${k?'<span class="say">わっしょい！</span>':''}</div><p class="st">${'★'.repeat(n)}${'☆'.repeat(4-n)}</p><h2>${k?BREAD[b][0]:'？？？'}</h2><p>${k?BREAD[b][1]:`${TIER[n]}パン。チェックを続けると、いつか焼けます。`}</p>${k?`<p><b>${k.length}回</b>焼きました。はじめては${k[0].slice(0,4)}年${jp(k[0])}</p>`:''}<button class="pill pri" data-a="cancel">閉じる</button></div>`)},
-  tab(e){tab=e.t;if(tab==='today'||tab==='goals')cur=today();if(tab==='cal')mon=today().slice(0,7);render();scrollTo(0,0)},
-  tog(e){toggle(e.id)},prev(){cur=add(cur,-1);render()},next(){if(cur<today())cur=add(cur,1);render()},
+  tab(e){tab=e.t;armed='';if(tab==='today'||tab==='goals')cur=today();if(tab==='cal')mon=today().slice(0,7);render();scrollTo(0,0)},
+  tog(e){
+    if(!mine())return;
+    const t=performance.now();clearTimeout(armT);
+    if(armed===e.id&&t-armAt>=350){armed='';toggle(e.id);return}
+    if(armed!==e.id){armed=e.id;armAt=t;render()}
+    armT=setTimeout(()=>{armed='';render()},4000);
+  },prev(){armed='';cur=add(cur,-1);render()},next(){armed='';if(cur<today())cur=add(cur,1);render()},
   pm(){const d=D(mon+'-01');d.setMonth(d.getMonth()-1);mon=key(d).slice(0,7);render()},nm(){const d=D(mon+'-01');d.setMonth(d.getMonth()+1);mon=key(d).slice(0,7);render()},
   go(e){cur=e.k;tab='today';render();scrollTo(0,0)},seg(e){seg=+e.i;render()},
   ach(e){if(!canPlan())return;const v=plan?.ach?.[e.id]?null:today();setPlan({ach:{[e.id]:v}});render()},
@@ -416,7 +424,7 @@ $('#dlg').addEventListener('close',()=>{draft=null});
 $('#dlg').addEventListener('input',e=>{if(!draft)return;const{x,p}=e.target.dataset;if(!p){draft.t=e.target.value;return}const i=draft.items[x];i[p]=p==='n'||p==='w'?+e.target.value:e.target.value;if(p==='f'){if(i.f==='day'||i.f==='once')i.n=1;drawDlg();$('#f-'+x).focus()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input'),v=Number(i.value.normalize('NFKC').replace(/[,円冊\s]/g,''));if(!i.value.trim()||!Number.isFinite(v)||v<0){i.focus();return}const k=today(),id=f.dataset.id;days[k]={date:k,done:{},...days[k],num:{...days[k]?.num,[id]:v}};save('d-'+k,{date:k,num:{[id]:v}});i.value='';render()});
 document.addEventListener('visibilitychange',()=>{const t=today();if(!document.hidden&&t!==seen){if(cur===seen)cur=t;seen=t;render()}});
-let want='',bk0='';
+let want='',bk0='',armed='',armAt=0,armT;
 function flush(){const w=wait;wait=[];const c=cur,u=who;if(w.length){use(me);for(const[id,k]of w){cur=k;toggle(id)}cur=c;use(P[u]?u:me);render()}}
 async function connect(){
   let mineIn=false;const go=()=>{if(!ready&&mineIn&&fresh){ready=true;if(bad.startsWith('記録を読み込んで')){bad='';note()}flush()}};
