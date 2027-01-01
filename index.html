@@ -116,7 +116,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:2px solid va
 /* 枠 */
 .fr{position:relative;display:block;aspect-ratio:1;width:100%;border-radius:12%;background:#fdf5e3;overflow:hidden;isolation:isolate}
 .fr img.fb{position:absolute!important;left:var(--x);top:var(--y);width:var(--z)!important;height:var(--z)!important;transform:translate(-50%,-50%);object-fit:contain!important;animation:none}.fr img.ff{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:contain;animation:none!important}
-.q0{box-shadow:inset 0 0 0 3px #c98a5e}.who .fr{width:64px;flex:none}.who button{border-radius:20px}.who .inv{border-radius:99px;align-self:center}
+.q0{box-shadow:inset 0 0 0 3px #c98a5e}.who .fr{width:76px;flex:none}.who button.me{padding:0;border:0;background:none;border-radius:12px}.who button{border-radius:20px}.who .inv{border-radius:99px;align-self:center}
 .fr i{position:absolute;pointer-events:none}.qr.big{background:radial-gradient(circle,#fff 20%,#ffe9c2)}.qu.big{background:radial-gradient(circle,#fff 15%,#ffe7a0 62%,#f8c65a)}.fu9.big{background:radial-gradient(circle,#fff8dc 20%,#a79be0)}.fu8.big{background:radial-gradient(circle,#fff 30%,#d9e8ff 70%,#f3d5f5)}
 .ry{left:50%;top:50%;width:150%;height:150%;margin:-75%;background:repeating-conic-gradient(#fffbe6 0 8deg,#fffbe600 8deg 20deg);opacity:.75;animation:spin 26s linear infinite}
 .fs{inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;overflow:hidden}.fs::before{content:"";position:absolute;inset:-30% 0;width:45%;background:linear-gradient(90deg,#fff0,#ffffffd9,#fff0);transform:translateX(-160%) rotate(18deg);animation:sweep 3.6s ease-in-out infinite}.qu .fs::before{animation-duration:2.6s}.fu8 .fs::before{width:80%;background:linear-gradient(90deg,#fff0,#ff9db0b3,#ffe08ab3,#9ff0b8b3,#9dd0ffb3,#d6b8ffb3,#fff0)}
@@ -378,7 +378,7 @@ function row(i){
 function ask(i,on){return armed===i.id?`<em class="ask">もう一度押すと${on?'取り消し':'完了'}</em>`:''}
 function bar(){
   const L=people();
-  return`<div class="who scroll" aria-label="見る人">${L.map(id=>as(id,()=>{const r=rate(today());return`<button data-a="who" data-id="${esc(id)}" id="w-${esc(id)}" aria-pressed="${id===w0}">${av(id)}<span>${esc(name(id))}<small>今日 ${r.n}/${r.all}</small></span></button>`})).join('')}${window.PAN_LINK?`<button data-a="link" class="inv">${PAN_LINK.on?'つながり中':'＋つなぐ'}</button>`:''}${canWrite?'<button data-a="frames" class="inv">枠</button>':''}</div>`}
+  return`<div class="who scroll" aria-label="見る人">${L.map(id=>as(id,()=>{return`<button data-a="who" data-id="${esc(id)}" id="w-${esc(id)}" class="me" aria-label="アイコンを大きく見る" aria-pressed="${id===w0}">${av(id)}</button>`})).join('')}${window.PAN_LINK?`<button data-a="link" class="inv">${PAN_LINK.on?'つながり中':'＋つなぐ'}</button>`:''}</div>`}
 function kj(){
   if(!daily().length)return'';
   const t=tickets().length,h=half(cur);
