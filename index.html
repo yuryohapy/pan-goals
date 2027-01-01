@@ -531,6 +531,9 @@ if(hot?.ready)hot.ready(start);else start(hot?.data);
 connect();
 if(window.PAN_LINK&&/^#tunagu-/.test(location.hash)&&!PAN_LINK.on){$('#title')?.remove();const h=location.href;history.replaceState(null,'',location.pathname);A.link();$('#lk').value=h}
 }
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator){// 新しい版が出たら自動で入れ替える。チェックや入力の途中なら、終わってから
+const W=navigator.serviceWorker,had=!!W.controller;let due=false;const go=()=>{if(due&&!document.querySelector('dialog[open],.arm')&&!document.activeElement?.matches('input,textarea,select')){due=false;location.reload()}};
+W.addEventListener('controllerchange',()=>{if(had){due=true;go()}});setInterval(go,1500);
+W.register('sw.js',{updateViaCache:'none'}).then(r=>{const u=()=>{if(!document.hidden)r.update().catch(()=>{})};document.addEventListener('visibilitychange',u);setInterval(u,600000)}).catch(()=>{})}
 </script>
 </body></html>
