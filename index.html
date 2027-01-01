@@ -105,8 +105,6 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 .shelf button{font-size:13px;font-weight:700;line-height:1.3;padding:0;display:flex;flex-direction:column;justify-content:flex-end}.shelf img{width:84px;height:78px;object-fit:contain;object-position:bottom;display:block;margin:auto auto 0}.shelf span{width:100%;height:50px;border-top:8px solid var(--brown);padding:6px 2px 0}
 .pick{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}.pick button{padding:6px;border-radius:16px;border:3px solid transparent}.pick img{width:56px;height:52px}.pick [aria-pressed=true]{border-color:var(--brown)}
 .zoom{text-align:center}.zoom img{width:220px;height:200px;object-fit:contain}.zoom h2{font-size:24px;margin:4px 0 8px}.zoom .st{font-size:22px;letter-spacing:4px;color:var(--brown)}.zoom .pill{margin-top:16px}.zoom b{font-size:20px}details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}summary::after{content:"＋";margin-left:8px}details[open] summary::after{content:"−"}details p{margin:0 0 8px;max-width:60ch}dialog ol{padding-left:22px}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal b{text-align:center;font-size:13px}
-.cal button{background:var(--card);border-radius:12px;padding:3px 1px;height:62px;font-size:13px;font-weight:700;display:flex;flex-direction:column;align-items:center;line-height:1.2}.cal button:disabled{opacity:.4;cursor:default}.cal img{width:100%;height:38px;object-fit:contain}.cal .now{box-shadow:inset 0 0 0 2.5px var(--brown)}.cal em{font-style:normal;margin:auto;color:var(--sub);font-weight:500}
 .bar{margin-bottom:12px;font-size:15px;font-weight:700}.bar p{display:flex;justify-content:space-between;gap:10px}.track{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.track i{display:block;height:100%;background:var(--brown);border-radius:9px}
 .seg{display:flex;gap:8px;margin:16px 0}.seg button{flex:1;border-radius:99px;background:var(--card);font-weight:700}.seg [aria-pressed=true]{background:var(--brown);color:var(--onb)}
 .goal{border-radius:26px;padding:16px;margin-bottom:12px;position:relative}.goal header{display:flex;gap:10px;align-items:center}.goal h3{font-size:19px;font-weight:900;line-height:1.3;flex:1}.goal header img{width:84px;height:76px;object-fit:contain;flex:none}
@@ -275,7 +273,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>
 const p2=n=>String(n).padStart(2,'0'),key=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,D=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const add=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return key(d)},today=()=>key(new Date());
 const WD='日月火水木金土',PASS=.7;
-let tab='today',cur=today(),seen=cur,mon=cur.slice(0,7),seg=0,draft=null,pop='',days={},plan=null,DB=null,fresh=false,bad='',canWrite=true,ready=false,wait=[];
+let tab='today',cur=today(),seen=cur,seg=0,draft=null,pop='',days={},plan=null,DB=null,fresh=false,bad='',canWrite=true,ready=false,wait=[];
 // P: 人ごとの記録。me=自分、who=いま見ている人。days と plan は who のものを指す
 let me='me',who='me',P={me:{days,plan}},NAMES={};
 const use=id=>{who=id;days=P[id].days;plan=P[id].plan},as=(id,f)=>{const w=who;use(id);const v=f();use(w);return v},mine=()=>who===me&&canWrite;
@@ -480,14 +478,6 @@ all(){
   const p=plan||{},c0=p.pid&&p.grp?cards:{},L=Object.entries(c0).map(([k,c])=>({k,c,r:tr(c)})),v=x=>rkt?x.r.avg:x.r.day;L.sort((a,b)=>v(b)-v(a)||b.r.n-a.r.n||(a.c.n<b.c.n?-1:1));
   const pc=x=>Math.round(x*100)+'%';
   return`<div class="w top">${bar()}<h1>みんな</h1>${!window.PAN_HIROBA?'<p>この画面では使えません。</p>':!p.grp?`<p>仲間の達成率と、アイコンが見られます。目標の中身は、だれにも見えません。</p><div class="acts" style="margin-top:16px"><button class="pill pri" data-a="join">招待リンクで入る</button><button class="pill" data-a="mkgrp">新しく作って招待する</button></div>`:`<div class="seg">${['今日の達成率','これまでの平均'].map((x,i)=>`<button data-a="rkt" data-i="${i}" id="rk-${i}" aria-pressed="${rkt===i}">${x}</button>`).join('')}</div>${L.map((x,i)=>`<button class="rk ${x.k===p.pid?'mine':''}" data-a="peer" data-id="${esc(x.k)}" id="p-${esc(x.k)}"><b>${v(x)>0?1+L.filter(y=>Math.round(v(y)*100)>Math.round(v(x)*100)).length:'－'}</b>${framed(BREAD[x.c.i]?x.c.i:'shoku',FRAME[x.c.f]?x.c.f:'')}<span>${tl(x.c.l)}<strong>${esc(x.c.n)}<i>${pc(v(x))}</i></strong><span class="track" style="display:block"><i style="width:${v(x)*100}%"></i></span><small>${rkt?(x.c.s?`${jp(x.c.s)}から${x.r.d+1}日目`:'これから始めるところ'):x.r.a?`${x.r.n}/${x.r.a}個`:'目標を準備中'}</small></span></button>`).join('')}${L.length<2?'<p>仲間が入ると、ここに並びます。</p>':(C=>C.length?`<button class="kj" style="animation:none" data-a="send" id="snd">${WHT}こむぎを送る<small>${C.length===1?`${esc(cards[C[0]].n)}さんに1個`:`${C.length}人に1個ずつ`}</small></button>`:'<p class="kn">今日のこむぎは送りました。また明日！</p>')(canSend())}<p style="margin:14px 0">目標の中身は、だれにも見えません。</p><div class="acts"><button class="pill pri" data-a="inv">仲間を招待する</button><button class="pill" data-a="rename">名前を変える</button><button class="pill" data-a="bye">抜ける</button></div>`}</div>`},
-cal(){
-  const[y,m]=mon.split('-').map(Number),last=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7,t=today();
-  const ks=Array.from({length:last},(_,i)=>`${mon}-${p2(i+1)}`),rec=Object.keys(days).filter(k=>Object.values(days[k].done||{}).some(Boolean)).sort(),first=rec[0];
-  const el=ks.filter(k=>first&&k>=first&&k<=t),bk=el.filter(baked).length;
-  const st=daily('').map(i=>({...i,n:el.filter(k=>done(i.id,k)).length})).sort((a,b)=>a.n-b.n);
-  return`<div class="w top">${bar()}<div class="days"><button data-a="pm" aria-label="前の月">‹</button><h1>${y}年${m}月</h1><button data-a="nm" aria-label="次の月" ${mon>=t.slice(0,7)?'disabled':''}>›</button></div>
-  <div class="cal" style="margin-top:12px">${[...'月火水木金土日'].map(x=>`<b>${x}</b>`).join('')}${'<span></span>'.repeat(lead)}${ks.map(k=>{const r=rate(k);return`<button data-a="go" data-k="${k}" class="${k===t?'now':''}" ${k>t?'disabled':''} aria-label="${jp(k)} ${r.n}/${r.all}">${+k.slice(8)}${(g=>g.length?img(g.sort((a,b)=>star(b)-star(a))[0],baked(k)?'':'dim'):r.n?`<em>${r.n}/${r.all}</em>`:'')(got(k))}</button>`}).join('')}</div>
-  <h2>毎日の項目の達成率<small>できていない順</small></h2>${el.length?`<p style="margin-bottom:14px">記録を始めてからの${el.length}日中、7割以上できた日は${bk}日です。</p>`+st.map(i=>`<div class="bar"><p><span>${esc(i.t)}${st.filter(x=>x.t===i.t).length>1?`<small>　${SLOT[i.w??2]}</small>`:''}</span><span>${i.n}/${el.length}日</span></p><div class="track"><i style="width:${i.n/el.length*100}%"></i></div></div>`).join(''):'<p>この月の記録はまだありません。</p>'}</div>`},
 goals(){
   const B=book();
   return`<div class="w top">${bar()}<h1>今年の目標</h1>${(L=>L.length?`<p>${L.length}個のうち<b>${L.filter(g=>plan?.ach?.[g.id]).length}個</b>達成</p>`:'')(goals().filter(g=>g.id!=='etc'))}${secs().length>1?`<div class="seg">${secs().map((x,i)=>`<button data-a="seg" data-i="${i}" aria-pressed="${seg===i}">${esc(x)}</button>`).join('')}</div>`:'<br>'}${goals().length?'':'<p style="margin-bottom:14px">Claudeが作った目標の文章を貼るか、1つずつ追加します。</p>'}${goals().filter(g=>g.s===seg&&g.id!=='etc').map(g=>{const a=plan?.ach?.[g.id],k='ach-'+g.id,on=armed===k;return`<section class="big k${g.c}${a?' did':''}${on?' arm':''}"><button class="bg" data-a="goal" data-id="${esc(g.id)}" id="g-${esc(g.id)}">${B[g.b]?img(g.b):`<span class="q gq" aria-hidden="true">${img(g.b,'hid')}<b>？</b></span>`}<span><h3>${esc(g.t)}</h3>${a?`<small>${jp(a)}に達成</small>`:''}</span></button><button class="ck" data-a="ach" data-id="${esc(g.id)}" id="${esc(k)}" aria-pressed="${!!a}" aria-label="${esc(g.t)}を達成" ${mine()?'':'disabled'}><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M12 25l9 9 16-19"/></svg></button>${on?`<em class="ask">もう一度押すと${a?'取り消し':'達成'}</em>`:''}</section>`}).join('')}${mine()?`<div class="acts"><button class="pill pri" data-a="addgoal">＋ 目標を追加</button><button class="pill ${goals().length?'':'pri'}" data-a="bulk">まとめて入れる</button><button class="pill" data-a="backup">スマホを替えるとき</button></div>`:''}</div>`}
@@ -504,7 +494,7 @@ function render(){
   if(typing)return;
   pub();award();w0=who;$('#view').innerHTML=V[tab]();
   const M=as(me,book);
-  $('#nav').innerHTML=[['today','チェック','shoku'],['shelf','図鑑','melon'],['all','みんな','sand'],['cal','カレンダー','bagel'],['goals','目標','curry']].map(([k,t,b])=>`<button id="nav-${k}" data-a="tab" data-t="${k}" ${tab===k?'aria-current="page"':''}>${img(b,M[b]?'':'off')}${t}</button>`).join('');
+  $('#nav').innerHTML=[['today','チェック','shoku'],['shelf','図鑑','melon'],['all','みんな','sand'],['goals','目標','curry']].map(([k,t,b])=>`<button id="nav-${k}" data-a="tab" data-t="${k}" ${tab===k?'aria-current="page"':''}>${img(b,M[b]?'':'off')}${t}</button>`).join('');
   if(a)document.getElementById(a)?.focus({preventScroll:true});
 }
 function drawDlg(){
@@ -572,7 +562,7 @@ const A={
   bulkin(e){const o=parse($('#bt').value,!e.m);if(!o.goals.length||o.bad.length)return $('#lm').textContent=o.bad.length?`読めない行があります：「${o.bad[0]}」`:'目標が見つかりませんでした。「■ 目標の名前」の下に、やることを書いてください。';if(full(e.m?o.goals:[...goals(),...o.goals]))return;if(e.m){const old=items().filter(i=>!i.on);for(const g of o.goals){const q=goals().find(x=>x.t===g.t);if(q){g.id=q.id;g.b=q.b}for(const i of g.items){const n=old.findIndex(x=>x.t===i.t&&x.f===i.f&&(x.w??2)===i.w);if(n>=0){i.id=old[n].id;i.b=old[n].b;old.splice(n,1)}}}}
     setPlan({goals:e.m?o.goals:[...goals(),...o.goals],secs:o.secs});seg=0;$('#dlg').close();render();scrollTo(0,0);bad=`目標を${o.goals.length}個入れました。「チェック」から始められます。`;note();setTimeout(()=>{if(bad.startsWith('目標を')){bad='';note()}},6000)},
   zoom(e){const b=e.b,k=book()[b],n=star(b);show(`<div class="zoom"><div class="hey">${img(b,k?'':'hid')}${k?'<span class="say">わっしょい！</span>':''}</div><p class="st" style="letter-spacing:0">${lvl(n)}</p><h2>${k?BREAD[b][0]:'？？？'}</h2><p>${k?BREAD[b][1]:'チェックを続けると、いつか焼けます。'}</p>${k?`<p><b>${k.length}回</b>焼きました。はじめては${k[0].slice(0,4)}年${jp(k[0])}</p>`:''}<button class="pill pri" data-a="cancel">閉じる</button></div>`)},
-  tab(e){tab=e.t;armed='';if(tab==='today'||tab==='goals')cur=today();if(tab==='cal')mon=today().slice(0,7);render();scrollTo(0,0)},
+  tab(e){tab=e.t;armed='';if(tab==='today'||tab==='goals')cur=today();render();scrollTo(0,0)},
   tog(e){
     if(!mine())return;
     const t=performance.now();clearTimeout(armT);
@@ -580,8 +570,7 @@ const A={
     if(armed!==e.id){armed=e.id;armAt=t;render()}
     armT=setTimeout(()=>{armed='';render()},4000);
   },prev(){armed='';cur=add(cur,-1);render()},next(){armed='';if(cur<today())cur=add(cur,1);render()},
-  pm(){const d=D(mon+'-01');d.setMonth(d.getMonth()-1);mon=key(d).slice(0,7);render()},nm(){const d=D(mon+'-01');d.setMonth(d.getMonth()+1);mon=key(d).slice(0,7);render()},
-  go(e){cur=e.k;tab='today';render();scrollTo(0,0)},seg(e){seg=+e.i;render()},
+  seg(e){seg=+e.i;render()},
   goal(e){const g=goals().find(g=>g.id===e.id);if(!g)return;show(`<h2 style="margin-top:0">${esc(g.t)}</h2>${g.num?num(g):''}${g.items.length?`<p>このためにやること</p><ul class="gl">${g.items.map(i=>`<li><span>${esc(i.t)}</span><small>${i.f==='day'?'毎日・'+SLOT[i.w??2]:flabel(i)}</small></li>`).join('')}</ul>`:''}<div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button>${mine()?`<button class="pill pri" data-a="edit" data-id="${esc(g.id)}">編集</button>`:''}</div>`);$('#dlg').scrollTop=0},
   ach(e){if(!mine()||!canPlan())return;const t=performance.now(),k='ach-'+e.id;clearTimeout(armT);
     if(armed===k&&t-armAt>=350){armed='';const on=!plan?.ach?.[e.id];setPlan({ach:{[e.id]:on?today():null}});render();if(on)gift([{g:goals().find(g=>g.id===e.id)}]);return}
@@ -684,8 +673,8 @@ async function connect(){
   }catch(e){fail()}
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({tab,cur,mon,seg,draft,want:who}));
-const start=d=>{if(d?.tab)$('#title')?.remove();want=d?.want||'';if(d?.tab&&V[d.tab]){tab=d.tab;seg=d.seg|0;mon=d.mon||mon;cur=d.cur||cur;draft=d.draft||null}render();if(draft)drawDlg()};
+hot?.snapshot?.(()=>({tab,cur,seg,draft,want:who}));
+const start=d=>{if(d?.tab)$('#title')?.remove();want=d?.want||'';if(d?.tab&&V[d.tab]){tab=d.tab;seg=d.seg|0;cur=d.cur||cur;draft=d.draft||null}render();if(draft)drawDlg()};
 // タイトル画面。ふつうのパン全員で、画面のすみまで埋める
 {const T=$('#title'),L=[...KEYS].sort((a,b)=>hash('t'+a)-hash('t'+b));
 const fill=()=>{const W=innerWidth,H=Math.max(innerHeight,T.offsetHeight),S=Math.max(78,Math.min(W*.27,H*.15,150)),dx=S*.74,dy=S*.5,R=Math.ceil(H/dy)+2,C=Math.ceil(W/dx)+2;let n=0;
