@@ -1,10 +1,11 @@
-// 記録の保存先。まずこの端末に保存し、つないだ相手がいれば同じ内容を両方の端末に映す
+// 自分のパン帳の保存先。まずこの端末に保存し、本人だけが知る鍵の部屋にも写す(スマホを替えるとき用)
 {
-const KEY='pan-goals-v1',ROOM='pan-room',OUT='pan-outbox',URL0=(window.PAN_DB||'').replace(/\/+$/,''),L=[];
+const KEY='pan2-book',ROOM='pan2-room',OUT='pan2-outbox',URL0=(window.PAN_DB||'').replace(/\/+$/,''),L=[];
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},keep=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const copy=x=>JSON.parse(JSON.stringify(x)),isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=isO(b[k])?merge(o[k]||{},b[k]):b[k];return o};
-let D=read(KEY,{}),out=read(OUT,[]),room=read(ROOM,null),R={},live=!room||!URL0,es=null,busy=false;
+let D=read(KEY,{}),out=read(OUT,[]),room=read(ROOM,null),R={},live=!room||!URL0,es=null,busy=false,making=false;
+const key=()=>[...crypto.getRandomValues(new Uint8Array(32))].map(b=>'abcdefghijklmnopqrstuvwxyz012345'[b&31]).join('');
 const list=p=>({docs:Object.keys(D).filter(k=>k.startsWith(p+'/')&&!k.slice(p.length+1).includes('/')).sort().map(k=>({id:k.slice(p.length+1),exists:true,data:()=>D[k]})),metadata:{fromCache:!live}});
 const tell=()=>L.forEach(([c,f])=>f(list(c)));
 const enc=p=>p.replace(/\//g,'~'),dec=p=>p.replace(/~/g,'/');
@@ -15,7 +16,7 @@ const flat=(o,p='',r={})=>{for(const k in o)isO(o[k])?flat(o[k],p+k+'/',r):r[p+k
 const at=q=>`${URL0}/rooms/${room}/docs${q}.json`;
 const rebuild=()=>{const n={};for(const k in R)if(isO(R[k]))n[dec(k)]=unpack(R[k]);for(const[p,v]of out)n[p]=merge(n[p]||{},v);D=n;keep(KEY,D);tell()};
 async function send(){
-  if(busy||!room||!URL0)return;busy=true;
+  if(busy||making||!room||!URL0)return;busy=true;  // 部屋を作り終わるまで送らない(順番が入れ替わると消えるため)
   try{while(out.length){const[p,v]=out[0],r=await fetch(at('/'+enc(p)),{method:'PATCH',body:JSON.stringify(flat(pack(v)))});if(!r.ok)throw r.status;R[enc(p)]=merge(R[enc(p)]||{},pack(v));out.shift();keep(OUT,out)}}catch{}
   busy=false;
 }
@@ -32,20 +33,25 @@ const db={doc:p=>({set:async v=>put(p,v,true),update:async v=>{if(!D[p])throw{co
 const user={id:async()=>'local',can:async()=>true,profiles:async()=>({})};
 window.PAN_SHARED=false;window.claude={use:async n=>n==='db'?db:n==='user'?user:null};
 if(URL0)window.PAN_LINK={
-  get on(){return!!room},get text(){return`${location.origin}${location.pathname}#tunagu-${room}`},
-  find:t=>(String(t).match(/[a-z0-9]{32}/)||[])[0],
-  // 新しくつなぐ。この端末の記録をそのまま送る
-  async create(){const k=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>'abcdefghijklmnopqrstuvwxyz012345'[b&31]).join('');room=k;
-    const all={};for(const p in D)all[enc(p)]=pack(D[p]);
-    try{const r=await fetch(at(''),{method:'PUT',body:JSON.stringify(Object.keys(all).length?all:{_:{a:1}})});if(!r.ok)throw 0}catch{room=null;return false}
-    out=[];keep(OUT,out);keep(ROOM,k);R=all;listen();return true},
-  // 相手のパン帳につなぐ。この端末の記録は控えに回す
-  async join(t){const k=this.find(t);if(!k)return'読めませんでした。送られてきた文字を全部貼ってください。';const old=room;room=k;let d;
+  get on(){return!!room},get room(){return room},key,
+  // 自分用の部屋を作り、この端末の記録を送る。圏外なら次に開いたときにやり直す
+  async create(){if(room||making)return!!room;making=true;const k=key(),all={};for(const p in D)all[enc(p)]=pack(D[p]);out=[];room=k;
+    try{const r=await fetch(at(''),{method:'PUT',body:JSON.stringify(all)});if(!r.ok)throw 0}catch{room=null;making=false;out=[];keep(OUT,out);return false}
+    keep(ROOM,k);keep(OUT,out);R=all;live=false;making=false;listen();send();return true},
+  async join(t){const k=(String(t).match(/hikitsugi-([a-z0-9]{32})/)||[])[1];if(!k)return'読めませんでした。リンクを全部貼ってください。';const old=room;room=k;let d;
     try{const r=await fetch(at(''));if(!r.ok)throw 0;d=await r.json()}catch{room=old;return'つながりませんでした。通信を確認してください。'}
-    if(!d){room=old;return'このパン帳は見つかりませんでした。'}
-    keep('pan-before-link',D);out=[];keep(OUT,out);keep(ROOM,k);R=d;live=true;rebuild();listen();return''},
-  leave(){es?.close();es=null;room=null;out=[];keep(OUT,out);localStorage.removeItem(ROOM)}
-};
+    if(!d?.['people~local']?.name){room=old;return'このパン帳は見つかりませんでした。'}
+    keep('pan2-before',D);out=[];keep(OUT,out);keep(ROOM,k);R=d;live=true;rebuild();listen();return''},
+  };
+// みんなの広場。1人1枚のカードだけを置く
+if(URL0){let g='',cb,src,C={},W={};const ga=q=>`${URL0}/rooms/${g}/docs${q}.json`;
+const open=()=>{if(!g)return;src?.close();src=new EventSource(ga(''));const G=g;
+  const got=patch=>e=>{const m=JSON.parse(e.data);if(!m||G!==g)return;const ks=m.path.split('/').filter(Boolean),set=(ks,v)=>{if(!ks.length){C=v||{};return}let o=C=copy(C);ks.slice(0,-1).forEach(k=>o=isO(o[k])?o[k]:o[k]={});v===null?delete o[ks.at(-1)]:o[ks.at(-1)]=v};
+    if(patch)for(const k in m.data)set([...ks,...k.split('/')],m.data[k]);else set(ks,m.data);cb?.(C)};
+  src.addEventListener('put',got(false));src.addEventListener('patch',got(true))};
+const push=async()=>{for(const k in W){const v=W[k];try{const r=await fetch(ga('/'+k),{method:'PUT',body:JSON.stringify(v)});if(r.ok&&W[k]===v)delete W[k]}catch{}}};
+window.PAN_HIROBA={join(k,f){g=k;cb=f;C={};open()},put(k,c){W[k]=c;push()},leave(k){const u=ga('/'+k);W={};src?.close();g='';C={};fetch(u,{method:'DELETE'}).catch(()=>{})}};
+setInterval(()=>{if(g)push()},15000);const back=()=>{if(g&&!document.hidden){open();push()}};addEventListener('online',back);document.addEventListener('visibilitychange',back)}
 if(URL0){listen();
   // 圏外でも、少し待ったら端末の記録で使えるようにする
   setTimeout(()=>{if(!live){live=true;tell()}},4000);

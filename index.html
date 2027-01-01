@@ -120,9 +120,9 @@ nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:2px solid va
 .fr{position:relative;display:block;aspect-ratio:1;width:100%;border-radius:12%;background:#fdf5e3;overflow:hidden;isolation:isolate}
 .fr img.fb{position:absolute!important;left:var(--x);top:var(--y);width:var(--z)!important;height:var(--z)!important;transform:translate(-50%,-50%);object-fit:contain!important;animation:none}.fr img.ff{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:contain;animation:none!important}
 .q0{box-shadow:inset 0 0 0 3px #c98a5e}.who .fr{width:76px;flex:none}.who button.me{padding:0;border:0;background:none;border-radius:12px}.who button{border-radius:20px}.who .inv{border-radius:99px;align-self:center}
-.fr i{position:absolute;pointer-events:none}.qr.big{background:radial-gradient(circle,#fff 20%,#ffe9c2)}.qu.big{background:radial-gradient(circle,#fff 15%,#ffe7a0 62%,#f8c65a)}.fu9.big{background:radial-gradient(circle,#fff8dc 20%,#a79be0)}.fu8.big{background:radial-gradient(circle,#fff 30%,#d9e8ff 70%,#f3d5f5)}
+.fr i{position:absolute;pointer-events:none}.qs.big,.qr.big{background:radial-gradient(circle,#fff 20%,#ffe9c2)}.qp.big{box-shadow:0 0 0 4px #ffd84d,0 0 34px 8px #ffb52e;animation:aura 1.6s ease-in-out infinite alternate}@keyframes aura{to{box-shadow:0 0 0 4px #fff3b0,0 0 60px 20px #ff8a5c}}.qu.big,.qp.big{background:radial-gradient(circle,#fff 15%,#ffe7a0 62%,#f8c65a)}.fu9.big,.fp9.big{background:radial-gradient(circle,#fff8dc 20%,#a79be0)}.fu8.big,.fp8.big{background:radial-gradient(circle,#fff 30%,#d9e8ff 70%,#f3d5f5)}
 .ry{left:50%;top:50%;width:150%;height:150%;margin:-75%;background:repeating-conic-gradient(#fffbe6 0 8deg,#fffbe600 8deg 20deg);opacity:.75;animation:spin 26s linear infinite}
-.fs{inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;overflow:hidden}.fs::before{content:"";position:absolute;inset:-30% 0;width:45%;background:linear-gradient(90deg,#fff0,#ffffffd9,#fff0);transform:translateX(-160%) rotate(18deg);animation:sweep 3.6s ease-in-out infinite}.qu .fs::before{animation-duration:2.6s}.fu8 .fs::before{width:80%;background:linear-gradient(90deg,#fff0,#ff9db0b3,#ffe08ab3,#9ff0b8b3,#9dd0ffb3,#d6b8ffb3,#fff0)}
+.fs{inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;overflow:hidden}.fs::before{content:"";position:absolute;inset:-30% 0;width:45%;background:linear-gradient(90deg,#fff0,#ffffffd9,#fff0);transform:translateX(-160%) rotate(18deg);animation:sweep 3.6s ease-in-out infinite}.qu .fs::before,.qp .fs::before{animation-duration:2.6s}.fu8 .fs::before,.fp8 .fs::before{width:80%;background:linear-gradient(90deg,#fff0,#ff9db0b3,#ffe08ab3,#9ff0b8b3,#9dd0ffb3,#d6b8ffb3,#fff0)}
 @keyframes sweep{45%,to{transform:translateX(330%) rotate(18deg)}}
 .tw{width:var(--s);height:var(--s);margin:calc(var(--s)/-2);background:#fff;filter:drop-shadow(0 0 2px #f2a81d);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw 2.4s var(--w) ease-in-out infinite}@keyframes tw{0%,to{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1.25) rotate(45deg)}}
 .dr{top:14%;width:3.2%;height:5%;border-radius:60% 60% 50% 50%/80% 80% 40% 40%;background:#f5a81c;opacity:0;animation:dr 2.7s var(--w) ease-in infinite}@keyframes dr{0%{opacity:0;transform:scaleY(.4)}20%{opacity:1;transform:none}85%{opacity:1}to{opacity:0;transform:translateY(1500%)}}
@@ -131,18 +131,29 @@ nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:2px solid va
 .kj{display:block;margin:12px auto 0;background:#c93a22;color:#fff;border:4px solid #fff6dd;border-radius:99px;padding:8px 26px;font-weight:900;font-size:19px;line-height:1.25;animation:kj .7s ease-in-out infinite alternate}.kj small{display:block;font-size:13px;font-weight:700}@keyframes kj{to{transform:scale(1.05)}}.kn{text-align:center;font-weight:700;font-size:15px;margin-top:6px}
 .fsh{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px;align-items:start}.fsh button{padding:0;font-size:13px;font-weight:700;line-height:1.35;display:block}.fsh .fr,.pl{margin-bottom:6px}.fsh [aria-pressed=true]{color:#c93a22}.fsh [aria-pressed=true] .fr{outline:4px solid #c93a22}.pl{display:block;position:relative;aspect-ratio:1;background:#fdf5e3;border-radius:12%;padding:3%}.pl img{display:block;width:100%;height:100%}.pl b{position:absolute;right:4px;bottom:4px;background:#7a4b2f;color:#fffaf0;border-radius:99px;padding:1px 8px}:root .pl .off{opacity:.22}
 .card .fr{width:min(300px,100%);margin:auto}.card h2{margin-top:12px}.zoom .kq{width:170px;height:170px}
-.fw .hero-b .fr{width:min(300px,74vw,44dvh)}.fw .got{padding-bottom:80px}.fw.f4 .tier{font-size:min(46px,11.5vw)}.fw.f1 .tier{font-size:24px}.wear{min-height:48px;background:#fffdf7;color:#4a2f22;margin-top:12px;font-weight:900;animation:up .4s calc(var(--t) + .8s) backwards;position:relative}.now .wear{animation-delay:.2s}
+.fw .hero-b .fr{width:min(300px,74vw,44dvh)}.fw .got{padding-bottom:80px}.fw.f1 .tier{font-size:24px}.wear{min-height:48px;background:#fffdf7;color:#4a2f22;margin-top:12px;font-weight:900;animation:up .4s calc(var(--t) + .8s) backwards;position:relative}.now .wear{animation-delay:.2s}
 .hid{filter:brightness(0) blur(9px);opacity:.3;object-fit:fill!important}:root[data-theme=dark] .hid{opacity:.5}.zoom .hid{width:150px;height:150px;margin:25px auto;filter:brightness(0) blur(20px)}
 .shelf span.hq{width:84px;height:78px;border:0;padding:0;margin:auto auto 0}.hq img.hid{width:64px;height:60px;margin:9px auto}.pl img.hid{width:84%;height:84%;margin:8%}.pl b.qq{inset:0;background:none;color:var(--c,#7a4b2f);display:grid;place-items:center;font-size:26px;padding:0}
 .f3 .tier{font-size:min(38px,9.5vw)!important;padding:6px 24px!important}.f4 .tier{font-size:min(46px,11.5vw)!important}
+/* レア度の札と、PRの演出 */
+.lv{display:inline-block;min-width:38px;text-align:center;border-radius:9px;padding:1px 8px;margin-right:8px;color:#fff;font-size:17px;font-weight:900}.l1{background:#9a683f}.l2{background:#2f76b8}.l3{background:#a86f00}.l4{background:#8a3cc0}.l5{background:linear-gradient(100deg,#c93a22,#b8860b,#1d8a6a,#2f76b8)}
+.fx .tier small{display:block;font-size:.62em;letter-spacing:.12em;line-height:1.1}.f4 .tier small{color:inherit}
+.f5{--bg1:#fff3b0;--bg2:#d9930d;color:#4a2a18}.f5 .rays{background:repeating-conic-gradient(#fff 0 6deg,transparent 6deg 12deg,#ffe98a 12deg 18deg,transparent 18deg 24deg,#ffb36b 24deg 28deg,transparent 28deg 36deg);animation-duration:.3s,9s}.f5 .tier{font-size:min(42px,10.3vw)!important;background:none;color:#a3200f;-webkit-text-stroke:7px #fff;paint-order:stroke fill}.f5 .tier::before{display:none}.f5 .txt{color:#fff6dc;border:3px solid #ffd84d}.f5 .next{color:#3a1c0c}
+.f5::before{content:"";position:absolute;inset:0;background:#150807;animation:dark var(--t) linear forwards}@keyframes dark{0%,92%{opacity:1}to{opacity:0}}.now.f5::before{display:none}.f5 .oven{color:#ffe9a8;z-index:1}.f5 .oven svg{animation:rock .6s ease-in-out 3,rock .24s 1.8s ease-in-out 5,rock .1s 3s linear infinite}.f5 .oven p b{position:absolute;inset:0;opacity:0;animation:pp var(--t) linear}.f5 .oven .p2{font-size:24px;color:#ffd84d;animation-name:pq}@keyframes pp{5%,48%{opacity:1}52%{opacity:0}}@keyframes pq{0%,52%{opacity:0}58%,95%{opacity:1}}
+.crack{left:50%;top:42%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(#ffe98a 0 2deg,transparent 2deg 30deg);opacity:0;animation:crack var(--t) ease-in}@keyframes crack{0%,50%{opacity:0;transform:rotate(0)}60%{opacity:.35}95%{opacity:.95}to{opacity:0;transform:rotate(50deg)}}.tri{animation-delay:calc(var(--t) + .5s);border-color:#ffd84d}
+.f5 .flash{animation-duration:1.6s}.f5 .hero-b img:not(.fr img){filter:drop-shadow(0 0 16px #fff6c0)}
+/* みんな */
+.rk{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border-radius:20px;padding:10px 14px 10px 10px;margin-bottom:10px;border:3px solid transparent}.rk.mine{border-color:var(--brown)}.rk>b{width:30px;text-align:center;font-size:22px;font-weight:900;flex:none}.rk .fr{width:66px;flex:none}.rk>span:last-child{flex:1}.rk strong{display:flex;justify-content:space-between;gap:8px;font-weight:900;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.rk strong i{font-style:normal;font-size:22px;flex:none}.rk small{font-size:13px;color:var(--sub)}
+#toast{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:6;max-width:460px;margin:auto;display:flex;align-items:center;gap:12px;text-align:left;background:#fffdf7;color:#4a2f22;border:4px solid #7a4b2f;border-radius:22px;padding:8px 14px 8px 8px;font-weight:700;font-size:15px;line-height:1.4;box-shadow:0 8px 24px #2a1c1466;animation:tin .45s cubic-bezier(.2,1.5,.4,1)}#toast[hidden]{display:none}#toast .fr{width:56px;flex:none}@keyframes tin{0%{transform:translateY(-140%)}}
+.fld{width:100%;font-size:16px;margin:8px 0 14px;background:var(--bg);border:2px solid var(--line);border-radius:12px;color:inherit;padding:10px;font-family:inherit}dialog label{font-weight:700;display:block}.hero .who{margin-bottom:4px}nav button{font-size:12px;padding-inline:0}
 </style>
-<nav aria-label="画面"><div id="nav"></div></nav>
+<button id="toast" data-a="tab" data-t="all" hidden></button><nav aria-label="画面"><div id="nav"></div></nav>
 <dialog id="fx" aria-label="焼けたパン" aria-live="polite"></dialog>
 <dialog id="dlg" aria-label="目標を編集"></dialog>
 <script>
 {
 const BREAD={
-shoku:['しょくぱんを','朝の顔。頭のバターは寝ぐせかくし。'],melon:['めろんぱんを','メロンは入っていない。本人も気にしている。'],croissant:['くろわっさんを','歩くたびに、ぱらぱら落とす。'],france:['ふらんすぱんを','かたいのは皮だけ。中身はふわふわ。'],cornet:['ちょこころねを','どちらから食べるか、いつも見守っている。'],an:['あんぱんを','おへそのごまがチャームポイント。'],curry:['かれーぱんを','揚げたてがいちばん元気。'],cream:['くりーむぱんを','手のひらみたいな形。ハイタッチが得意。'],bagel:['べーぐるを','ゆでてから焼く。二度の試練をこえた。'],pretzel:['ぷれっつぇるを','腕を組んで、いつも考えごと。'],koppe:['こっぺぱんを','なんでもはさむ、心の広いやつ。'],mie:['やまがたしょくぱんを','ふたをせずに焼いたから、頭がもこもこ。本名はぱんどみ。'],campagne:['いなかぱんを','どっしり落ち着いた長老。本名はかんぱーにゅ。',2],cinnamon:['しなもんろーるを','うずまきを見つめると、眠くなる。'],danish:['いちごのさくさくぱんを','いちごをのせた、おしゃれさん。本名はでにっしゅ。',2],chocolat:['さくさくちょこぱんを','中にチョコの棒が2本。本名はぱんおしょこら。',2],butter:['ばたーろーるを','バターは友だち。はなさない。'],muffin:['いんぐりっしゅまふぃんを','帽子を取ると、意外と平ら。',2],jam:['いちごじゃむぱんを','笑うとジャムがこぼれる。'],cheese:['ちーずぱんを','とろける前髪がじまん。'],budou:['ぶどうぱんを','つぶの数は、毎日ちがう。'],mushi:['むしぱんを','蒸気の中でのんびり育った。'],chip:['ちょこちっぷぱんを','つぶつぶは増えてもよい。'],french:['ふれんちとーすとを','たまごのお風呂に一晩つかった。'],shiro:['しろぱんを','ほっぺたのやわらかさは一番。'],chigiri:['ちぎりぱんを','4人でひとつ。ちぎられても仲よし。',2],shio:['しおぱんを','底のかりかりに、バターがしみている。'],roll:['ろーるぱんを','くるくる巻かれて、ごきげん。'],marble:['まーぶるぱんを','同じ模様は、ふたつとない。',2],hotdog:['ほっとどっぐを','上も下も、しゃべる。',2],sand:['さんどいっちを','はさまれているほうが落ち着く。'],wiener:['ういんなーぱんを','毛布みたいにくるまっている。'],brioche:['こっくぱんを','卵とバターたっぷりの料理長。本名はぶりおっしゅ。',2],choco:['ちょこぱんを','中まで全部チョコ色。'],
+shoku:['しょくぱんを','朝の顔。頭のバターは寝ぐせかくし。'],melon:['めろんぱんを','メロンは入っていない。本人も気にしている。'],croissant:['くろわっさんを','歩くたびに、ぱらぱら落とす。'],france:['ふらんすぱんを','かたいのは皮だけ。中身はふわふわ。'],cornet:['ちょこころねを','どちらから食べるか、いつも見守っている。'],an:['あんぱんを','おへそのごまがチャームポイント。'],curry:['かれーぱんを','揚げたてがいちばん元気。'],cream:['くりーむぱんを','手のひらみたいな形。ハイタッチが得意。'],bagel:['べーぐるを','ゆでてから焼く。二度の試練をこえた。'],pretzel:['ぷれっつぇるを','腕を組んで、いつも考えごと。'],koppe:['こっぺぱんを','なんでもはさむ、心の広いやつ。'],mie:['やまがたしょくぱんを','ふたをせずに焼いたから、頭がもこもこ。本名はぱんどみ。'],campagne:['いなかぱんを','どっしり落ち着いた長老。本名はかんぱーにゅ。',2],cinnamon:['しなもんろーるを','うずまきを見つめると、眠くなる。'],danish:['いちごのさくさくぱんを','いちごをのせた、おしゃれさん。本名はでにっしゅ。',3],chocolat:['さくさくちょこぱんを','中にチョコの棒が2本。本名はぱんおしょこら。',2],butter:['ばたーろーるを','バターは友だち。はなさない。'],muffin:['いんぐりっしゅまふぃんを','帽子を取ると、意外と平ら。',2],jam:['いちごじゃむぱんを','笑うとジャムがこぼれる。'],cheese:['ちーずぱんを','とろける前髪がじまん。'],budou:['ぶどうぱんを','つぶの数は、毎日ちがう。'],mushi:['むしぱんを','蒸気の中でのんびり育った。'],chip:['ちょこちっぷぱんを','つぶつぶは増えてもよい。'],french:['ふれんちとーすとを','たまごのお風呂に一晩つかった。'],shiro:['しろぱんを','ほっぺたのやわらかさは一番。'],chigiri:['ちぎりぱんを','4人でひとつ。ちぎられても仲よし。',2],shio:['しおぱんを','底のかりかりに、バターがしみている。'],roll:['ろーるぱんを','くるくる巻かれて、ごきげん。'],marble:['まーぶるぱんを','同じ模様は、ふたつとない。',2],hotdog:['ほっとどっぐを','上も下も、しゃべる。',2],sand:['さんどいっちを','はさまれているほうが落ち着く。'],wiener:['ういんなーぱんを','毛布みたいにくるまっている。'],brioche:['こっくぱんを','卵とバターたっぷりの料理長。本名はぶりおっしゅ。',3],choco:['ちょこぱんを','中まで全部チョコ色。'],
 a1:['まるぱんを','まんまる。転がるとなかなか止まらない。',1],
 a2:['あげぱんを','給食の日は、朝から人気者。',1],
 a3:['めーぷるぱんを','甘い香りで、ちょうが寄ってくる。',2],
@@ -230,24 +241,25 @@ d12:['ちーずふぉかっちゃを','四角いけれど、性格はまるい�
 d13:['くりーむちーずでにっしゅを','まんなかの席は、いつもチーズ。',3],
 d14:['ころっけさんどを','商店街で育った。',2],
 d15:['めーぷるとーすとを','しみこむまで、じっと待つのがこつ。',3],
-d16:['くるみちーずを','山小屋で、旅人を待っている。',3],
+d16:['くるみちーずを','山小屋で、旅人を待っている。',2],
 d17:['おーつむぎぱんを','早寝早起き、朝はしっかり。',1],
 d18:['ちょこまーぶるぱんを','うずの中に、ひみつの地図がある。',2],
 d19:['ちーずぱにーにを','はさまれて、とけて、しあわせ。',2],
 d20:['くりかすたーどを','栗のぼうしがお気に入り。',3],
 d21:['みるくしょくぱんを','しょくぱんの、色白な妹。本名はみるくぱんどみ。',1],
 d22:['ちーずころねを','しっぽの先まで、チーズ入り。',2],
-d23:['しなもんぷれっつぇるを','砂糖をまとった、おしゃれな考えごと。',3],
+d23:['しなもんぷれっつぇるを','砂糖をまとった、おしゃれな考えごと。',2],
 d24:['はむさんどを','薄いハムを、何枚も重ねる努力家。',1],
 sakura:['さくらあんぱんを','春の夜にだけ、かまどの奥で咲く。',3],matcha:['まっちゃくりーむぱんを','ひと口で、背すじがのびる。',3],ice:['こおりのべーぐるを','焼いたのに冷たい。だれにも理由がわからない。',4],magma:['まぐまかれーぱんを','辛さ、測定不能。',4],night:['よぞらくろわっさんを','はがれた皮は、流れ星になる。',4],ghost:['おばけしろぱんを','食べようとすると、少しすける。',4],
-gold:['きんのしょくぱんを','焼けた瞬間、かまどが光った。',4],rainbow:['にじいろめろんぱんを','見た人は、次の日もがんばれるという。',4],galaxy:['ぎんがおうかんぱんを','穴の中に、星がひとつ生まれた。',4],diamond:['だいやのぷれっつぇるを','かたすぎて、だれもかじれない。',4]};
-// 枠。[名前, 説明, パンを置く横位置%, 縦位置%, 広さ%]。頭文字2つめが段階(n=ノーマル r=レア u=ウルトラレア)
-const FRAME={"fn1":["こえだのわくを","森でひろった枝を、せっせと編んだ。",50.2,49.9,70.7],"fn2":["あみなわのわくを","ほどけそうで、ほどけない。",49.9,49.9,74.1],"fn3":["はっぱのわくを","水をあげなくても、ずっと元気。",50.7,48.0,74.7],"fn4":["ちぇっくのわくを","パン屋さんのエプロンと、おそろい。",49.9,50.0,68.8],"fn5":["もくせいのわくを","パンをこねる台と、同じ木でできている。",49.9,50.0,72.1],"fn6":["くるりんわくを","角っこだけ、少し気取っている。",49.9,50.0,73.7],"fn7":["れーすのわくを","バスケットの下から、こっそり借りてきた。",49.8,49.7,71.0],"fn8":["ぎざぎざわくを","パン切りナイフの、歯のもよう。",49.9,49.8,73.1],"fn9":["がくぶちのわくを","なにを入れても、名画に見える。",50.0,50.0,71.9],"fr1":["はなぱんのわくを","編みパンに、花をそっとさした。",50.7,50.8,59.7],"fr2":["りぼんのわくを","ほどくと、プレッツェルが逃げだす。",49.2,49.7,62.3],"fr3":["じゃむのわくを","ふたは、あけないでください。",49.7,49.2,62.4],"fr4":["はちみつのわくを","たれる前に、飾ってください。",48.9,51.0,51.5],"fr5":["ぱんやさんのわくを","朝4時から、明かりがついている。",50.0,50.1,62.5],"fr6":["ぴざのわくを","はしから食べたくなるのを、がまん。",50.8,51.3,54.5],"fr7":["でにっしゅのわくを","おやつの時間が、ずっと続く。",48.7,49.0,60.0],"fr8":["にじのわくを","雨あがりに、はとが届けてくれた。",50.3,54.0,57.9],"fr9":["ほしくっきーのわくを","夜ふかしした人だけが、見つけられる。",51.1,50.1,67.7],"fu1":["おうごんのもんを","パンの国の入口。くぐると、いい香りがする。",50.0,56.8,46.9],"fu2":["とけいじかけのわくを","焼きあがりの時間だけは、ぜったいにまちがえない。",48.6,52.3,49.8],"fu3":["じゃむのおんしつを","ここで育ったベリーは、宝石よりも赤い。",50.4,57.7,46.4],"fu4":["みつばちのきゅうでんを","女王ばちに、ゆるされた者だけが飾れる。",49.4,53.1,44.6],"fu5":["かまどおうのわくを","伝説のかまどの火は、一度も消えたことがない。",50.3,55.1,32.0],"fu6":["ちーずのたいようを","まぶしすぎて、とろけてしまった。",50.0,50.6,45.2],"fu7":["ほうせきのわくを","おやつと宝石を、見分けられるかな。",49.8,50.1,46.9],"fu8":["てんくうのわくを","雲の上にも、パン屋さんがある。",49.8,49.7,51.7],"fu9":["ぎんがのわくを","月はくろわっさん。星はくっきー。",50.0,50.0,51.9]};
-const FK=Object.keys(FRAME),FT={n:'ノーマル',r:'レア',u:'ウルトラレア'},FO={u:.03,r:.17},FCEIL=45,HALF=.5,FL={n:1,r:3,u:4};
-const ALL=Object.keys(BREAD),star=b=>BREAD[b][2]||1,KEYS=ALL.filter(b=>star(b)===1),TIER={1:'ノーマル',2:'レア',3:'プレミアレア',4:'ウルトラレア'},OF=t=>ALL.filter(b=>star(b)===t);
+gold:['きんのしょくぱんを','焼けた瞬間、かまどが光った。',4],rainbow:['にじいろめろんぱんを','見た人は、次の日もがんばれるという。',4],galaxy:['ぎんがおうかんぱんを','穴の中に、星がひとつ生まれた。',4],diamond:['だいやのぷれっつぇるを','かたすぎて、だれもかじれない。',4],
+king:['おうさましょくぱんを','パンの国を、ふわふわに治めている。',5],angel:['てんしのくろわっさんを','焼きたての香りは、天国まで届く。',5],mage:['だいまほうつかいぱんを','じゅもんひとつで、いつでも焼きたて。',5],jewel:['でんせつのめろんぱんを','一生に一度、出会えるかどうかの輝き。',5]};
+// フレーム。[名前, 説明, パンを置く横位置%, 縦位置%, 広さ%]。頭文字2つめが段階(n=N r=R s=SR u=UR p=PR)
+const FRAME={"fn1":["こえだのふれーむを","森でひろった枝を、せっせと編んだ。",50.2,49.9,70.7],"fn2":["あみなわのふれーむを","ほどけそうで、ほどけない。",49.9,49.9,74.1],"fn3":["はっぱのふれーむを","水をあげなくても、ずっと元気。",50.7,48.0,74.7],"fn4":["ちぇっくのふれーむを","パン屋さんのエプロンと、おそろい。",49.9,50.0,68.8],"fn5":["もくせいのふれーむを","パンをこねる台と、同じ木でできている。",49.9,50.0,72.1],"fn6":["くるりんふれーむを","角っこだけ、少し気取っている。",49.9,50.0,73.7],"fn7":["れーすのふれーむを","バスケットの下から、こっそり借りてきた。",49.8,49.7,71.0],"fn8":["ぎざぎざふれーむを","パン切りナイフの、歯のもよう。",49.9,49.8,73.1],"fn9":["がくぶちのふれーむを","なにを入れても、名画に見える。",50.0,50.0,71.9],"fr1":["こむぎばたけのふれーむを","風がふくと、いい香りがする。",52.7,51.1,63.0],"fr2":["さくらりぼんのふれーむを","結び目は、ちょうちょになりたい。",50.0,49.8,61.1],"fr3":["いちごじゃむのふれーむを","びんの数だけ、朝が楽しみになる。",50.0,51.3,64.4],"fr4":["ばたーのふれーむを","ナイフは、いつでも準備できている。",48.9,50.0,64.9],"fr5":["ぱんかごのふれーむを","焼きたてを、入れて帰るだけ。",50.7,49.7,59.5],"fr6":["ちーずとーすとのふれーむを","どこまでのびるか、試してはいけない。",49.5,48.1,60.0],"fr7":["けーきやさんのふれーむを","となりの店から、あいさつに来た。",49.9,50.3,58.2],"fr8":["くりーむぱんのふれーむを","ふわふわに、ぐるりと囲まれる。",48.7,48.9,64.0],"fr9":["こーひーのふれーむを","朝いちばんの、しあわせの組み合わせ。",50.9,49.6,63.8],"fs1":["はなぱんのふれーむを","編みパンに、花をそっとさした。",50.7,50.8,59.7],"fs2":["ぷれっつぇるのふれーむを","りぼんをほどくと、逃げだす。",49.2,49.7,62.3],"fs3":["じゃむびんのふれーむを","ふたは、あけないでください。",49.7,49.2,62.4],"fs4":["はちみつのふれーむを","たれる前に、飾ってください。",48.9,51.0,51.5],"fs5":["ぱんやさんのふれーむを","朝4時から、明かりがついている。",50.0,50.1,62.5],"fs6":["ぴざのふれーむを","はしから食べたくなるのを、がまん。",50.8,51.3,54.5],"fs7":["でにっしゅのふれーむを","おやつの時間が、ずっと続く。",48.7,49.0,60.0],"fs8":["にじのふれーむを","雨あがりに、はとが届けてくれた。",50.3,54.0,57.9],"fs9":["ほしくっきーのふれーむを","夜ふかしした人だけが、見つけられる。",51.1,50.1,67.7],"fu1":["きんのもんを","ここから先は、特別なパンだけが通れる。",50.1,58.0,50.2],"fu2":["はぐるまのふれーむを","回すたびに、かまどが少し熱くなる。",50.7,51.1,56.9],"fu3":["べりーのふれーむを","銀のスプーンは、王さまの忘れもの。",48.2,50.0,53.1],"fu4":["みつばちのふれーむを","働きものたちの、自慢の作品。",49.7,48.8,52.3],"fu5":["おうかんのふれーむを","かぶるには、少し大きすぎた。",49.1,50.0,38.2],"fu6":["かがやくちーずのふれーむを","夜でも、部屋が明るい。",49.8,50.1,45.6],"fu7":["ほうせきでにっしゅを","どれが食べられるか、よく見て。",50.4,49.9,50.7],"fu8":["にじのはーぷを","音が鳴ると、雲がふくらむ。",54.9,52.0,44.6],"fu9":["つきよのふれーむを","三日月は、焼きたてより少し冷たい。",49.9,49.7,59.7],"fp1":["おうごんのもんを","パンの国の入口。くぐると、いい香りがする。",50.0,56.8,46.9],"fp2":["とけいじかけのふれーむを","焼きあがりの時間だけは、ぜったいにまちがえない。",48.6,52.3,49.8],"fp3":["じゃむのおんしつを","ここで育ったベリーは、宝石よりも赤い。",50.4,57.7,46.4],"fp4":["みつばちのきゅうでんを","女王ばちに、ゆるされた者だけが飾れる。",49.4,53.1,44.6],"fp5":["かまどおうのふれーむを","伝説のかまどの火は、一度も消えたことがない。",50.3,55.1,32.0],"fp6":["ちーずのたいようを","まぶしすぎて、とろけてしまった。",50.0,50.6,45.2],"fp7":["ほうせきおうのふれーむを","国じゅうの宝石が、パンに恋をした。",49.8,50.1,46.9],"fp8":["てんくうのふれーむを","雲の上にも、パン屋さんがある。",49.8,49.7,51.7],"fp9":["ぎんがのふれーむを","月はくろわっさん。星はくっきー。",50.0,50.0,51.9]};
+const FK=Object.keys(FRAME),FL={n:1,r:2,s:3,u:4,p:5},FO={p:.03,u:.07,s:.15,r:.25},FCEIL={p:40,u:35,s:30},HALF=.5;
+const ALL=Object.keys(BREAD),star=b=>BREAD[b][2]||1,KEYS=ALL.filter(b=>star(b)===1),TIER={1:'ノーマル',2:'レア',3:'スーパーレア',4:'ウルトラレア',5:'パーフェクトレア'},CODE=['','N','R','SR','UR','PR'],lvl=n=>`<b class="lv l${n}">${CODE[n]}</b>${TIER[n]}`,OF=t=>ALL.filter(b=>star(b)===t);
 // 1日14項目で、7割(10個)なら約8〜10か月、半分だと1年前後で全種類そろうように決めた値。
 // ODDS=出る確率、CEIL=その段階の新しいパンがこの回数出なければ、次は必ず出す
-const ODDS={4:.003,3:.02,2:.09},CEIL={4:430,3:145,2:79,1:54};
+const ODDS={5:.001,4:.003,3:.02,2:.09},CEIL={5:1000,4:430,3:145,2:79,1:54};
 const hash=t=>{let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);return(h^h>>>13)>>>0};
 const FREQ={day:'毎日',week:'週',month:'月',year:'年',once:'1回だけ'};
 const SLOT=['朝','日中','夜'];
@@ -260,9 +272,10 @@ let tab='today',cur=today(),seen=cur,mon=cur.slice(0,7),seg=0,draft=null,pop='',
 // P: 人ごとの記録。me=自分、who=いま見ている人。days と plan は who のものを指す
 let me='me',who='me',P={me:{days,plan}},NAMES={};
 const use=id=>{who=id;days=P[id].days;plan=P[id].plan},as=(id,f)=>{const w=who;use(id);const v=f();use(w);return v},mine=()=>who===me&&canWrite;
-const icon=id=>BREAD[P[id].plan?.icon]?P[id].plan.icon:id===me?as(id,()=>Object.keys(book())[0])||'shoku':KEYS[hash(id)%KEYS.length],has=(id,b)=>as(id,()=>!!book()[b]),fr0=id=>FRAME[P[id].plan?.frame]?P[id].plan.frame:'',av=(id,big)=>framed(icon(id),fr0(id),P[id].plan?.icon||has(id,icon(id))?'':'off',big),name=id=>id===me?'パン帳':NAMES[id]||'もう1人';
+const icon=id=>BREAD[P[id].plan?.icon]?P[id].plan.icon:id===me?as(id,()=>Object.keys(book())[0])||'shoku':KEYS[hash(id)%KEYS.length],has=(id,b)=>as(id,()=>!!book()[b]),fr0=id=>FRAME[P[id].plan?.frame]?P[id].plan.frame:'',av=(id,big)=>framed(icon(id),fr0(id),P[id].plan?.icon||has(id,icon(id))?'':'off',big),name=id=>P[id].plan?.name||'じぶん';
 const people=()=>Object.keys(P).filter(id=>id!==me||canWrite).sort((a,b)=>(b===me)-(a===me)||(a<b?-1:1));
 const goals=()=>(Array.isArray(plan?.goals)?plan.goals:DEFAULT);
+const secs=()=>plan?.secs?.length?plan.secs:['目標'];
 const items=()=>goals().flatMap(g=>g.items.map(i=>({...i,c:g.c,g:g.id})));
 const daily=()=>items().filter(i=>i.f==='day');
 const img=(b,cls='')=>`<img src="img/${BREAD[b]?b:'shoku'}.webp" alt="" loading="lazy" class="${cls}">`;
@@ -270,27 +283,26 @@ const img=(b,cls='')=>`<img src="img/${BREAD[b]?b:'shoku'}.webp" alt="" loading=
 function framed(b,f,cls='',big=0){
   const F=FRAME[f]||['','',50,50,76],q=f?f[1]:'',R=(a,n)=>hash(f+a)%n;let m='';
   if(big&&f&&q!=='n')m+=`<i class="fs" style="-webkit-mask-image:url(img/${f}.webp);mask-image:url(img/${f}.webp)"></i>`;
-  if(big&&q==='u'){
-    m+=Array.from({length:14},(_,i)=>{const a=i/14*6.283,l=41+R('l'+i,9);return`<i class="tw" style="left:${(50+Math.cos(a)*l).toFixed(0)}%;top:${(50+Math.sin(a)*l).toFixed(0)}%;--s:${8+R('s'+i,10)}px;--w:-${(R('w'+i,24)/10).toFixed(1)}s"></i>`}).join('');
-    if(f==='fu4'||f==='fu6')m+=[24,47,70].map((x,i)=>`<i class="dr" style="left:${x}%;--w:${i*.9}s"></i>`).join('');
-    if(f==='fu5')m+='<i class="hi" style="left:18.5%"></i><i class="hi" style="left:81.5%"></i>';
-    if(f==='fu9')m+='<i class="sh"></i><i class="sh" style="--w:2.3s;top:60%"></i>';
+  if(big&&(q==='u'||q==='p')){
+    m+=Array.from({length:q==='p'?18:9},(_,i)=>{const a=i/(q==='p'?18:9)*6.283,l=41+R('l'+i,9);return`<i class="tw" style="left:${(50+Math.cos(a)*l).toFixed(0)}%;top:${(50+Math.sin(a)*l).toFixed(0)}%;--s:${8+R('s'+i,10)}px;--w:-${(R('w'+i,24)/10).toFixed(1)}s"></i>`}).join('');
+    if(f==='fp4'||f==='fp6')m+=[24,47,70].map((x,i)=>`<i class="dr" style="left:${x}%;--w:${i*.9}s"></i>`).join('');
+    if(f==='fp5')m+='<i class="hi" style="left:18.5%"></i><i class="hi" style="left:81.5%"></i>';
+    if(f==='fp9')m+='<i class="sh"></i><i class="sh" style="--w:2.3s;top:60%"></i>';
   }
-  return`<span class="fr ${q?'q'+q:'q0'} ${f} ${big?'big':''}" style="--x:${F[2]}%;--y:${F[3]}%;--z:${(F[4]*(f?1.14:1.1)).toFixed(1)}%">${big&&q==='u'?'<i class="ry"></i>':''}${img(b,'fb '+cls).replace('loading="lazy" ','')}${f?`<img src="img/${f}.webp" alt="" class="ff">`:''}${m}</span>`}
+  return`<span class="fr ${q?'q'+q:'q0'} ${f} ${big?'big':''}" style="--x:${F[2]}%;--y:${F[3]}%;--z:${(F[4]*(f?1.14:1.1)).toFixed(1)}%">${big&&q==='p'?'<i class="ry"></i>':''}${img(b,'fb '+cls).replace('loading="lazy" ','')}${f?`<img src="img/${f}.webp" alt="" class="ff">`:''}${m}</span>`}
 const done=(id,k)=>days[k]?.done?.[id]===true;
 const rate=k=>{const base=(k!==today()&&days[k]?.d)||daily().map(i=>i.id),n=base.filter(i=>done(i,k)).length;return{n,all:base.length,need:Math.max(1,Math.ceil(base.length*PASS-1e-9))}};
 const baked=k=>{const r=rate(k);return r.all>0&&r.n>=r.need};
 const perfect=k=>{const r=rate(k);return r.all>0&&r.n===r.all};
-// 枠くじ。毎日の項目の5割をこえた日ごとに1回。引いた枠はその日の記録に残すので、外して付けなおしても2回は引けない
+// フレームくじ。毎日の項目の5割をこえた日ごとに1回。引いた枠はその日の記録に残すので、外して付けなおしても2回は引けない
 const half=k=>{const r=rate(k);return{n:r.n,need:Math.max(1,Math.ceil(r.all*HALF-1e-9)),all:r.all}};
 const tickets=()=>Object.keys(days).filter(k=>{if(k>today()||FRAME[days[k].frame])return false;const h=half(k);return h.all>0&&h.n>=h.need}).sort();
 const fbook=()=>{const B={};Object.keys(days).sort().forEach(k=>{const f=days[k].frame;if(FRAME[f])(B[f]??=[]).push(k)});return B};
 function fdraw(){
-  const S=new Set,K=Object.keys(days).sort();let miss=0;
-  for(const k of K){const f=days[k].frame;if(!FRAME[f])continue;if(f[1]==='u'&&!S.has(f)){S.add(f);miss=0}else miss++}
-  const U=FK.filter(f=>f[1]==='u'&&!S.has(f)),x=Math.random();
-  let L=FK.filter(f=>f[1]===(x<FO.u?'u':x<FO.u+FO.r?'r':'n'));
-  if(U.length&&miss>=FCEIL-1)L=U;
+  const S=new Set,miss={p:0,u:0,s:0},of=q=>FK.filter(f=>f[1]===q);
+  for(const k of Object.keys(days).sort()){const f=days[k].frame;if(!FRAME[f])continue;for(const q in miss)miss[q]++;if(!S.has(f)){S.add(f);miss[f[1]]=0}}
+  let L;for(const q in FCEIL)if(!L&&miss[q]>=FCEIL[q]-1){const U=of(q).filter(f=>!S.has(f));if(U.length)L=U}
+  if(!L){let x=Math.random();L=of(Object.keys(FO).find(q=>(x-=FO[q])<0)||'n')}
   return L[Math.random()*L.length|0];
 }
 const got=k=>{const o=days[k]?.drops||{},f=perfect(k);return Object.keys(o).filter(i=>BREAD[o[i]]&&(i==='_all'?f:done(i,k))).map(i=>o[i])};
@@ -325,14 +337,15 @@ function mark(id,k,v,drops){
 function draw(){
   const F=new Set(Object.values(P[me].days).flatMap(d=>Object.values(d.drops||{}))),c={...P[me].plan?.g},f=14/Math.min(40,Math.max(5,daily().length));
   let t=0,L;
-  for(const q of[4,3,2,1])if(!t){L=OF(q).filter(b=>!F.has(b));if(L.length&&(c['t'+q]||0)+1>=CEIL[q]/f)t=q}
-  if(!t){const x=Math.random(),a=ODDS[4]*f,b=a+ODDS[3]*f,m=b+ODDS[2]*f;t=x<a?4:x<b?3:x<m?2:1;L=OF(t)}
+  for(const q of[5,4,3,2,1])if(!t){L=OF(q).filter(b=>!F.has(b));if(L.length&&(c['t'+q]||0)+1>=CEIL[q]/f)t=q}
+  if(!t){let x=Math.random();t=[5,4,3,2].find(q=>(x-=ODDS[q]*f)<0)||1;L=OF(t)}
   const b=L[Math.random()*L.length|0],isNew=!F.has(b);
-  for(const q of[1,2,3,4])c['t'+q]=(c['t'+q]||0)+1;
+  for(const q of[1,2,3,4,5])c['t'+q]=(c['t'+q]||0)+1;
   if(isNew)c['t'+t]=0;
   setPlan({since:P[me].plan?.since||today(),g:c});
   return{b,isNew};
 }
+function stamp(k,b){const o={date:k,at:{[b]:Date.now()}};days[k]=merge(days[k]||{},o);save('d-'+k,o)}
 function toggle(id){
   if(!mine())return;
   if(!ready){wait.push([id,cur]);bad='記録を読み込んでいます。終わりしだい、チェックを反映します。';note();return}
@@ -344,7 +357,7 @@ function toggle(id){
     // チェックを外して付けなおしても、引きなおしにはならない
     const[a,z]=period(i.f,cur),had=Object.keys(days).filter(k=>k>=a&&k<=z&&days[k].drops?.[id]).length;
     const w=had>=i.n?null:draw();
-    mark(id,cur,true,w&&{[id]:w.b});pop=id;
+    mark(id,cur,true,w&&{[id]:w.b});if(w&&star(w.b)>2)stamp(cur,w.b);pop=id;
     const G=w?[w]:[];
     if(tickets().length>t0)tk=1;
     if(G.length)gift(G);else if(tk)play();
@@ -352,19 +365,19 @@ function toggle(id){
   render();pop='';
 }
 // 演出。手に入れたパンを1つずつ見せる。タップで早送り、もう一度で次へ
-const SHOW={1:{t:.55,stay:1500,n:12,c:['#fff','#ffe9b0','#e39a3b']},2:{t:1,stay:2200,n:30,c:['#fff','#ff7d9c','#ffd23f','#5bc8c0']},3:{t:1.9,n:60,c:['#ffd23f','#fff3b0','#ff8a3d','#fff']},4:{t:3.4,n:110,c:['#ff5470','#ffa53d','#ffe14d','#58d68d','#4db8ff','#b98cff','#fff']}};
+const SHOW={1:{t:.55,stay:1500,n:12,c:['#fff','#ffe9b0','#e39a3b']},2:{t:1,stay:2200,n:30,c:['#fff','#ff7d9c','#ffd23f','#5bc8c0']},3:{t:1.9,n:60,c:['#ffd23f','#fff3b0','#ff8a3d','#fff']},5:{t:5,n:150,c:['#ffd84d','#fff','#ffb52e','#fff3b0','#ff8a5c','#9ff0ff']},4:{t:3.4,n:110,c:['#ff5470','#ffa53d','#ffe14d','#58d68d','#4db8ff','#b98cff','#fff']}};
 let Q=[],tm,shown=0,tk=0;
 function gift(G){Q.push(...G);if(!$('#fx').open)play()}
 function play(){
   clearTimeout(tm);const x=Q.shift(),d=$('#fx');
   if(!x){if(d.open)d.close();d.innerHTML='';if(tk){tk=0;if(tickets().length)A.kuji()}return}
-  const n=x.f?FL[x.f[1]]:star(x.b),S=x.f&&n===1?{...SHOW[2],t:1.1,stay:0,c:['#fff','#ffe9b0','#e39a3b','#a9743f']}:x.f?{...SHOW[n],t:SHOW[n].t+.3}:SHOW[n],g=!x.f&&x.isNew&&as(me,goals).find(g=>g.b===x.b),R=Math.random;
+  const n=x.f?FL[x.f[1]]:star(x.b),S=x.f&&n===1?{...SHOW[2],t:1.1,stay:0,n:24,c:['#fff','#ffe9b0','#e39a3b','#a9743f']}:x.f?{...SHOW[n],t:SHOW[n].t+.3}:SHOW[n],g=!x.f&&x.isNew&&as(me,goals).find(g=>g.b===x.b),R=Math.random;
   const bits=Array.from({length:S.n},(_,i)=>{const a=R()*6.283,l=(n>2?30:20)+R()*(n>2?62:34);return`<b style="--x:${(Math.cos(a)*l).toFixed(1)}vmin;--y:${(Math.sin(a)*l-8).toFixed(1)}vmin;--r:${R()*900|0}deg;--w:${(R()*.25).toFixed(2)}s;background:${S.c[i%S.c.length]}"${i%3?'':' class="o"'}></b>`}).join('');
-  const rain=n===4?Array.from({length:36},(_,i)=>`<b class="rain" style="left:${R()*100|0}%;--r:${R()*900|0}deg;--w:${(R()*3).toFixed(2)}s;background:${S.c[i%S.c.length]}"></b>`).join(''):'';
-  d.innerHTML=`<div class="fx f${n}${x.f?' fw':''}" style="--t:${S.t}s"><i class="rays"></i><i class="glow"></i>
-  <div class="oven"><i class="fire"></i><svg viewBox="0 0 200 170" aria-hidden="true"><path fill="#8a4b32" fill-rule="evenodd" d="M12 162V92a88 80 0 0 1 176 0v70ZM48 146h104v-46a52 48 0 0 0-104 0Z"/><path fill="none" stroke="#6d3825" stroke-width="4" d="M14 120h32M154 120h32M22 78l28 10M178 78l-28 10M56 40l17 23M144 40l-17 23M100 14v36"/><path fill="none" stroke="#c98a5e" stroke-width="8" d="M48 146v-46a52 48 0 0 1 104 0v46"/><path fill="#5b2f20" d="M4 146h192v18H4z"/></svg><p>${n===4?'かまどのようすが…！？':n===3?'かまどが光っている…':n===2?'おや…？':''}</p></div>
-  <i class="flash"></i><i class="ring"></i>${n>2?'<i class="ring two"></i>':''}<div class="bits">${bits}</div>${rain}
-  ${x.f?`<div class="got"><p class="tier">${FT[x.f[1]]}</p><div class="hero-b">${framed(icon(me),x.f,'',1)}</div><div class="txt"><h2 style="word-break:keep-all${FRAME[x.f][0].length>9?';font-size:22px':''}">${FRAME[x.f][0]}<br>手に入れました！</h2><p>${x.isNew?'<em>はじめて！</em>':''}${FRAME[x.f][1]}</p></div><button class="pill wear" data-a="wear" data-f="${x.f}">この枠をつける</button></div>`:`<div class="got"><p class="tier">${TIER[n]}</p><div class="hero-b">${img(x.b).replace('loading="lazy"','')}<span class="say">わっしょい！</span>${n>2?'<span class="say l">わっしょい！</span>':''}</div><div class="txt"><h2 style="word-break:keep-all${BREAD[x.b][0].length>9?';font-size:22px':''}">${BREAD[x.b][0]}<br>焼きました！</h2><p>${x.isNew?'<em>はじめて！</em>':''}${n>1||x.isNew?BREAD[x.b][1]:''}</p>${g?`<p>目標「${esc(g.t)}」のパンが現れました！</p>`:''}</div></div>`}
+  const rain=n>3?Array.from({length:36},(_,i)=>`<b class="rain" style="left:${R()*100|0}%;--r:${R()*900|0}deg;--w:${(R()*3).toFixed(2)}s;background:${S.c[i%S.c.length]}"></b>`).join(''):'';
+  d.innerHTML=`<div class="fx f${Math.min(n,4)}${n===5?' f5':''}${x.f?' fw':''}" style="--t:${S.t}s"><i class="rays"></i><i class="glow"></i>
+  <div class="oven"><i class="fire"></i><svg viewBox="0 0 200 170" aria-hidden="true"><path fill="#8a4b32" fill-rule="evenodd" d="M12 162V92a88 80 0 0 1 176 0v70ZM48 146h104v-46a52 48 0 0 0-104 0Z"/><path fill="none" stroke="#6d3825" stroke-width="4" d="M14 120h32M154 120h32M22 78l28 10M178 78l-28 10M56 40l17 23M144 40l-17 23M100 14v36"/><path fill="none" stroke="#c98a5e" stroke-width="8" d="M48 146v-46a52 48 0 0 1 104 0v46"/><path fill="#5b2f20" d="M4 146h192v18H4z"/></svg><p>${n===5?'<b class="p1">かまどのようすが…！？</b><b class="p2">伝説の香りがする…！！</b>':n===4?'かまどのようすが…！？':n===3?'かまどが光っている…':n===2?'おや…？':''}</p></div>
+  <i class="flash"></i><i class="ring"></i>${n>2?'<i class="ring two"></i>':''}${n===5?'<i class="crack"></i><i class="ring tri"></i>':''}<div class="bits">${bits}</div>${rain}
+  ${x.f?`<div class="got"><p class="tier"><small>${CODE[n]}</small>${TIER[n]}</p><div class="hero-b">${framed(icon(me),x.f,'',1)}</div><div class="txt"><h2 style="word-break:keep-all${FRAME[x.f][0].length>9?';font-size:22px':''}">${FRAME[x.f][0]}<br>手に入れました！</h2><p>${x.isNew?'<em>はじめて！</em>':''}${FRAME[x.f][1]}</p></div><button class="pill wear" data-a="wear" data-f="${x.f}">このフレームをつける</button></div>`:`<div class="got"><p class="tier"><small>${CODE[n]}</small>${TIER[n]}</p><div class="hero-b">${img(x.b).replace('loading="lazy"','')}<span class="say">わっしょい！</span>${n>2?'<span class="say l">わっしょい！</span>':''}</div><div class="txt"><h2 style="word-break:keep-all${BREAD[x.b][0].length>9?';font-size:22px':''}">${BREAD[x.b][0]}<br>焼きました！</h2><p>${x.isNew?'<em>はじめて！</em>':''}${n>1||x.isNew?BREAD[x.b][1]:''}</p>${g?`<p>目標「${esc(g.t)}」のパンが現れました！</p>`:''}</div></div>`}
   <button class="next">${Q.length?'次へ':x.f?'タップで閉じる':'タップで進む'}</button></div>`;
   if(!d.open)d.showModal();
   shown=performance.now()+S.t*1000+250;
@@ -384,26 +397,30 @@ function row(i){
 function ask(i,on){return armed===i.id?`<em class="ask">もう一度押すと${on?'取り消し':'完了'}</em>`:''}
 function bar(){
   const L=people();
-  return`<div class="who scroll" aria-label="見る人">${L.map(id=>as(id,()=>{return`<button data-a="who" data-id="${esc(id)}" id="w-${esc(id)}" class="me" aria-label="アイコンを大きく見る" aria-pressed="${id===w0}">${av(id)}</button>`})).join('')}${window.PAN_LINK?`<button data-a="link" class="inv">${PAN_LINK.on?'つながり中':'＋つなぐ'}</button>`:''}</div>`}
+  return`<div class="who scroll" aria-label="見る人">${L.map(id=>as(id,()=>{return`<button data-a="who" data-id="${esc(id)}" id="w-${esc(id)}" class="me" aria-label="アイコンを大きく見る" aria-pressed="${id===w0}">${av(id)}</button>`})).join('')}</div>`}
 function kj(){
   if(!daily().length)return'';
   const t=tickets().length,h=half(cur);
-  if(t&&mine())return`<button class="kj" data-a="kuji" id="kj">枠くじを引く<small>${t}回ひけます</small></button>`;
-  if(FRAME[days[cur]?.frame])return`<p class="kn">この日の枠くじ：${FRAME[days[cur].frame][0].slice(0,-1)}</p>`;
-  return t?'<p class="kn">枠くじが引けます</p>':h.n<h.need?`<p class="kn">あと${h.need-h.n}個で枠くじが引けます</p>`:'';
+  if(t&&mine())return`<button class="kj" data-a="kuji" id="kj">フレームくじを引く<small>${t}回ひけます</small></button>`;
+  if(FRAME[days[cur]?.frame])return`<p class="kn">この日のフレームくじ：${FRAME[days[cur].frame][0].slice(0,-1)}</p>`;
+  return t?'<p class="kn">フレームくじが引けます</p>':h.n<h.need?`<p class="kn">あと${h.need-h.n}個でフレームくじが引けます</p>`:'';
 }
 let w0='me',bk=0;
 const V={
 today(){
   const r=rate(cur),G=got(cur),t=today();
   return`<div class="hero"><div class="w">${bar()}<div class="days"><button data-a="prev" aria-label="前の日">‹</button><h1>${cur===t?'今日 ':''}${jp(cur)}</h1><button data-a="next" aria-label="次の日" ${cur>=t?'disabled':''}>›</button></div>
-  <div class="tray ${G.length>8?'many':''}">${G.length?G.map(b=>`<button data-a="zoom" data-b="${b}" aria-label="${BREAD[b][0]}" class="s${star(b)}">${img(b)}</button>`).join(''):`<p>${!daily().length&&mine()?'まず「目標」で、毎日やることを<br>登録しましょう':mine()?'1つクリアするごとに、<br>ランダムでパンが1つ焼けます':'まだパンはありません'}</p>`}</div>
+  <div class="tray ${G.length>8?'many':''}">${G.length?G.map(b=>`<button data-a="zoom" data-b="${b}" aria-label="${BREAD[b][0]}" class="s${star(b)}">${img(b)}</button>`).join(''):`<p>${!daily().length&&mine()?'まず下の「目標」で、<br>毎日やることを入れましょう':mine()?'1つクリアするごとに、<br>ランダムでパンが1つ焼けます':'まだパンはありません'}</p>`}</div>
   <p class="msg"><b>${r.n}</b> / ${r.all}個${perfect(cur)?'　ぜんぶ達成　わっしょい！':mine()&&r.all?`　あと${r.all-r.n}個でぜんぶ達成`:''}</p>${kj()}</div></div>
   <div class="w">${mine()?'':`<p class="ro">${esc(name(who))}さんの記録です。見るだけで、変更はできません。</p>`}${SLOT.map((x,w)=>{const l=daily().filter(i=>(i.w??2)===w).sort((a,b)=>(a.o||0)-(b.o||0));return l.length?`<h2>${x}</h2><div class="tiles">${l.map(tile).join('')}</div>`:''}).join('')}</div>`},
 shelf(){
-  const B=book(),c=Object.keys(B).length,sg=`<div class="seg">${['パン','枠'].map((x,i)=>`<button data-a="bk" data-i="${i}" id="bk-${i}" aria-pressed="${bk===i}">${x}</button>`).join('')}</div>`;
-  if(bk){const F=fbook(),n=Object.keys(F).length,t=tickets().length;return`<div class="w top">${bar()}${sg}<h1>枠図鑑</h1><p>${FK.length}種類のうち${n}種類を見つけました。毎日の項目を5割クリアした日に、1回引けます。</p><div class="track"><i style="width:${n/FK.length*100}%"></i></div>${t&&mine()?`<button class="kj" data-a="kuji" id="kj">枠くじを引く<small>${t}回ひけます</small></button>`:''}<details><summary>出る確率と、集まる目安</summary><p>ノーマル 80%、レア 17%、ウルトラレア 3%。同じ枠が出ることもあります。</p><p>新しいウルトラレアが44回続けて出なければ、45回目で必ず出ます。</p><p>週6日引けると、全部そろうまで約11か月の計算です。</p></details>${['n','r','u'].map(q=>{const L=FK.filter(f=>f[1]===q);return`<h2>${FT[q]}<small>${L.filter(f=>F[f]).length}/${L.length}</small></h2><div class="fsh">${L.map(f=>`<button data-a="fz" data-f="${f}" id="y-${f}" aria-label="${F[f]?FRAME[f][0]:'まだ見つけていない枠'}"><span class="pl"><img src="img/${f}.webp" alt="" loading="lazy" class="${F[f]?'':'hid'}">${F[f]?'':'<b class="qq">？</b>'}${F[f]?.length>1?`<b>×${F[f].length}</b>`:''}</span>${F[f]?FRAME[f][0]:'？？？'}</button>`).join('')}</div>`}).join('')}</div>`}
-  return`<div class="w top">${bar()}${sg}<h1>パン図鑑</h1><p>${ALL.length}種類のうち${c}種類を見つけました。チェック1つにつき1回、ランダムで焼けます。</p><div class="track"><i style="width:${c/ALL.length*100}%"></i></div>${odds()}${[1,2,3,4].map(q=>[TIER[q]+'ぱんを',OF(q)]).map(([t,L])=>`<h2>${t}<small>${L.filter(b=>B[b]).length}/${L.length}</small></h2><div class="shelf">${L.map(b=>`<button data-a="zoom" data-b="${b}" id="z-${b}" aria-label="${B[b]?BREAD[b][0]:'まだ見つけていないパン'}">${B[b]?img(b):`<span class="q hq">${img(b,'hid')}<b>？</b></span>`}<span>${B[b]?BREAD[b][0]:'？？？'}</span></button>`).join('')}</div>`).join('')}</div>`},
+  const B=book(),c=Object.keys(B).length,sg=`<div class="seg">${['パン','フレーム'].map((x,i)=>`<button data-a="bk" data-i="${i}" id="bk-${i}" aria-pressed="${bk===i}">${x}</button>`).join('')}</div>`;
+  if(bk){const F=fbook(),n=Object.keys(F).length,t=tickets().length;return`<div class="w top">${bar()}${sg}<h1>フレーム図鑑</h1><p>${FK.length}種類のうち${n}種類を見つけました。毎日の項目を5割クリアした日に、1回引けます。</p><div class="track"><i style="width:${n/FK.length*100}%"></i></div>${t&&mine()?`<button class="kj" data-a="kuji" id="kj">フレームくじを引く<small>${t}回ひけます</small></button>`:''}<details><summary>出る確率と、集まる目安</summary><p>N 50%、R 25%、SR 15%、UR 7%、PR 3%。同じフレームが出ることもあります。</p><p>SR以上は、新しいものがしばらく出ないと、次は必ず出ます。</p><p>週6日引けると、全部そろうまで約10か月半の計算です。</p></details>${['n','r','s','u','p'].map(q=>{const L=FK.filter(f=>f[1]===q);return`<h2>${lvl(FL[q])}<small>${L.filter(f=>F[f]).length}/${L.length}</small></h2><div class="fsh">${L.map(f=>`<button data-a="fz" data-f="${f}" id="y-${f}" aria-label="${F[f]?FRAME[f][0]:'まだ見つけていないフレーム'}"><span class="pl"><img src="img/${f}.webp" alt="" loading="lazy" class="${F[f]?'':'hid'}">${F[f]?'':'<b class="qq">？</b>'}${F[f]?.length>1?`<b>×${F[f].length}</b>`:''}</span>${F[f]?FRAME[f][0]:'？？？'}</button>`).join('')}</div>`}).join('')}</div>`}
+  return`<div class="w top">${bar()}${sg}<h1>パン図鑑</h1><p>${ALL.length}種類のうち${c}種類を見つけました。チェック1つにつき1回、ランダムで焼けます。</p><div class="track"><i style="width:${c/ALL.length*100}%"></i></div>${odds()}${[1,2,3,4,5].map(q=>[lvl(q),OF(q)]).map(([t,L])=>`<h2>${t}<small>${L.filter(b=>B[b]).length}/${L.length}</small></h2><div class="shelf">${L.map(b=>`<button data-a="zoom" data-b="${b}" id="z-${b}" aria-label="${B[b]?BREAD[b][0]:'まだ見つけていないパン'}">${B[b]?img(b):`<span class="q hq">${img(b,'hid')}<b>？</b></span>`}<span>${B[b]?BREAD[b][0]:'？？？'}</span></button>`).join('')}</div>`).join('')}</div>`},
+all(){
+  const p=plan||{},c0=p.pid&&p.grp?cards:{},L=Object.entries(c0).map(([k,c])=>({k,c,r:tr(c)})),v=x=>rkt?x.r.avg:x.r.day;L.sort((a,b)=>v(b)-v(a)||b.r.n-a.r.n||(a.c.n<b.c.n?-1:1));
+  const pc=x=>Math.round(x*100)+'%';
+  return`<div class="w top">${bar()}<h1>みんな</h1>${!window.PAN_HIROBA?'<p>この画面では使えません。</p>':!p.grp?`<p>仲間の達成率と、アイコンが見られます。目標の中身は、だれにも見えません。</p><div class="acts" style="margin-top:16px"><button class="pill pri" data-a="join">招待リンクで入る</button><button class="pill" data-a="mkgrp">新しく作って招待する</button></div>`:`<div class="seg">${['今日の達成率','これまでの平均'].map((x,i)=>`<button data-a="rkt" data-i="${i}" id="rk-${i}" aria-pressed="${rkt===i}">${x}</button>`).join('')}</div>${L.map((x,i)=>`<button class="rk ${x.k===p.pid?'mine':''}" data-a="peer" data-id="${esc(x.k)}" id="p-${esc(x.k)}"><b>${v(x)>0?1+L.filter(y=>Math.round(v(y)*100)>Math.round(v(x)*100)).length:'－'}</b>${framed(BREAD[x.c.i]?x.c.i:'shoku',FRAME[x.c.f]?x.c.f:'')}<span><strong>${esc(x.c.n)}<i>${pc(v(x))}</i></strong><span class="track" style="display:block"><i style="width:${v(x)*100}%"></i></span><small>${rkt?(x.c.s?`${jp(x.c.s)}から${x.r.d+1}日目`:'これから始めるところ'):x.r.a?`${x.r.n}/${x.r.a}個`:'目標を準備中'}</small></span></button>`).join('')}${L.length<2?'<p>仲間が入ると、ここに並びます。</p>':''}<p style="margin:14px 0">目標の中身は、だれにも見えません。</p><div class="acts"><button class="pill pri" data-a="inv">仲間を招待する</button><button class="pill" data-a="rename">名前を変える</button><button class="pill" data-a="bye">抜ける</button></div>`}</div>`},
 cal(){
   const[y,m]=mon.split('-').map(Number),last=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7,t=today();
   const ks=Array.from({length:last},(_,i)=>`${mon}-${p2(i+1)}`),rec=Object.keys(days).filter(k=>Object.values(days[k].done||{}).some(Boolean)).sort(),first=rec[0];
@@ -414,9 +431,9 @@ cal(){
   <h2>毎日の項目の達成率<small>できていない順</small></h2>${el.length?`<p style="margin-bottom:14px">記録を始めてからの${el.length}日中、7割以上できた日は${bk}日です。</p>`+st.map(i=>`<div class="bar"><p><span>${esc(i.t)}${st.filter(x=>x.t===i.t).length>1?`<small>　${SLOT[i.w??2]}</small>`:''}</span><span>${i.n}/${el.length}日</span></p><div class="track"><i style="width:${i.n/el.length*100}%"></i></div></div>`).join(''):'<p>この月の記録はまだありません。</p>'}</div>`},
 goals(){
   const B=book();
-  return`<div class="w top">${bar()}<h1>今年の目標</h1><div class="seg">${['容姿編','生活編'].map((x,i)=>`<button data-a="seg" data-i="${i}" aria-pressed="${seg===i}">${x}</button>`).join('')}</div>${goals().filter(g=>g.s===seg).map(g=>{const a=plan?.ach?.[g.id];return`<section class="goal k${g.c}"><header><h3>${esc(g.t)}</h3>${B[g.b]?img(g.b):`<span class="q gq" role="img" aria-label="まだ手に入れていないパン">${img(g.b,'hid')}<b>？</b></span>`}</header><ul>${g.items.filter(i=>i.f==='day').map(i=>`<li><span>${esc(i.t)}</span><small>毎日・${SLOT[i.w??2]}</small></li>`).join('')}</ul>${g.items.filter(i=>i.f!=='day').map(i=>row({...i,c:'x'})).join('')}${g.num?num(g):''}${!mine()?(a?`<b>達成しました</b>`:''):`<div class="acts"><button class="pill" data-a="ach" data-id="${esc(g.id)}" aria-pressed="${!!a}">${a?'達成しました':'達成にする'}</button><button class="pill" data-a="edit" data-id="${esc(g.id)}">編集</button></div>`}</section>`}).join('')}${mine()?`<div class="acts"><button class="pill pri" data-a="addgoal">＋ 目標を追加</button><button class="pill" data-a="backup">引き継ぎ・バックアップ</button></div>`:''}</div>`}
+  return`<div class="w top">${bar()}<h1>今年の目標</h1>${secs().length>1?`<div class="seg">${secs().map((x,i)=>`<button data-a="seg" data-i="${i}" aria-pressed="${seg===i}">${esc(x)}</button>`).join('')}</div>`:'<br>'}${goals().length?'':'<p style="margin-bottom:14px">Claudeが作った目標の文章を貼るか、1つずつ追加します。</p>'}${goals().filter(g=>g.s===seg).map(g=>{const a=plan?.ach?.[g.id];return`<section class="goal k${g.c}"><header><h3>${esc(g.t)}</h3>${B[g.b]?img(g.b):`<span class="q gq" role="img" aria-label="まだ手に入れていないパン">${img(g.b,'hid')}<b>？</b></span>`}</header><ul>${g.items.filter(i=>i.f==='day').map(i=>`<li><span>${esc(i.t)}</span><small>毎日・${SLOT[i.w??2]}</small></li>`).join('')}</ul>${g.items.filter(i=>i.f!=='day').map(i=>row({...i,c:'x'})).join('')}${g.num?num(g):''}${!mine()?(a?`<b>達成しました</b>`:''):`<div class="acts"><button class="pill" data-a="ach" data-id="${esc(g.id)}" aria-pressed="${!!a}">${a?'達成しました':'達成にする'}</button><button class="pill" data-a="edit" data-id="${esc(g.id)}">編集</button></div>`}</section>`}).join('')}${mine()?`<div class="acts"><button class="pill pri" data-a="addgoal">＋ 目標を追加</button><button class="pill ${goals().length?'':'pri'}" data-a="bulk">まとめて入れる</button><button class="pill" data-a="backup">スマホを替えるとき</button></div>`:''}</div>`}
 };
-function odds(){const n=as(who,()=>daily().length),f=14/Math.min(40,Math.max(5,n)),p=x=>(x*100).toFixed(1)+'%';return`<details><summary>出る確率と、集まる目安</summary><p>${TIER[1]} ${p(1-(ODDS[2]+ODDS[3]+ODDS[4])*f)}、${TIER[2]} ${p(ODDS[2]*f)}、${TIER[3]} ${p(ODDS[3]*f)}、${TIER[4]} ${p(ODDS[4]*f)}。</p><p>新しいパンがしばらく出ないと、次は必ず新しいパンが出ます。どの項目をクリアしても、確率は同じです。</p><p>毎日7割できれば約8〜10か月、半分だと1年前後で全種類そろう計算です。</p></details>`}
+function odds(){const n=as(who,()=>daily().length),f=14/Math.min(40,Math.max(5,n)),p=x=>(x*100).toFixed(x<.01?2:1)+'%';return`<details><summary>出る確率と、集まる目安</summary><p>N ${p(1-(ODDS[2]+ODDS[3]+ODDS[4]+ODDS[5])*f)}、${[2,3,4,5].map(q=>`${CODE[q]} ${p(ODDS[q]*f)}`).join('、')}。</p><p>新しいパンがしばらく出ないと、次は必ず新しいパンが出ます。どの項目をクリアしても、確率は同じです。</p><p>毎日7割できれば約8〜10か月、半分だと1年前後で全種類そろう計算です。</p></details>`}
 function book(){const B={};Object.keys(days).sort().forEach(k=>got(k).forEach(b=>{(B[b]??=[]).push(k)}));return B}
 function show(h){$('#dlg').innerHTML=h;if(!$('#dlg').open)$('#dlg').showModal()}
 function latest(id){const k=Object.keys(days).filter(k=>typeof days[k].num?.[id]==='number').sort().pop();return k?{k,v:days[k].num[id]}:null}
@@ -426,9 +443,9 @@ function num(g){
 function render(){
   const a=document.activeElement?.id,typing=document.activeElement?.matches('#view input')&&document.activeElement.value;
   if(typing)return;
-  w0=who;$('#view').innerHTML=V[tab]();
+  pub();w0=who;$('#view').innerHTML=V[tab]();
   const M=as(me,book);
-  $('#nav').innerHTML=[['today','チェック','shoku'],['shelf','図鑑','melon'],['cal','カレンダー','bagel'],['goals','目標','curry']].map(([k,t,b])=>`<button id="nav-${k}" data-a="tab" data-t="${k}" ${tab===k?'aria-current="page"':''}>${img(b,M[b]?'':'off')}${t}</button>`).join('');
+  $('#nav').innerHTML=[['today','チェック','shoku'],['shelf','図鑑','melon'],['all','みんな','sand'],['cal','カレンダー','bagel'],['goals','目標','curry']].map(([k,t,b])=>`<button id="nav-${k}" data-a="tab" data-t="${k}" ${tab===k?'aria-current="page"':''}>${img(b,M[b]?'':'off')}${t}</button>`).join('');
   if(a)document.getElementById(a)?.focus({preventScroll:true});
 }
 function drawDlg(){
@@ -439,28 +456,42 @@ function canPlan(){if(DB&&!fresh){bad='まだ最新の記録を読み込み中�
 const A={
   who(e){if(!P[e.id])return;if(e.id===w0)return A.card();use(e.id);render()},
   bk(e){bk=+e.i;render()},
-  card(){const f=fr0(who),b=icon(who);show(`<div class="zoom card">${av(who,1)}<h2>${BREAD[b][0]}</h2><p>${f?`枠：${FRAME[f][0].slice(0,-1)}<br>${FT[f[1]]}`:'枠はまだつけていません'}</p><p>パン ${Object.keys(book()).length}/${ALL.length}種類　枠 ${Object.keys(fbook()).length}/${FK.length}種類</p><div class="acts" style="justify-content:center;margin-top:14px">${mine()?'<button class="pill pri" data-a="icons">パンをかえる</button><button class="pill pri" data-a="frames">枠をかえる</button>':''}<button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button></div></div>`)},
-  frames(){const F=as(me,fbook),f=fr0(me),L=FK.filter(x=>F[x]).reverse();show(`<h2 style="margin-top:0">枠をえらぶ</h2><p>${L.length?'手に入れた枠から選べます。':'まだ枠がありません。毎日の項目を5割クリアすると、枠くじを1回引けます。'}</p><div class="fsh" style="margin-top:12px">${L.map(x=>`<button data-a="wear" data-f="${x}" aria-label="${FRAME[x][0]}" aria-pressed="${x===f}">${framed(icon(me),x)}${FRAME[x][0]}</button>`).join('')}${L.length?`<button data-a="wear" data-f="" aria-pressed="${!f}">${framed(icon(me),'')}枠なし</button>`:''}</div><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="card">もどる</button></div>`);$('#dlg').scrollTop=0},
+  card(){const f=fr0(who),b=icon(who);show(`<div class="zoom card">${av(who,1)}<h2>${BREAD[b][0]}</h2><p>${f?`フレーム：${FRAME[f][0].slice(0,-1)}<br>${lvl(FL[f[1]])}`:'フレームはまだつけていません'}</p><p>パン ${Object.keys(book()).length}/${ALL.length}種類　フレーム ${Object.keys(fbook()).length}/${FK.length}種類</p><div class="acts" style="justify-content:center;margin-top:14px">${mine()?'<button class="pill pri" data-a="icons">パンをかえる</button><button class="pill pri" data-a="frames">フレームをかえる</button>':''}<button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button></div></div>`)},
+  frames(){const F=as(me,fbook),f=fr0(me),L=FK.filter(x=>F[x]).reverse();show(`<h2 style="margin-top:0">フレームをえらぶ</h2><p>${L.length?'手に入れたフレームから選べます。':'まだフレームがありません。毎日の項目を5割クリアすると、フレームくじを1回引けます。'}</p><div class="fsh" style="margin-top:12px">${L.map(x=>`<button data-a="wear" data-f="${x}" aria-label="${FRAME[x][0]}" aria-pressed="${x===f}">${framed(icon(me),x)}${FRAME[x][0]}</button>`).join('')}${L.length?`<button data-a="wear" data-f="" aria-pressed="${!f}">${framed(icon(me),'')}フレームなし</button>`:''}</div><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="card">もどる</button></div>`);$('#dlg').scrollTop=0},
   wear(e){if(!canPlan())return;setPlan({frame:e.f,since:P[me].plan?.since||today()});if($('#fx').open)play();render();A.card();$('#dlg').scrollTop=0},
-  kuji(){const t=tickets().length;if(!t||!mine())return;show(`<div class="zoom"><img src="img/fn5.webp" alt="" class="kq"><h2>枠くじが引けます！</h2><p>毎日の項目を5割クリアしました。<br>アイコンにつける枠が、1つもらえます。</p>${t>1?`<p>あと${t}回ひけます</p>`:''}<div class="acts" style="justify-content:center;margin-top:16px"><button class="pill" style="background:var(--bg)" data-a="cancel">あとで</button><button class="pill pri" data-a="hiku">引く</button></div></div>`)},
+  kuji(){const t=tickets().length;if(!t||!mine())return;show(`<div class="zoom"><img src="img/fn5.webp" alt="" class="kq"><h2>フレームくじが引けます！</h2><p>毎日の項目を5割クリアしました。<br>アイコンにつけるフレームが、1つもらえます。</p>${t>1?`<p>あと${t}回ひけます</p>`:''}<div class="acts" style="justify-content:center;margin-top:16px"><button class="pill" style="background:var(--bg)" data-a="cancel">あとで</button><button class="pill pri" data-a="hiku">引く</button></div></div>`)},
   hiku(){
     if(!mine())return;if(!ready){bad='記録を読み込んでいます。少し待ってからもう一度押してください。';note();return}
     const k=tickets()[0];$('#dlg').close();if(!k)return;
     const f=fdraw(),isNew=!fbook()[f],o={date:k,frame:f};
-    days[k]=merge(days[k],o);save('d-'+k,o);render();gift([{f,isNew}]);
+    days[k]=merge(days[k],o);save('d-'+k,o);if(FL[f[1]]>3)stamp(k,f);render();gift([{f,isNew}]);
   },
-  fz(e){const f=e.f,k=fbook()[f];show(`<div class="zoom card">${k?framed(icon(who),f,'',1):`<img src="img/${f}.webp" alt="" class="hid kq">`}<p class="st" style="letter-spacing:0;font-weight:900">${FT[f[1]]}</p><h2>${k?FRAME[f][0]:'？？？'}</h2><p>${k?FRAME[f][1]:'枠くじを引くと、いつか出ます。'}</p>${k?`<p><b>${k.length}枚</b>持っています。はじめては${k[0].slice(0,4)}年${jp(k[0])}</p>`:''}<div class="acts" style="justify-content:center;margin-top:14px">${k&&mine()?`<button class="pill pri" data-a="wear" data-f="${f}">この枠をつける</button>`:''}<button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button></div></div>`)},
+  fz(e){const f=e.f,k=fbook()[f];show(`<div class="zoom card">${k?framed(icon(who),f,'',1):`<img src="img/${f}.webp" alt="" class="hid kq">`}<p class="st" style="letter-spacing:0;font-weight:900">${lvl(FL[f[1]])}</p><h2>${k?FRAME[f][0]:'？？？'}</h2><p>${k?FRAME[f][1]:'フレームくじを引くと、いつか出ます。'}</p>${k?`<p><b>${k.length}枚</b>持っています。はじめては${k[0].slice(0,4)}年${jp(k[0])}</p>`:''}<div class="acts" style="justify-content:center;margin-top:14px">${k&&mine()?`<button class="pill pri" data-a="wear" data-f="${f}">このフレームをつける</button>`:''}<button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button></div></div>`)},
   icons(){show(`<h2 style="margin-top:0">じぶんのアイコン</h2><p>手に入れたパンから選べます。${Object.keys(as(me,book)).length?'':'まず1つチェックして、パンを焼きましょう。'}</p><div class="shelf pick">${as(me,()=>{const B=book();return ALL.filter(b=>B[b])}).map(b=>`<button data-a="icon" data-b="${b}" aria-label="${BREAD[b][0]}" aria-pressed="${b===icon(me)}">${img(b)}</button>`).join('')}</div><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="card">もどる</button></div>`);$('#dlg').scrollTop=0},
   icon(e){if(!canPlan())return;setPlan({icon:e.b,since:P[me].plan?.since||today()});render();A.card();$('#dlg').scrollTop=0},
-  invite(){show(`<h2 style="margin-top:0">もう1人を招待する</h2><ol><li>この画面の共有メニューを開く</li><li>相手のメールアドレスを入れて招待する</li><li>相手もチェックするなら「編集者」、見るだけなら「閲覧者」を選ぶ</li></ol><p>相手が一度チェックすると、上に2人のアイコンが並び、おたがいの記録を見られます。招待した人には、目標も記録もすべて見えます。</p><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill pri" data-a="cancel">閉じる</button></div>`)},
-  link(){const P2=window.PAN_LINK,b='<div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button></div>',f='width:100%;font-size:16px;margin:8px 0;background:var(--bg);border:2px solid var(--line);border-radius:12px;color:inherit;padding:8px';
-    if(P2.on)return show(`<h2 style="margin-top:0">2台でつながっています</h2><p>どちらのスマホでチェックしても、もう1台に同じ画面が映ります。</p><p style="margin-top:10px"><b>もう1台に送る文字</b><br>知っている人は誰でも見られるので、相手以外には送らないでください。</p><textarea id="lk" rows="3" readonly style="${f}">${esc(P2.text)}</textarea><div class="acts"><button class="pill pri" data-a="linkcopy">コピー</button><button class="pill" style="background:var(--bg)" data-a="unlink">つながりを切る</button></div><p id="lm" role="status"></p>${b}`);
-    show(`<h2 style="margin-top:0">2台でつなぐ</h2><p><b>このスマホの記録を映す</b><br>チェックする人のスマホで押します。</p><div class="acts" style="margin:8px 0 18px"><button class="pill pri" data-a="linknew">つなぐ文字を作る</button></div><p><b>もう1台のパン帳を映す</b><br>送られてきた文字を貼ります。このスマホの今の記録は、映す記録に入れ替わります。</p><textarea id="lk" rows="3" aria-label="つなぐ文字" style="${f}"></textarea><div class="acts"><button class="pill pri" data-a="linkjoin">映す</button></div><p id="lm" role="status"></p>${b}`)},
-  async linknew(){$('#lm').textContent='作っています…';if(await window.PAN_LINK.create()){render();A.link()}else $('#lm').textContent='つながりませんでした。通信を確認して、もう一度押してください。'},
-  async linkjoin(){$('#lm').textContent='つないでいます…';const e=await window.PAN_LINK.join($('#lk').value);if(e)return $('#lm').textContent=e;$('#dlg').close();tab='today';cur=today();render();scrollTo(0,0)},
+  // はじめての画面。名前を決めてから始める。招待や引き継ぎの文字があれば一緒に貼る
+  hello(t=''){show(`<h2 style="margin-top:0">はじめまして！</h2><label for="hn">あなたの名前（みんなに見えます）</label><input id="hn" class="fld" maxlength="12" autocomplete="off" placeholder="例：りょう"><label for="lk">招待リンク（あれば貼る）</label><textarea id="lk" class="fld" rows="3">${esc(t)}</textarea><p id="lm" role="status"></p><div class="acts" style="justify-content:flex-end"><button class="pill pri" data-a="begin">はじめる</button></div><details><summary>前のスマホから引き継ぐ</summary><p>前のスマホの「目標」→「スマホを替えるとき」で出るリンクを、上の欄に貼ってください。名前は空のままで大丈夫です。</p></details>`);$('#dlg').dataset.must=1},
+  async begin(){const t=$('#lk').value.trim(),n=$('#hn').value.trim(),m=x=>{$('#lm').textContent=x};
+    if(/hikitsugi-/.test(t))return A.take(t);
+    if(!n){m('名前を入れてください。');return $('#hn').focus()}
+    const g=t&&grpOf(t);if(t&&!g)return m('招待リンクを読めませんでした。送られてきた文字を全部貼ってください。');
+    if(!canPlan()||!ready)return m('準備中です。もう一度押してください。');
+    setPlan({name:n,pid:'p'+PAN_LINK.key().slice(0,12),since:today(),...(g?{grp:g}:{})});delete $('#dlg').dataset.must;$('#dlg').close();tab=goals().length?'today':'goals';render();PAN_LINK.create();enter()},
+  async take(t){const m=x=>{const e=$('#lm');if(e)e.textContent=x};m('読み込んでいます…');const e=await PAN_LINK.join(t);if(e)return m(e);delete $('#dlg').dataset.must;$('#dlg').close();tab='today';cur=today();setTimeout(()=>{render();enter()},50);scrollTo(0,0)},
+  rename(){show(`<h2 style="margin-top:0">名前を変える</h2><input id="hn" class="fld" aria-label="名前" maxlength="12" value="${esc(P[me].plan?.name)}"><div class="acts" style="justify-content:flex-end"><button class="pill" style="background:var(--bg)" data-a="cancel">やめる</button><button class="pill pri" data-a="named">保存</button></div>`)},
+  named(){const n=$('#hn').value.trim();if(!n)return $('#hn').focus();if(!canPlan())return;setPlan({name:n});$('#dlg').close();render()},
+  mkgrp(){if(!canPlan())return;setPlan({grp:PAN_LINK.key()});enter();render();A.inv()},
+  ingrp(){const g=grpOf($('#lk').value);if(!g)return $('#lm').textContent='招待リンクを読めませんでした。送られてきた文字を全部貼ってください。';if(!canPlan())return;setPlan({grp:g});$('#dlg').close();enter();render()},
+  join(){show(`<h2 style="margin-top:0">招待リンクで入る</h2><textarea id="lk" class="fld" rows="3" aria-label="招待リンク"></textarea><p id="lm" role="status"></p><div class="acts" style="justify-content:flex-end"><button class="pill" style="background:var(--bg)" data-a="cancel">やめる</button><button class="pill pri" data-a="ingrp">入る</button></div>`)},
+  inv(){show(`<h2 style="margin-top:0">招待リンク</h2><p>仲間に送ってください。アプリの最初の画面か、「みんな」→「招待リンクで入る」に貼ると入れます。</p><textarea id="lk" class="fld" rows="3" readonly>${esc(URL1('hiroba',P[me].plan.grp))}</textarea><p id="lm" role="status"></p><div class="acts" style="justify-content:flex-end"><button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button><button class="pill pri" data-a="linkcopy">コピー</button></div>`)},
+  bye(){show(`<h2 style="margin-top:0">みんなから抜ける</h2><p>ランキングから、あなたの名前と数が消えます。目標やパンの記録は残ります。</p><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="cancel">やめる</button><button class="pill pri" data-a="byebye">抜ける</button></div>`)},
+  byebye(){if(!canPlan())return;PAN_HIROBA.leave(P[me].plan.pid);setPlan({grp:''});$('#dlg').close();render()},
+  rkt(e){rkt=+e.i;render()},
+  peer(e){const c=cards[e.id];if(!c)return;if(e.id===P[me].plan.pid)return A.card();const t=tr(c),q=FRAME[c.f]?FL[c.f[1]]:0;show(`<div class="zoom card">${framed(BREAD[c.i]?c.i:'shoku',FRAME[c.f]?c.f:'','',1)}<h2>${esc(c.n)}</h2><p>${q?`フレーム：${FRAME[c.f][0].slice(0,-1)}<br>${lvl(q)}`:'フレームはまだつけていません'}</p><p><b>${c.b|0}</b>/${ALL.length} パン　<b>${c.q|0}</b>/${FK.length} フレーム</p><p>${c.s?`${jp(c.s)}から挑戦中`:'これから始めるところ'}</p><button class="pill pri" data-a="cancel">閉じる</button></div>`)},
   linkcopy(){const t=$('#lk');t.select();const no=()=>{$('#lm').textContent='文字を長押しして、全部コピーしてください。'};try{navigator.clipboard.writeText(t.value).then(()=>{$('#lm').textContent='コピーしました。'},no)}catch{no()}},
-  unlink(){window.PAN_LINK.leave();$('#dlg').close();render()},
-  zoom(e){const b=e.b,k=book()[b],n=star(b);show(`<div class="zoom"><div class="hey">${img(b,k?'':'hid')}${k?'<span class="say">わっしょい！</span>':''}</div><p class="st">${'★'.repeat(n)}${'☆'.repeat(4-n)}</p><h2>${k?BREAD[b][0]:'？？？'}</h2><p>${k?BREAD[b][1]:`${TIER[n]}パン。チェックを続けると、いつか焼けます。`}</p>${k?`<p><b>${k.length}回</b>焼きました。はじめては${k[0].slice(0,4)}年${jp(k[0])}</p>`:''}<button class="pill pri" data-a="cancel">閉じる</button></div>`)},
+  bulk(){if(!canPlan())return;show(`<h2 style="margin-top:0">目標をまとめて入れる</h2><p>Claudeが作った目標の文章を、そのまま貼ってください。</p><textarea id="bt" class="fld" rows="9" aria-label="目標の文章" placeholder="# 生活編&#10;■ 早起きする&#10;朝：7時までに起きる&#10;夜：23時に寝る&#10;■ 本を読む&#10;数値：15冊 2027-12&#10;夜：10ページ読む&#10;毎週2：図書館に行く"></textarea><p id="lm" role="status"></p><div class="acts" style="justify-content:flex-end"><button class="pill" style="background:var(--bg)" data-a="cancel">やめる</button><button class="pill ${goals().length?'':'pri'}" ${goals().length?'style="background:var(--bg)"':'hidden'} data-a="bulkin" data-m="1">今の目標と入れ替える</button><button class="pill pri" data-a="bulkin">${goals().length?'追加する':'入れる'}</button></div>`)},
+  bulkin(e){const o=parse($('#bt').value,!e.m);if(!o.goals.length||o.bad.length)return $('#lm').textContent=o.bad.length?`読めない行があります：「${o.bad[0]}」`:'目標が見つかりませんでした。「■ 目標の名前」の下に、やることを書いてください。';setPlan({goals:e.m?o.goals:[...goals(),...o.goals],secs:o.secs});seg=0;$('#dlg').close();render();scrollTo(0,0);bad=`目標を${o.goals.length}個入れました。「チェック」から始められます。`;note();setTimeout(()=>{if(bad.startsWith('目標を')){bad='';note()}},6000)},
+  zoom(e){const b=e.b,k=book()[b],n=star(b);show(`<div class="zoom"><div class="hey">${img(b,k?'':'hid')}${k?'<span class="say">わっしょい！</span>':''}</div><p class="st" style="letter-spacing:0">${lvl(n)}</p><h2>${k?BREAD[b][0]:'？？？'}</h2><p>${k?BREAD[b][1]:'チェックを続けると、いつか焼けます。'}</p>${k?`<p><b>${k.length}回</b>焼きました。はじめては${k[0].slice(0,4)}年${jp(k[0])}</p>`:''}<button class="pill pri" data-a="cancel">閉じる</button></div>`)},
   tab(e){tab=e.t;armed='';if(tab==='today'||tab==='goals')cur=today();if(tab==='cal')mon=today().slice(0,7);render();scrollTo(0,0)},
   tog(e){
     if(!mine())return;
@@ -478,7 +509,7 @@ const A={
   cancel(){$('#dlg').close()},
   addgoal(){if(!canPlan())return;const u=new Set(goals().map(g=>g.b)),L=KEYS.filter(b=>!u.has(b)),b=L[Math.random()*L.length|0];draft={id:'g'+Date.now().toString(36),s:seg,c:goals().filter(g=>g.s===seg).length%5,b,t:'',items:[{id:'x'+Date.now().toString(36),t:'',f:'day',n:1,w:0,b}]};drawDlg()},
   delgoal(){if(!draft.sure){draft.sure=1;return drawDlg()}const gs=goals().filter(g=>g.id!==draft.id);setPlan({goals:gs});$('#dlg').close();render()},
-  backup(){const t=JSON.stringify({pan:1,plan:{...P[me].plan,goals:as(me,goals)},days:P[me].days});show(`<h2 style="margin-top:0">引き継ぎ・バックアップ</h2><p>目標、チェックの記録、集めたパンが全部入ったデータです。</p><div class="acts" style="margin:10px 0 18px"><button class="pill pri" data-a="copy">データをコピー</button></div><p><b>データを入れる</b><br>コピーしたデータを貼るか、ファイルを選びます。</p><textarea id="bk" rows="3" aria-label="引き継ぎデータ" style="width:100%;font-size:16px;margin:8px 0;background:var(--bg);border:2px solid var(--line);border-radius:12px;color:inherit"></textarea><input id="bf" type="file" accept=".json,.txt,application/json" aria-label="ファイルを選ぶ"><p id="bm" role="status"></p><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button><button class="pill pri" data-a="restore">入れる</button></div>`);bk0=t},
+  backup(){const t=JSON.stringify({pan:1,plan:{...P[me].plan,goals:as(me,goals)},days:P[me].days});show(`<h2 style="margin-top:0">スマホを替えるとき</h2><p>新しいスマホの最初の画面に、このリンクを貼ります。<b>目標の中身も見えるリンクなので、だれにも送らないでください。</b></p>${PAN_LINK?.on?`<textarea id="lk" class="fld" rows="3" readonly aria-label="引き継ぎリンク">${esc(URL1('hikitsugi',PAN_LINK.room))}</textarea><div class="acts"><button class="pill pri" data-a="linkcopy">リンクをコピー</button></div><p id="lm" role="status"></p>`:'<p>通信できるところで開きなおすと、リンクが出ます。</p>'}<h2>控えをとる</h2><p>目標、チェックの記録、集めたパンが全部入ったデータです。</p><div class="acts" style="margin:10px 0 18px"><button class="pill pri" data-a="copy">データをコピー</button></div><p><b>データを入れる</b><br>コピーしたデータを貼るか、ファイルを選びます。</p><textarea id="bk" rows="3" aria-label="引き継ぎデータ" style="width:100%;font-size:16px;margin:8px 0;background:var(--bg);border:2px solid var(--line);border-radius:12px;color:inherit"></textarea><input id="bf" type="file" accept=".json,.txt,application/json" aria-label="ファイルを選ぶ"><p id="bm" role="status"></p><div class="acts" style="justify-content:flex-end;margin-top:14px"><button class="pill" style="background:var(--bg)" data-a="cancel">閉じる</button><button class="pill pri" data-a="restore">入れる</button></div>`);bk0=t},
   copy(){const f=()=>{$('#bk').value=bk0;$('#bk').select();$('#bm').textContent='下の欄にデータを出しました。全部選んでコピーしてください。'};try{navigator.clipboard.writeText(bk0).then(()=>{$('#bm').textContent='コピーしました。'},f)}catch{f()}},
   async restore(){const m=x=>{$('#bm').textContent=x};if(!canPlan()||!ready)return m('読み込み中です。少し待ってからもう一度押してください。');
     try{const f=$('#bf').files[0],o=JSON.parse(f?await f.text():$('#bk').value);if(o?.pan!==1||!Array.isArray(o.plan?.goals)||typeof o.days!=='object')throw 0;
@@ -489,10 +520,48 @@ const A={
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
 $('#fx').addEventListener('click',e=>{if(!e.target.closest('[data-a]'))skip()});$('#fx').addEventListener('cancel',e=>{e.preventDefault();skip()});
-$('#dlg').addEventListener('close',()=>{draft=null});
+$('#dlg').addEventListener('close',()=>{draft=null});$('#dlg').addEventListener('cancel',e=>{if($('#dlg').dataset.must)e.preventDefault()});
 $('#dlg').addEventListener('input',e=>{if(!draft)return;const{x,p}=e.target.dataset;if(!p){draft.t=e.target.value;return}const i=draft.items[x];i[p]=p==='n'||p==='w'?+e.target.value:e.target.value;if(p==='f'){if(i.f==='day'||i.f==='once')i.n=1;drawDlg();$('#f-'+x).focus()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input'),v=Number(i.value.normalize('NFKC').replace(/[,円冊\s]/g,''));if(!i.value.trim()||!Number.isFinite(v)||v<0){i.focus();return}const k=today(),id=f.dataset.id;days[k]={date:k,done:{},...days[k],num:{...days[k]?.num,[id]:v}};save('d-'+k,{date:k,num:{[id]:v}});i.value='';render()});
 document.addEventListener('visibilitychange',()=>{const t=today();if(!document.hidden&&t!==seen){if(cur===seen)cur=t;seen=t;render()}});
+// 目標の文章を読む。「# ジャンル」「■ 目標」「朝：やること」「毎週2：やること」「数値：100万円 2028-03」
+function parse(t,keep){
+  const secs0=keep&&goals().length?[...secs()]:[],G=[],bad=[],base=Date.now().toString(36);let si=0,g,n=0;const L=[...KEYS].sort((a,b)=>hash(base+a)-hash(base+b));
+  for(let l of String(t).normalize('NFKC').split('\n')){l=l.trim().replace(/^\*\*|\*\*$/g,'').trim();if(!l||/^```/.test(l))continue;let m;
+    if(m=l.match(/^#+\s*(.+)/)){si=secs0.indexOf(m[1]);if(si<0)si=secs0.push(m[1])-1;g=null;continue}
+    if(m=l.match(/^[■□◆●]\s*(.+)/)){if(!secs0.length)secs0.push('目標');g={id:'g'+base+n++,s:si,c:G.filter(x=>x.s===si).length%5,b:L[n%L.length],t:m[1],items:[]};G.push(g);continue}
+    if(g&&(m=l.match(/^数値\s*[::]\s*([\d,.]+)\s*(万|億)?\s*(\D*?)\s+(\d{4})[-\/年](\d{1,2})/))){g.num={unit:m[3]||'',goal:Number(m[1].replace(/,/g,''))*(m[2]==='万'?1e4:m[2]==='億'?1e8:1),by:`${m[4]}-${p2(+m[5])}`};continue}
+    if(g&&(m=l.match(/^[-・]?\s*(朝|日中|昼|夜|毎日|毎週|毎月|毎年|1回)\s*(\d)?\s*回?\s*[::]\s*(.+)/))){const f={毎週:'week',毎月:'month',毎年:'year','1回':'once'}[m[1]]||'day',w={朝:0,日中:1,昼:1,毎日:1}[m[1]]??2;
+      g.items.push({id:'x'+base+n++,t:m[3],f,n:['week','month','year'].includes(f)?Math.min(7,+m[2]||1):1,w,b:L[n%L.length],o:G.length});continue}
+    bad.push(l.slice(0,24))}
+  return{goals:G,secs:secs0,bad}
+}
+const URL1=(h,k)=>`${location.origin}${location.pathname}#${h}-${k}`,grpOf=t=>(String(t).match(/hiroba-([a-z0-9]{32})/)||[])[1];
+// みんなに見せるのは、名前・アイコン・フレーム・数・達成率だけ。目標の中身は送らない
+let cards={},rkt=0,sent='',ct;
+const gap=(a,b)=>Math.round((D(b)-D(a))/864e5);
+function myCard(){return as(me,()=>{
+  const p=plan,t=today(),r=rate(t),rec=Object.keys(days).filter(k=>k<=t&&Object.values(days[k].done||{}).some(Boolean)).sort(),s=rec[0]||'';let sum=0,all=0;
+  for(const k of rec){const x=rate(k);if(k<t&&x.all)sum+=x.n/x.all;all+=got(k).length}
+  const ev=Object.keys(days).sort().slice(-20).flatMap(k=>Object.entries(days[k].at||{}).map(([b,v])=>[v,b])).sort((a,b)=>a[0]-b[0]).slice(-8);
+  return{n:p.name,i:icon(me),f:fr0(me),b:Object.keys(book()).length,q:Object.keys(fbook()).length,s,t,tn:r.n,ta:r.all,sum:+sum.toFixed(4),e:JSON.stringify(ev)}})}
+const tr=c=>{const T=today(),now=c.t===T,n=now?c.tn|0:0,a=c.ta|0,d=c.s?Math.max(0,gap(c.s,T)):0,past=(+c.sum||0)+(!now&&c.t<T&&a&&c.s?(c.tn|0)/a:0);return{n,a,day:a?n/a:0,avg:!c.s?0:d?Math.min(1,past/d):a?n/a:0,d}};
+function pub(){clearTimeout(ct);const p=P[me].plan;if(!p?.grp||!p.pid||!ready||!window.PAN_HIROBA)return;
+  const c=myCard(),j=JSON.stringify(c);cards[p.pid]=c;if(j===sent)return;const go=()=>{if($('#fx').open){ct=setTimeout(go,700);return}PAN_HIROBA.put(p.pid,c);sent=j};ct=setTimeout(go,900)}// 本人が演出を見終わってから送る
+function enter(){const p=P[me].plan;if(!p?.grp||!window.PAN_HIROBA)return;sent='';
+  PAN_HIROBA.join(p.grp,d=>{cards={};for(const k in d)if(d[k]&&typeof d[k].n==='string'&&/^p[a-z0-9]{12}$/.test(k))cards[k]=d[k];
+    if(cards[p.pid]?.n===undefined)sent='';news();if(tab==='all'&&!$('#dlg').open)render();else pub()});pub()}
+// ほかの人がSR以上のパンかUR以上のフレームを手に入れたら知らせる。閉じていた間の分は、開いたときにまとめて出す
+let tt;const SEEN='pan2-seen';
+function news(){
+  const mep=P[me].plan?.pid;let s=+localStorage.getItem(SEEN)||0;const first=!s,L=[];
+  for(const k in cards){if(k===mep)continue;let e=[];try{e=JSON.parse(cards[k].e||'[]')}catch{}for(const[v,b]of Array.isArray(e)?e:[])if(+v>s&&(BREAD[b]||FRAME[b]))L.push([+v,b,cards[k]])}
+  if(!L.length){if(first)localStorage.setItem(SEEN,Date.now()-1);return}
+  L.sort((a,b)=>b[0]-a[0]);localStorage.setItem(SEEN,L[0][0]);if(first)return;
+  const M=L.reduce((a,b)=>lvOf(b[1])>lvOf(a[1])?b:a),[,b,c]=M,n=lvOf(b),z=$('#toast');
+  z.innerHTML=`${framed(BREAD[c.i]?c.i:'shoku',FRAME[c.f]?c.f:'')}<span>${esc(c.n)}さんが<br>${lvl(n)}の${BREAD[b]?'パンを焼きました！':'フレームを手に入れました！'}${L.length>1?`<br>ほかにも${L.length-1}件`:''}</span>`;
+  z.hidden=false;z.style.animation='none';z.offsetWidth;z.style.animation='';clearTimeout(tt);tt=setTimeout(()=>z.hidden=true,7000)}
+const lvOf=b=>BREAD[b]?star(b):FL[b[1]];
 let want='',bk0='',armed='',armAt=0,armT;
 function flush(){const w=wait;wait=[];const c=cur,u=who;if(w.length){use(me);for(const[id,k]of w){cur=k;toggle(id)}cur=c;use(P[u]?u:me);render()}}
 async function connect(){
@@ -535,7 +604,9 @@ T.addEventListener('click',()=>{T.className='bye';setTimeout(()=>T.remove(),800)
 render();
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 connect();
-if(window.PAN_LINK&&/^#tunagu-/.test(location.hash)&&!PAN_LINK.on){$('#title')?.remove();const h=location.href;history.replaceState(null,'',location.pathname);A.link();$('#lk').value=h}
+{const h=/#(hiroba|hikitsugi)-/.test(location.hash)?location.href:'';if(h)history.replaceState(null,'',location.pathname);
+const boot=()=>{if(!ready)return setTimeout(boot,100);if(!P[me].plan?.name){const t=$('#title');if(t&&!t.classList.contains('bye'))return setTimeout(boot,200);return A.hello(h)}
+  if(/hiroba-/.test(h)&&!P[me].plan.grp){A.join();$('#lk').value=h}PAN_LINK.create();enter()};if(window.PAN_LINK)boot()}
 }
 if('serviceWorker'in navigator){// 新しい版が出たら自動で入れ替える。チェックや入力の途中なら、終わってから
 const W=navigator.serviceWorker,had=!!W.controller;let due=false;const go=()=>{if(due&&!document.querySelector('dialog[open],.arm')&&!document.activeElement?.matches('input,textarea,select')){due=false;location.reload()}};
