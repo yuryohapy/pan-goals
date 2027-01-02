@@ -10,7 +10,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fdf5e3,#2a1c14);--ink:light-dark(#4a2f22,#fbeedb);--sub:light-dark(#7d5a45,#d3b79c);--card:light-dark(#fffdf7,#3b2a1f);--hero:light-dark(#ffd675,#6a4413);--line:light-dark(#e8d5b5,#59412f);--brown:light-dark(#7a4b2f,#f0c48e);--onb:light-dark(#fffaf0,#2a1c14);
 --c0:light-dark(#fce5bb,#5a4220);--c1:light-dark(#fadde1,#5b333b);--c2:light-dark(#e8d8c6,#4d382a);--c3:light-dark(#e3ecc6,#3f4a26);--c4:light-dark(#e7dcef,#46385a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}html{-webkit-text-size-adjust:100%}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;word-break:auto-phrase}
 h1,h2,h3,p{margin:0}h2{font-size:20px;font-weight:900;margin:26px 0 10px}h2 small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
@@ -675,6 +675,8 @@ const A={
       setPlan(o.plan);for(const[k,v]of D0){P[me].days[k]=merge(P[me].days[k]||{},v);save('d-'+k,{...v,date:k})}
       use(me);render();m(`引き継ぎました。目標${o.plan.goals.length}個、記録${D0.length}日分です。`)}catch{m('データを読めませんでした。全部コピーできているか確かめてください。')}}
 };
+// 2回続けてさわっても、画面が拡大しないように
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
 $('#dlg').addEventListener('close',()=>{rqsure=''});
 // アイコンの画面：絵の上で指を動かして、パンの位置・大きさ・向きを決める。離したら保存
