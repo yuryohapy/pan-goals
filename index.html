@@ -819,17 +819,19 @@ T.addEventListener('click',e=>{BGM.go();if(T.className==='bye')return;
   const r=T.querySelector('.start').getBoundingClientRect();if(e.detail&&(e.clientX<r.left-16||e.clientX>r.right+16||e.clientY<r.top-16||e.clientY>r.bottom+16)){const i=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.tagName==='IMG')||[...T.querySelectorAll('img')].sort((a,b)=>{const d=x=>{const q=x.getBoundingClientRect();return Math.hypot(q.x+q.width/2-e.clientX,q.y+q.height/2-e.clientY)};return d(a)-d(b)})[0];i?.animate?.([{},{translate:'0 -26px',scale:'1.25'},{}],{duration:420,easing:'ease-out'});return}
   T.className='bye';setTimeout(()=>T.remove(),800)})}
 // ホームの大きいパン。1枚の絵を細かい網に貼り、さわると傾く・はねる・のびる
-const BGM=(()=>{let c,g,src,on=true;try{on=localStorage.getItem('pan2-bgm')!=='0'}catch{}
+const BGM=(()=>{let c,g,src,on=true,zt;try{on=localStorage.getItem('pan2-bgm')!=='0'}catch{}
   const V0=.2,ico=()=>{const b=$('#bgmb');b.setAttribute('aria-pressed',on);b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4v10.6A3.6 3.6 0 1 0 11 18V8l8-2v6.6A3.6 3.6 0 1 0 21 16V2Z"/>${on?'':'<path stroke="#fffdf7" stroke-width="6" d="M2 3l20 19"/><path stroke="#c93a22" stroke-width="3" stroke-linecap="round" d="M2 3l20 19"/>'}</svg>`},
     vol=(v,t)=>{if(!g)return;const n=c.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(v,n+t)};
   const o={get on(){return on},get ctx(){return c},
     // 画面をさわったときにだけ始められる。マナーモードでは鳴らず、ほかのアプリの音楽も止めない
+    // 急に切ると「プツッ」と鳴るので、ごく短く音を下げてから止める
+    off(){if(!c||c.state!=='running')return;const n=c.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+.06);clearTimeout(zt);zt=setTimeout(()=>c.suspend(),110)},
     // 開いたらすぐ準備する。スマホのきまりで、初めて画面にさわるまで音は出せない。出せるようになった瞬間に鳴り始める
-    async go(){if(!on||document.hidden)return;try{if(!c){if(navigator.audioSession)navigator.audioSession.type='ambient';c=new(window.AudioContext||window.webkitAudioContext)();g=c.createGain();g.gain.value=0;g.connect(c.destination)}
+    async go(){if(!on||document.hidden)return;clearTimeout(zt);try{if(!c){if(navigator.audioSession)navigator.audioSession.type='ambient';c=new(window.AudioContext||window.webkitAudioContext)();g=c.createGain();g.gain.value=0;g.connect(c.destination)}
       if(c.state!=='running')c.resume().catch(()=>{});
       if(!src){src=1;const b=await(await fetch('img/bgm.mp3')).arrayBuffer(),buf=await new Promise((y,n)=>c.decodeAudioData(b,y,n));src=c.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=.15;src.loopEnd=60.15;src.connect(g);src.start(0,.15)}vol(on?V0:0,.8)}catch{src=null}},
     set(v){on=v;try{localStorage.setItem('pan2-bgm',v?'1':'0')}catch{}ico();if(v)o.go();else{vol(0,.3);setTimeout(()=>{if(!on)c?.suspend()},400)}}};
-  ico();setTimeout(()=>o.go(),0);document.addEventListener('visibilitychange',()=>{if(document.hidden)c?.suspend();else if(on&&c)o.go()});
+  ico();setTimeout(()=>o.go(),0);document.addEventListener('visibilitychange',()=>{if(document.hidden)o.off();else if(on&&c)o.go()});addEventListener('pagehide',()=>o.off());if(matchMedia('(pointer:coarse)').matches){addEventListener('blur',()=>o.off());addEventListener('focus',()=>{if(c)o.go()})}
   document.addEventListener('pointerup',()=>{if(on&&c?.state!=='running')o.go()});return o})();
 let stage=()=>{};
 {const S=$('#stg'),cv=S.querySelector('canvas'),fb=$('#fb'),q=x=>S.querySelector(x),bgp=q('.bgp'),pla=q('.pla'),sd=q('.sd'),bb=$('#bb');
