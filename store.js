@@ -43,15 +43,20 @@ if(URL0)window.PAN_LINK={
     if(!d?.['people~local']?.name){room=old;return'このパン帳は見つかりませんでした。'}
     keep('pan2-before',D);out=[];keep(OUT,out);keep(ROOM,k);R=d;live=true;rebuild();listen();return''},
   };
-// みんなの広場。1人1枚のカードだけを置く
-if(URL0){let g='',cb,src,C={},W={};const ga=q=>`${URL0}/rooms/${g}/docs${q}.json`;
-const open=()=>{if(!g)return;src?.close();src=new EventSource(ga(''));const G=g;
-  const got=patch=>e=>{const m=JSON.parse(e.data);if(!m||G!==g)return;const ks=m.path.split('/').filter(Boolean),set=(ks,v)=>{if(!ks.length){C=v||{};return}let o=C=copy(C);ks.slice(0,-1).forEach(k=>o=isO(o[k])?o[k]:o[k]={});v===null?delete o[ks.at(-1)]:o[ks.at(-1)]=v};
+// フレンド：1人に1つ、9けたのIDの部屋。c=札、q=届いた申請、y=申請の返事、x=フレンドをやめた知らせ
+if(URL0){const H={},hr=async id=>H[id]??=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pan-goals-id:'+id)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const tu=async(id,q)=>`${URL0}/rooms/${await hr(id)}/docs${q}.json`;let me='',cb,src,C={},W=null,no=0;
+const open=async()=>{if(!me)return;const G=++no,u=await tu(me,'');if(G!==no)return;src?.close();src=new EventSource(u);
+  const got=patch=>e=>{const m=JSON.parse(e.data);if(!m||G!==no)return;const ks=m.path.split('/').filter(Boolean),set=(ks,v)=>{if(!ks.length){C=v||{};return}let o=C=copy(C);ks.slice(0,-1).forEach(k=>o=isO(o[k])?o[k]:o[k]={});v===null?delete o[ks.at(-1)]:o[ks.at(-1)]=v};
     if(patch)for(const k in m.data)set([...ks,...k.split('/')],m.data[k]);else set(ks,m.data);cb?.(C)};
   src.addEventListener('put',got(false));src.addEventListener('patch',got(true))};
-const push=async()=>{for(const k in W){const v=W[k];try{const r=await fetch(ga('/'+k),{method:'PUT',body:JSON.stringify(v)});if(r.ok&&W[k]===v)delete W[k]}catch{}}};
-window.PAN_HIROBA={join(k,f){g=k;cb=f;C={};open()},put(k,c){W[k]=c;push()},leave(k){const u=ga('/'+k);W={};src?.close();g='';C={};fetch(u,{method:'DELETE'}).catch(()=>{})}};
-setInterval(()=>{if(g)push()},15000);const back=()=>{if(g&&!document.hidden){open();push()}};addEventListener('online',back);document.addEventListener('visibilitychange',back)}
+const T=window.PAN_TOMO={async get(id){const r=await fetch(await tu(id,'/c'));if(!r.ok)throw 0;return r.json()},
+  async put(id,q,v){const r=await fetch(await tu(id,'/'+q),v===null?{method:'DELETE'}:{method:'PUT',body:JSON.stringify(v)});if(!r.ok)throw 0},
+  // 前の招待リンクのグループに置いた自分の札を片付ける
+  old(g,pid){fetch(`${URL0}/rooms/${g}/docs/${pid}.json`,{method:'DELETE'}).catch(()=>{})},
+  start(id,f){if(me===id&&src)return;me=id;cb=f;C={};open()},card(c){W=c;push()}};
+const push=async()=>{const w=W;if(!w||!me)return;try{await T.put(me,'c',w);if(W===w)W=null}catch{}};
+setInterval(push,15000);const back=()=>{if(me&&!document.hidden){open();push()}};addEventListener('online',back);document.addEventListener('visibilitychange',back)}
 if(URL0){listen();
   // 圏外でも、少し待ったら端末の記録で使えるようにする
   setTimeout(()=>{if(!live){live=true;tell()}},4000);
