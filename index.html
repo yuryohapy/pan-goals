@@ -15,7 +15,7 @@
 html,body{line-break:strict;height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;word-break:auto-phrase}
 h1,h2,h3,p{margin:0}h2{font-size:20px;font-weight:900;margin:26px 0 10px}h2 small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+img:not(#fb){pointer-events:none}img,button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
 :focus-visible{outline:3px solid var(--brown);outline-offset:2px}
 .w{max-width:760px;margin:auto;padding-inline:16px}main{padding-bottom:110px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#fade{animation:fdi .18s ease-in both!important}#fade.o{animation:fdo .26s ease-out both!important}}
@@ -567,6 +567,7 @@ function show(h){$('#dlg').innerHTML=h;xbar();if(!$('#dlg').open)$('#dlg').showM
 // 画面の切り替えは、黒くフェード。動かずに暗くなるだけなので、「視差効果を減らす」の人にも出す
 let fdb=0;function fade(f){if(fdb)return;if(document.hidden)return f();fdb=1;const b=document.createElement('div');b.id='fade';document.body.append(b);let d=0;
   const go=()=>{if(d)return;d=1;try{f()}finally{requestAnimationFrame(()=>requestAnimationFrame(()=>{b.classList.add('o');fdb=0;setTimeout(()=>b.remove(),300)}))}};setTimeout(go,190)}
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,.myid'))e.preventDefault()});document.addEventListener('dragstart',e=>{if(!e.target.closest?.('input,textarea'))e.preventDefault()});
 function render(){
   const a=document.activeElement?.id,typing=document.activeElement?.matches('#view input')&&document.activeElement.value;
   if(typing)return;
