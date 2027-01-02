@@ -17,7 +17,7 @@ h1,h2,h3,p{margin:0}h2{font-size:20px;font-weight:900;margin:26px 0 10px}h2 smal
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
 :focus-visible{outline:3px solid var(--brown);outline-offset:2px}
 .w{max-width:760px;margin:auto;padding-inline:16px}main{padding-bottom:110px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#fade{animation:fdi .18s ease-in both!important}#fade.o{animation:fdo .26s ease-out both!important}}
 @media (display-mode:standalone){html{height:100vh}}
 #sb{position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#7a4b2f;z-index:4}#title::after{content:"";position:absolute;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) * 1.5);background:linear-gradient(#3a1c0c99 40%,#3a1c0c00)}
 </style></head><body>
@@ -561,8 +561,8 @@ goals(){
 function odds(){const n=as(who,()=>daily().length),f=14/Math.min(PANMAX,Math.max(5,n)),p=x=>(x*100).toFixed(x<.01?2:1)+'%';return`<details><summary>出る確率</summary><p>N ${p(1-(ODDS[2]+ODDS[3]+ODDS[4]+ODDS[5])*f)}、${[2,3,4,5].map(q=>`${CODE[q]} ${p(ODDS[q]*f)}`).join('、')}。</p><p>同じパンが出ることもあります。どの項目をクリアしても、確率は同じです。</p></details>`}
 function book(){const B={};Object.keys(days).sort().forEach(k=>got(k).forEach(b=>{(B[b]??=[]).push(k)}));return B}
 function show(h){$('#dlg').innerHTML=h;if(!$('#dlg').open)$('#dlg').showModal()}
-// 画面の切り替えは、黒くフェード
-let fdb=0;function fade(f){if(fdb)return;if(document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return f();fdb=1;const b=document.createElement('div');b.id='fade';document.body.append(b);let d=0;
+// 画面の切り替えは、黒くフェード。動かずに暗くなるだけなので、「視差効果を減らす」の人にも出す
+let fdb=0;function fade(f){if(fdb)return;if(document.hidden)return f();fdb=1;const b=document.createElement('div');b.id='fade';document.body.append(b);let d=0;
   const go=()=>{if(d)return;d=1;try{f()}finally{requestAnimationFrame(()=>requestAnimationFrame(()=>{b.classList.add('o');fdb=0;setTimeout(()=>b.remove(),300)}))}};setTimeout(go,190)}
 function render(){
   const a=document.activeElement?.id,typing=document.activeElement?.matches('#view input')&&document.activeElement.value;
